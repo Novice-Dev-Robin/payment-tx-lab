@@ -1,0 +1,6 @@
+.gradle/
+.tools/
+build/
+bin/
+.env
+*.log
