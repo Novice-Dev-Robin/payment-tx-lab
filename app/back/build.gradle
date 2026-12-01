@@ -1,0 +1,51 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.16'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.example'
+version = '0.1.0'
+// Boot 기본 Flyway 11.7.2는 PostgreSQL 18 지원 범위 밖이므로 명시적으로 고정한다.
+ext['flyway.version'] = '11.20.2'
+java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
+repositories { mavenCentral() }
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.flywaydb:flyway-core'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+    runtimeOnly 'org.postgresql:postgresql'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+dependencyLocking { lockAllConfigurations() }
+tasks.named('bootRun') {
+    doFirst {
+        // 직접 지정한 DB 환경이 있으면 로컬 설정을 섞지 않는다.
+        def localEnv = file('.env')
+        if (!System.getenv().containsKey('DB_URL') && localEnv.isFile()) {
+            localEnv.eachLine('UTF-8') { line ->
+                def trimmed = line.trim()
+                if (trimmed && !trimmed.startsWith('#')) {
+                    int separator = trimmed.indexOf('=')
+                    if (separator <= 0) throw new GradleException('Local .env requires KEY=VALUE entries')
+                    def name = trimmed.substring(0, separator).trim()
+                    def value = trimmed.substring(separator + 1).trim()
+                    if (!(name ==~ /[A-Z_][A-Z0-9_]*/)) throw new GradleException('Invalid local environment variable name')
+                    if (value.length() >= 2 && ((value.startsWith('"') && value.endsWith('"'))
+                            || (value.startsWith("'") && value.endsWith("'")))) {
+                        value = value.substring(1, value.length() - 1)
+                    }
+                    if (!System.getenv().containsKey(name)) environment name, value
+                }
+            }
+        }
+    }
+}
+tasks.named('test') {
+    useJUnitPlatform()
+    dependsOn tasks.named('bootJar')
+    doFirst { systemProperty 'paymentLab.jar', tasks.named('bootJar').get().archiveFile.get().asFile.absolutePath }
+}

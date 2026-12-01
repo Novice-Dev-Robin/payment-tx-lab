@@ -1,0 +1,32 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+  forward-headers-strategy: none
+spring:
+  application:
+    name: payment-tx-lab
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      connection-timeout: 5000
+  flyway:
+    enabled: ${DB_MIGRATION_ENABLED:true}
+    url: ${DB_URL}
+    user: ${DB_MIGRATION_USER:${DB_USER}}
+    password: ${DB_MIGRATION_PASSWORD:${DB_PASSWORD}}
+    clean-disabled: true
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+      accept-float-as-int: false
+    mapper:
+      allow-coercion-of-scalars: false
+lab:
+  instance-id: ${APP_INSTANCE_ID:local-01}
+  test-operations-enabled: ${LAB_TEST_OPERATIONS_ENABLED:false}
+  admin-token: ${LAB_ADMIN_TOKEN:}
+  admin-addresses: ${LAB_ADMIN_ADDRESSES:127.0.0.1,0:0:0:0:0:0:0:1,::1}
+  test-database-name: ${LAB_TEST_DATABASE_NAME:}

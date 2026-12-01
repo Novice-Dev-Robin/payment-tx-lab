@@ -1,0 +1,11 @@
+node_modules/
+.npm-cache/
+dist/
+*.local
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+playwright-report/
+test-results/
+.preview/
