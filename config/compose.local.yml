@@ -1,0 +1,110 @@
+# Isolated Docker verification; does not connect to the existing development DB.
+services:
+  db:
+    image: postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382
+    platform: linux/amd64
+    entrypoint: ["sh", "/payment-lab-entrypoint.sh"]
+    command: ["postgres"]
+    environment:
+      POSTGRES_DB: payment_lab_test
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?required}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?required}
+      MIGRATOR_DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?required}
+      POSTGRES_INITDB_ARGS: --auth-host=scram-sha-256
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./postgres/init-roles.sh:/payment-lab-init-roles.sh:ro
+      - ./postgres/entrypoint.sh:/payment-lab-entrypoint.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d payment_lab_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    networks: [database]
+
+  migrate:
+    image: payment-lab-back:local
+    platform: linux/amd64
+    build:
+      context: ..
+      dockerfile: app/back/Dockerfile
+    command: ["--spring.main.web-application-type=none"]
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/payment_lab_test
+      DB_USER: payment_lab_migrator
+      DB_PASSWORD: ${MIGRATOR_DB_PASSWORD:?required}
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [database]
+
+  grant:
+    image: postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382
+    platform: linux/amd64
+    entrypoint: ["sh", "/grant-runtime.sh"]
+    environment:
+      PGHOST: db
+      PGDATABASE: payment_lab_test
+      PGUSER: payment_lab_migrator
+      PGPASSWORD: ${MIGRATOR_DB_PASSWORD:?required}
+    volumes:
+      - ./postgres/grant-runtime.sh:/grant-runtime.sh:ro
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    networks: [database]
+
+  app-01:
+    image: payment-lab-back:local
+    platform: linux/amd64
+    environment: &app_environment
+      SPRING_PROFILES_ACTIVE: test
+      SERVER_ADDRESS: 0.0.0.0
+      DB_URL: jdbc:postgresql://db:5432/payment_lab_test
+      DB_USER: payment_lab_app
+      DB_PASSWORD: ${APP_DB_PASSWORD:?required}
+      DB_MIGRATION_ENABLED: "false"
+      APP_INSTANCE_ID: app-01
+      LAB_TEST_OPERATIONS_ENABLED: "true"
+      LAB_ADMIN_ADDRESSES: 172.29.61.10
+      LAB_TEST_DATABASE_NAME: payment_lab_test
+      LAB_ADMIN_TOKEN: ${LAB_ADMIN_TOKEN:?required}
+    depends_on:
+      grant: {condition: service_completed_successfully}
+    networks: [edge, database]
+
+  app-02:
+    image: payment-lab-back:local
+    platform: linux/amd64
+    environment:
+      <<: *app_environment
+      APP_INSTANCE_ID: app-02
+    depends_on:
+      grant: {condition: service_completed_successfully}
+    networks: [edge, database]
+
+  web:
+    image: payment-lab-web:local
+    platform: linux/amd64
+    build:
+      context: ..
+      dockerfile: app/front/Dockerfile
+      args:
+        VITE_ENABLE_TEST_ACTIONS: "true"
+    environment:
+      APP_UPSTREAM_1: app-01:8080
+      APP_UPSTREAM_2: app-02:8080
+    ports:
+      - "127.0.0.1:${LAB_WEB_PORT:-18080}:80"
+    depends_on: [app-01, app-02]
+    networks:
+      edge: {ipv4_address: 172.29.61.10}
+
+networks:
+  edge:
+    ipam:
+      config: [{subnet: 172.29.61.0/24}]
+  database:
+    internal: true
+volumes:
+  pgdata:
+

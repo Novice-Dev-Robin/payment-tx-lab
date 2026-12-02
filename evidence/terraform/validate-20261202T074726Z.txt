@@ -1,0 +1,7 @@
+UTC: 20261202T074726Z
+Action: validate
+Exit code: 0
+Resource IDs/IPs and credentials redacted; apply was not executed.
+
+Success! The configuration is valid.
+

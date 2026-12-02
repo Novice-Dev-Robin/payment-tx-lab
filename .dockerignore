@@ -1,0 +1,17 @@
+**/.env
+**/.env.*
+**/node_modules
+**/.gradle
+**/build
+**/dist
+**/.tools
+**/.preview
+.git
+.tools
+evidence
+terraform
+**/*.pem
+**/*.key
+**/*.tfstate*
+**/*.tfvars
+

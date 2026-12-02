@@ -1,0 +1,11 @@
+{
+  "utc": "2026-12-02T07:48:21.850456+00:00",
+  "tool": "TFLint 0.66.0",
+  "ruleset": "Terraform 0.17.0 bundled",
+  "exit_code": 0,
+  "result": {
+    "issues": [],
+    "errors": []
+  },
+  "scope": "Terraform rules only; CloudStack security coverage is not complete"
+}
