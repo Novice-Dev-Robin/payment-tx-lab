@@ -37,6 +37,9 @@ export interface PaymentAttempt {
   steps: ObservedStep[]
   kind?: string
   instanceId?: string
+  requestId?: string
+  finishedAt?: string | null
+  observedPaymentStatus?: PaymentStatus
 }
 export interface CommittedTransfer {
   id: string
@@ -86,6 +89,20 @@ export interface SubmitResult {
   paymentId: string | null
   confirmation: Confirmation
   message: string
+  requestId?: string
+  attemptId?: string | null
+  status?: PaymentStatus
+  observation?: HttpObservation
+  errorCode?: string | null
+}
+export interface HttpObservation {
+  clientRequestId: string
+  requestId: string | null
+  server: string | null
+  method: string
+  receivedAt: string | null
+  status: number | null
+  durationMs: number
 }
 export interface PaymentGateway {
   mode: SourceMode

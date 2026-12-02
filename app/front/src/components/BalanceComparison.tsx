@@ -1,18 +1,54 @@
-import type { Dashboard, PaymentDetail } from '../types/payment'
-import { won } from '../lib/format'
+import { useSyncExternalStore } from 'react'
+import type { Dashboard, HttpObservation, PaymentDetail } from '../types/payment'
+import { dateTime, won } from '../lib/format'
+import { deriveFlow, evidenceLabels, kindLabel, outcomeLabel, stageLabel } from '../lib/flow'
+import { getHttpObservations, logicalInstance, subscribeHttpObservations } from '../api/client'
 import Icon from './Icon'
-import StatusBadge from './StatusBadge'
 
-interface Props { detail: PaymentDetail | null; loading: boolean; error: string | null; sample: boolean; data: Dashboard; onValidation: () => void }
-export default function BalanceComparison({ detail, loading, error, sample, data, onValidation }: Props) {
-  const transfer = detail?.transfer
-  const maximum = transfer ? Math.max(transfer.buyerBefore, transfer.buyerAfter, transfer.merchantBefore, transfer.merchantAfter, 1) : 1
-  const rows = transfer ? [{ label: '구매자', before: transfer.buyerBefore, after: transfer.buyerAfter }, { label: '가맹점', before: transfer.merchantBefore, after: transfer.merchantAfter }] : []
+interface Props {
+  detail: PaymentDetail | null; loading: boolean; error: string | null; sample: boolean; data: Dashboard; onValidation: () => void
+  attemptId: string | null; onAttempt: (id: string) => void
+  selectedRequest?: { key: string; observation?: HttpObservation; label: string }
+}
+export default function BalanceComparison({ detail, loading, error, sample, data, onValidation, attemptId, onAttempt, selectedRequest }: Props) {
+  const observations = useSyncExternalStore(subscribeHttpObservations, getHttpObservations)
+  const attempt = detail?.attempts.find(a => a.id === attemptId) ?? null
+  const visibleDetail = !loading && !error ? detail : null
+  const flow = visibleDetail ? deriveFlow(visibleDetail, attempt) : null
+  const browser = !sample && !loading && !error ? selectedRequest?.observation ?? observations.find(o => !!attempt?.requestId && o.requestId === attempt.requestId && o.method === 'POST') : undefined
+  const processingServer = !sample && visibleDetail ? logicalInstance(attempt?.instanceId) : null
+  const observedServer = browser?.server ?? null
+  const servers = [...new Set(['app-01', 'app-02', processingServer, observedServer].filter((s): s is string => !!s))]
+  const transfer = visibleDetail?.transfer
+  const scope = selectedRequest?.label ?? '선택 결제의 저장된 처리 시도'
   return <section className="panel comparison-panel" aria-labelledby="comparison-title" aria-busy={loading}>
-    <div className="section-heading"><div><span className="eyebrow">TRANSACTION VERIFICATION</span><h2 id="comparison-title">트랜잭션 검증</h2><p className="section-description">선택 결제의 당시 잔액 · 커밋된 금액 이동{sample ? ' 예시' : ''}</p></div><button className="button secondary" onClick={onValidation}><Icon name="shield" />검증 상세</button></div>
-    <div className="comparison-layout"><div className="balance-comparison">
-      <div className="chart-legend"><span><i />결제 전</span><span><i />결제 후</span><small>정확한 원 단위 금액</small></div>
-      {loading ? <p className="empty-state" role="status">당시 잔액 기록을 불러오는 중입니다…</p> : error ? <p className="inline-error" role="alert">{error}</p> : rows.length ? rows.map(row => <div className="balance-bars" key={row.label}><h3>{row.label}</h3>{([{ label: '전', value: row.before }, { label: '후', value: row.after }] as const).map((bar, index) => <div className="bar-row" key={bar.label}><span>{bar.label}</span><div className="bar-track"><div className={`bar-fill ${index ? 'after' : 'before'}`} style={{ width: `${bar.value / maximum * 100}%` }} /></div><strong>{won(bar.value)}</strong></div>)}</div>) : <div className="empty-state comparison-empty"><Icon name="layers" /><strong>{detail ? '조회된 커밋 기록 없음' : '결제를 선택해 주세요'}</strong><p>커밋된 전후 잔액이 없어 막대를 표시하지 않습니다.<br />현재 잔액으로 과거 값을 역산하지 않습니다.</p></div>}
-    </div><div className="comparison-result"><span className="eyebrow">SELECTED RESULT</span><div className="comparison-amount">{detail ? won(detail.payment.amount) : '—'}</div>{detail && <StatusBadge status={detail.payment.status} />}<dl><div><dt>확정된 금액 이동</dt><dd>{transfer ? won(transfer.amount) : '—'}</dd></div><div><dt>전체 데이터 검증</dt><dd className={data.validation.valid ? 'positive' : 'negative'}>{data.validation.valid ? '✓ 일치' : '△ 불일치'}{sample ? ' 예시' : ''}</dd></div></dl><p>현재 잔액은 상단 지갑에서 확인하세요. SQL 실행 관측과 커밋 결과는 구분합니다.</p></div></div>
+    <div className="section-heading"><div><span className="eyebrow">REQUEST → TRANSACTION</span><h2 id="comparison-title">요청 경로와 트랜잭션</h2><p className="section-description">{sample ? '샘플 예시 · 실제 관측 아님' : scope}</p></div><button className="button secondary" onClick={onValidation}><Icon name="shield" />검증 상세</button></div>
+    <div className="flow-selection">
+      <div><span>선택 요청 키</span><code>{selectedRequest?.key ?? detail?.payment.requestKey ?? '결제 미선택'}</code><small>결제 ID: {detail?.payment.id ?? '미확인'}</small></div>
+      <label>처리 시도 선택<select aria-label="흐름도 처리 시도" value={attemptId ?? ''} disabled={loading || !!error || !detail?.attempts.length} onChange={e => onAttempt(e.target.value)}>
+        {!attempt && <option value={attemptId ?? ''}>{attemptId ? '선택 시도 미로딩 · 기록 더 불러오기' : detail?.attempts.length ? '이 요청의 시도 ID 미확인 · 직접 선택' : '시도 기록 없음'}</option>}
+        {detail?.attempts.map((a, i) => <option key={a.id} value={a.id}>{i + 1}. {kindLabel(a.kind)} · {outcomeLabel(a.outcome)}</option>)}
+      </select></label>
+    </div>
+    {loading ? <p className="empty-state" role="status">선택 요청의 기록을 불러오는 중입니다…</p> : error ? <p className="inline-error" role="alert">{error}</p> : !detail && <p className="detail-note">결제를 선택하면 저장된 실행 기록을 연결합니다. {selectedRequest ? '이 HTTP 요청의 결제 결과는 미확인입니다.' : ''}</p>}
+    <p className="flow-legend">실선 ◉ 선택 시도 관측 · 점선 ○ 설계상 구성·미관측 · ✓ 커밋 확인 · ↶ T2 롤백 · ? 미확정 · ⚠ 불일치</p>
+    <div className="request-flow" aria-label="요청부터 DB 결과까지의 계층">
+      <div className={`flow-tier ${browser ? 'is-observed' : ''}`}><span className="eyebrow">01 / CLIENT</span><h3>사용자 웹 요청</h3><strong>{browser ? `HTTP ${browser.status ?? '응답 없음'}` : 'HTTP 관측 미연결'}</strong><p>{browser ? `${browser.durationMs} ms · 브라우저 왕복 관측` : '현재 탭에서 연결 가능한 POST 응답 기록 없음'}</p><small>응답 수신: {browser?.receivedAt ? dateTime(browser.receivedAt) : '미관측'}</small><code>브라우저 요청 ID: {browser?.clientRequestId ?? '미관측'}</code><code>서버 요청 ID: {attempt?.requestId ?? browser?.requestId ?? '미관측'}</code></div>
+      <div className={`flow-tier ${browser ? 'path-observed' : ''}`}><span className="eyebrow">02 / ENTRY</span><h3>진입 경로</h3><strong>{import.meta.env.DEV ? 'Vite 개발 프록시' : '진입 프록시 미확인'}</strong><p>{import.meta.env.DEV ? '개발 설정: /api 프록시' : 'Nginx는 배포 설계상 구성 · 실제 경로 미관측'}</p><small>프록시 내부 전달 기록 미수집</small><p>실패한 upstream 접속·재시도 여부는 브라우저 응답으로 알 수 없습니다.</p></div>
+      <div className={`server-tier ${browser || processingServer ? 'path-observed' : ''}`}><span className="eyebrow">03 / APPLICATION</span><h3>앱 서버 계층</h3><div className="app-branches">{servers.map(server => {
+        const processed = processingServer === server, responded = observedServer === server
+        const last = !sample ? [...observations].reverse().find(o => o.server === server && o.receivedAt) : undefined
+        return <div key={server} className={`app-node ${processed || responded ? 'is-observed' : 'is-designed'}`}><strong>{processed || responded ? '◉' : '○'} {server}</strong><span>{processed ? '선택 시도 처리 서버' : responded ? '선택 HTTP 응답 서버' : '설계상 구성·미관측'}</span>{processed && responded && <span>선택 HTTP 응답 서버</span>}<small>마지막 응답: {last?.receivedAt ? dateTime(last.receivedAt) : responded && browser?.receivedAt ? dateTime(browser.receivedAt) : '미관측'}</small></div>
+      })}</div><small>최근 응답은 VM 전체 정상·생존 판정이 아닙니다.</small></div>
+      <div className={`flow-tier flow-final ${flow ? `evidence-${flow.finalState}` : ''} ${flow?.execution && processingServer ? 'path-observed' : ''}`}><span className="eyebrow">04 / DATABASE</span><h3>DB 트랜잭션 · 최종 결과</h3><strong>{flow ? evidenceLabels[flow.finalState] : '○ 결제 결과 미확인'}</strong><p>{visibleDetail ? `${visibleDetail.payment.status} · ${visibleDetail.confirmation ?? '확정 여부 미관측'}` : '저장 결과 조회 필요'}</p><small>상세 관측 시각: {visibleDetail?.observedAt ? dateTime(visibleDetail.observedAt) : '미관측'}</small><p>현재 결제 최종 결과입니다. 재요청 서버의 실행 증거와 구분합니다.</p></div>
+    </div>
+    {attempt && visibleDetail && <div className="flow-attempt-meta"><strong>{kindLabel(attempt.kind)} · {outcomeLabel(attempt.outcome)}</strong><code>시도 ID: {attempt.id}</code><span>시도 등록: {dateTime(attempt.startedAt)} · 종료 기록: {attempt.finishedAt ? dateTime(attempt.finishedAt) : '없음'}</span></div>}
+    {flow && <>
+      <p className="detail-note">{flow.note}</p>
+      <div className="transaction-boundaries"><div className={`stage-node evidence-${flow.nodes[0]!.state}`}><strong>{flow.nodes[0]!.title}</strong><span>{evidenceLabels[flow.nodes[0]!.state]}</span><small>{flow.nodes[0]!.note}</small></div><div className="t2-boundary"><span className="boundary-label">T2 · 결제 실행 트랜잭션 {flow.execution ? '선택 실행 시도' : '설계 흐름 · 선택 시도 실행 아님'}</span><ol className="execution-flow">{flow.nodes.slice(1).map(node => <li className={`stage-node evidence-${node.state}`} key={node.title}><strong>{node.title}</strong><span>{evidenceLabels[node.state]}</span><small>{node.note}</small></li>)}</ol></div></div>
+      <div className={`t3-result ${flow.rollback ? 'evidence-rolledback' : ''}`}>{flow.t3}</div>
+      {attempt && <details className="raw-observations"><summary>선택 시도 단계별 관측 · 원문과 시각</summary>{attempt.steps.length ? <ul>{attempt.steps.map((step, index) => <li key={index}><strong>{stageLabel(step.name)}</strong> · {step.scope === 'COMMITTED_RESULT' ? '커밋 결과 기록' : '실행 관측'}<code>{step.name}</code><small>{step.at ? dateTime(step.at) : '시각 미관측'}</small></li>)}</ul> : <p>관측 기록 없음 · 마지막 저장 관측 이후 진행 상태 확인 불가</p>}</details>}
+    </>}
+    <div className="compact-balances"><div><strong>커밋 당시 잔액 전 → 후</strong><p>현재 잔액으로 과거 값을 역산하지 않습니다.</p></div>{transfer ? <><div>구매자 <strong>{won(transfer.buyerBefore)} → {won(transfer.buyerAfter)}</strong></div><div>가맹점 <strong>{won(transfer.merchantBefore)} → {won(transfer.merchantAfter)}</strong></div></> : <p>조회된 커밋 잔액 기록 없음</p>}<span>전체 데이터 검증: {data.validation.valid ? '✓ 일치' : '⚠ 불일치'}{sample ? ' 예시' : ''}</span></div>
   </section>
 }

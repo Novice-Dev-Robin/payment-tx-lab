@@ -20,6 +20,7 @@ const choice = <T extends string>(...values: T[]): Decoder<T> => value => {
   return value as T
 }
 const timestamp: Decoder<string> = value => { const result = text(value); if (!result.endsWith('Z') || !Number.isFinite(Date.parse(result))) throw new Error('UTC 시각 불일치'); return result }
+const instance: Decoder<string> = value => { const result = text(value); if (!/^[A-Za-z0-9_-]{1,32}$/.test(result)) throw new Error('논리 서버명 불일치'); return result }
 export const paymentStatuses = ['PROCESSING', 'SUCCEEDED', 'REJECTED', 'ROLLED_BACK', 'FAILED'] as const
 const outcomes = ['STARTED', 'SUCCEEDED', 'REJECTED', 'ROLLED_BACK', 'FAILED', 'REPLAYED', 'IN_PROGRESS', 'KEY_CONFLICT', 'UNCONFIRMED', 'RECONCILED'] as const
 const faultMode = choice('NONE', 'AFTER_BUYER_DEBIT')
@@ -37,7 +38,7 @@ export const decodeDetail = shape({ ...envelopeFields, wallets: array(decodeWall
 })) })
 export const decodeAttempt = shape({
   id: text, paymentId: text, requestId: text, kind: choice('EXECUTE', 'REPLAY', 'CONFLICT', 'RECONCILE'), requestPayload: payload,
-  outcome: choice(...outcomes), errorCode: nullable(text), observedPaymentStatus: choice(...paymentStatuses), instanceId: text,
+  outcome: choice(...outcomes), errorCode: nullable(text), observedPaymentStatus: choice(...paymentStatuses), instanceId: instance,
   stages: array(shape({ name: text, observedAt: timestamp, scope: choice('EXECUTION_OBSERVATION', 'COMMITTED_RESULT') })),
   startedAt: timestamp, finishedAt: nullable(timestamp),
 })

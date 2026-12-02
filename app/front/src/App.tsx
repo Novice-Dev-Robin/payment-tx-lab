@@ -2,7 +2,12 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { paymentsApi } from './api/payments'
 import type { Dashboard, Experiment, PaymentDetail as Detail, PaymentRequest } from './types/payment'
 import { dateTime, parseAmount, won } from './lib/format'
-import { readPendingRequest, savePendingRequest } from './lib/pending'
+import { clearBatch, readBatch, readPendingRequest, saveBatch, savePendingRequest } from './lib/pending'
+import { createBatch, rowOutcome, runPool } from './lib/batch'
+import type { BatchConfig, BatchRow, BatchRun } from './lib/batch'
+import { RequestError } from './api/client'
+import { chooseAttemptId } from './lib/flow'
+import BatchExperiment from './components/BatchExperiment'
 import Icon from './components/Icon'
 import WalletSummary from './components/WalletSummary'
 import ExperimentPanel from './components/ExperimentPanel'
@@ -46,6 +51,14 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('dashboard')
   const refreshController = useRef<AbortController | null>(null)
   const actionInFlight = useRef(false)
+  const initialSelection = useRef(true)
+  const [batch, setBatch] = useState<BatchRun | null>(() => readBatch(sessionStorage))
+  const [batchRunning, setBatchRunning] = useState(false)
+  const [batchStopping, setBatchStopping] = useState(false)
+  const batchStop = useRef(false)
+  const [selectedBatchRowId, setSelectedBatchRowId] = useState<string | null>(null)
+  const [attemptSelection, setAttemptSelection] = useState<{ paymentId: string; id: string } | null>(null)
+  const unresolvedBatch = !!batch?.rows.some(row => rowOutcome(row) === '결과 미확정')
 
   const refresh = useCallback(async (preferredId?: string) => {
     refreshController.current?.abort()
@@ -57,7 +70,10 @@ export default function App() {
       const next = await paymentsApi.getDashboard(controller.signal)
       if (controller.signal.aborted) return
       setData(next)
-      setSelectedId(current => preferredId ?? (next.payments.some(payment => payment.id === current) ? current : next.payments.find(payment => payment.status === 'SUCCEEDED')?.id ?? next.payments[0]?.id ?? null))
+      const fallback = initialSelection.current ? next.payments.find(payment => payment.status === 'SUCCEEDED')?.id ?? next.payments[0]?.id ?? null : null
+      initialSelection.current = false
+      // 선택 ID는 첫 페이지 밖에서도 유지한다. 미확인 행의 null 선택을 임의 결제로 바꾸지 않는다.
+      setSelectedId(current => preferredId ?? current ?? fallback)
       setRevision(value => value + 1)
     } catch (error) {
       if (!controller.signal.aborted) setLoadError(messageOf(error))
@@ -82,10 +98,11 @@ export default function App() {
   }, [selectedId, revision])
 
   async function submit(request: PaymentRequest) {
-    if (!paymentsApi.canWrite || actionInFlight.current) return
+    if (!paymentsApi.canWrite || actionInFlight.current || unresolvedBatch) return
     actionInFlight.current = true
     setBusy(true)
     setNotice(null)
+    setSelectedBatchRowId(null)
     setPending(request)
     savePendingRequest(sessionStorage, request)
     let preferredId: string | undefined
@@ -96,6 +113,7 @@ export default function App() {
         savePendingRequest(sessionStorage, null)
       }
       preferredId = result.paymentId ?? undefined
+      if (result.paymentId && result.attemptId) setAttemptSelection({ paymentId: result.paymentId, id: result.attemptId })
       setNotice(`${result.confirmation === 'CONFIRMED' ? '확정 응답' : '결과 확인 필요'}: ${result.message}`)
     } catch (error) {
       setNotice(`결과 확인 필요: ${messageOf(error)}`)
@@ -110,6 +128,8 @@ export default function App() {
     if (!paymentsApi.canWrite || actionInFlight.current) return
     actionInFlight.current = true
     setBusy(true)
+    setSelectedBatchRowId(null)
+    setAttemptSelection(null)
     let preferredId: string | undefined
     try {
       const result = await paymentsApi.getByKey(request.requestKey)
@@ -140,12 +160,15 @@ export default function App() {
   }
 
   async function reset() {
-    if (!paymentsApi.canWrite || !paymentsApi.testActionsEnabled || actionInFlight.current || pending) return
+    if (!paymentsApi.canWrite || !paymentsApi.testActionsEnabled || actionInFlight.current || pending || unresolvedBatch) return
     actionInFlight.current = true
     setBusy(true)
     try {
       await paymentsApi.reset()
       setSelectedId(null)
+      setSelectedBatchRowId(null)
+      setBatch(null)
+      clearBatch(sessionStorage)
       setResetOpen(false)
       setNotice('테스트 데이터 초기화 응답을 수신했습니다. 재조회된 데이터를 확인하세요.')
     } catch (error) {
@@ -160,15 +183,87 @@ export default function App() {
 
   const selected = data?.payments.find(payment => payment.id === selectedId) ?? (detail?.payment.id === selectedId ? detail.payment : null)
   const selectedDetail = detail?.payment.id === selectedId ? detail : null
+  const selectedBatchRow = batch?.rows.find(row => row.id === selectedBatchRowId)
+  // 응답 유실 행은 GET으로 결제를 찾더라도 원 POST의 시도 ID를 추정하지 않는다.
+  const selectedAttemptId = chooseAttemptId(selectedDetail, attemptSelection?.paymentId === selectedId ? attemptSelection.id : null, selectedBatchRow ? selectedBatchRow.result?.attemptId ?? null : undefined)
   const parsedAmount = parseAmount(amount)
   const buyer = data?.wallets.find(wallet => wallet.role === 'BUYER')
   const merchant = data?.wallets.find(wallet => wallet.role === 'MERCHANT')
   const refreshing = loading || busy || moreBusy
-  const actionsBlocked = !paymentsApi.canWrite || refreshing || !!pending || !!loadError || data?.validation.valid !== true
+  const actionsBlocked = !paymentsApi.canWrite || refreshing || !!pending || unresolvedBatch || !!loadError || data?.validation.valid !== true
   const canCreate = !actionsBlocked && parsedAmount !== null && !!buyer && !!merchant && buyer.id !== merchant.id
   const canReplay = !actionsBlocked && !!selected && (selected.experiment === 'NORMAL' || paymentsApi.testActionsEnabled)
   const connectionLabel = sample ? '샘플 · API 미조회' : loading ? '조회 중' : loadError ? '마지막 조회 실패' : data ? '마지막 조회 성공' : '조회 전'
   const connectionTone = sample ? 'sample' : loadError ? 'error' : loading || !data ? 'pending' : 'success'
+
+  async function runBatch(config: BatchConfig) {
+    if (actionsBlocked || actionInFlight.current || !buyer || !merchant || config.kind === 'FAIL_AFTER_DEBIT' && !paymentsApi.testActionsEnabled) return
+    let current = createBatch(config, buyer.id, merchant.id)
+    if (!saveBatch(sessionStorage, current)) { setNotice('브라우저 저장소에 요청을 보존할 수 없어 일괄 발행을 시작하지 않았습니다.'); return }
+    actionInFlight.current = true
+    batchStop.current = false
+    setBatchStopping(false)
+    setBatchRunning(true)
+    setBusy(true)
+    setBatch(current)
+    setSelectedBatchRowId(null)
+    setNotice(null)
+    function update(id: string, patch: Partial<BatchRow>): boolean {
+      current = { ...current, rows: current.rows.map(row => row.id === id ? { ...row, ...patch } : row) }
+      setBatch(current)
+      const saved = saveBatch(sessionStorage, current)
+      if (!saved) { batchStop.current = true; setBatchStopping(true); setNotice('저장소 기록에 실패했습니다. 추가 발행을 중단하며 이미 발행된 요청은 원 키로 확인해야 합니다.') }
+      return saved
+    }
+    try {
+      await runPool(current.rows, config.concurrency, async row => {
+        if (!update(row.id, { state: 'sending' })) { update(row.id, { state: 'stopped' }); return }
+        try {
+          const result = await paymentsApi.submit(row.request)
+          update(row.id, { state: 'finished', result, observation: result.observation })
+        } catch (error) {
+          update(row.id, { state: 'unknown', error: messageOf(error), observation: error instanceof RequestError ? error.observation : undefined })
+        }
+      }, () => batchStop.current)
+    } finally {
+      current = { ...current, rows: current.rows.map(row => row.state === 'queued' ? { ...row, state: 'stopped' } : row) }
+      setBatch(current)
+      saveBatch(sessionStorage, current)
+      await refresh()
+      setBatchRunning(false)
+      setBusy(false)
+      actionInFlight.current = false
+    }
+  }
+  async function queryBatchKey(key: string) {
+    if (actionInFlight.current || !paymentsApi.canWrite || !batch) return
+    actionInFlight.current = true
+    setBusy(true)
+    if (batch.rows.find(row => row.id === selectedBatchRowId)?.request.requestKey !== key) {
+      setSelectedBatchRowId(null)
+      setAttemptSelection(null)
+    }
+    try {
+      const resolution = await paymentsApi.getByKey(key)
+      const next = { ...batch, rows: batch.rows.map(row => row.request.requestKey === key && row.state !== 'queued' && row.state !== 'stopped' ? { ...row, resolution } : row) }
+      setBatch(next)
+      if (!saveBatch(sessionStorage, next)) setNotice('수동 조회 결과를 저장하지 못했습니다. 원 요청 키는 유지됩니다.')
+      await refresh(resolution.paymentId ?? undefined)
+    } catch (error) { setNotice(`일괄 요청 결과 확인 필요: ${messageOf(error)}`) }
+    finally { setBusy(false); actionInFlight.current = false }
+  }
+  function selectBatchRow(row: BatchRow) {
+    setSelectedBatchRowId(row.id)
+    const paymentId = row.result?.paymentId ?? row.resolution?.paymentId ?? null
+    setSelectedId(paymentId)
+    setAttemptSelection(paymentId && row.result?.attemptId ? { paymentId, id: row.result.attemptId } : null)
+    goToSection('comparison-title')
+  }
+  function selectAttempt(id: string) {
+    if (!selectedId) return
+    setAttemptSelection({ paymentId: selectedId, id })
+    setSelectedBatchRowId(null)
+  }
 
   function goToSection(id: string) {
     const element = document.getElementById(id)
@@ -216,14 +311,15 @@ export default function App() {
         {loadError && <div className="inline-error" role="alert"><strong>조회하지 못했습니다.</strong> {loadError}{data && <p>아래는 마지막 조회 값입니다. 최신 상태가 확인될 때까지 결제 실행을 제한합니다.</p>}</div>}
         {loading && !data ? <div className="initial-loading" role="status"><span className="loading-marker" /><h2>잔액과 결제 기록을 불러오고 있습니다.</h2><p>서버의 결과를 기다리고 있습니다.</p></div> : data ? <div className="dashboard-content" aria-busy={loading}>
           <div className="overview-grid"><WalletSummary data={data} sample={sample} onNormal={() => { setExperiment('NORMAL'); goToSection('experiment') }} onRollback={() => { setExperiment('FAIL_AFTER_DEBIT'); goToSection('experiment') }} /><PaymentMetrics data={data} /></div>
-          <BalanceComparison detail={selectedDetail} loading={detailLoading} error={detailError} sample={sample} data={data} onValidation={() => goToSection('validation')} />
+          <BalanceComparison detail={selectedDetail} loading={detailLoading} error={detailError} sample={sample} data={data} onValidation={() => goToSection('validation')} attemptId={selectedAttemptId} onAttempt={selectAttempt} selectedRequest={selectedBatchRow ? { key: selectedBatchRow.request.requestKey, observation: selectedBatchRow.observation, label: '현재 실험 · 선택 HTTP 요청' } : undefined} />
           <div className="experiment-grid">
-          <ExperimentPanel wallets={data.wallets} selected={selected} gateway={paymentsApi} busy={refreshing || !!loadError || !data.validation.valid} unresolved={!!pending} amount={amount} experiment={experiment} adminActive={adminMode && paymentsApi.testActionsEnabled} onAdmin={toggleAdmin} onAmountChange={setAmount} onExperimentChange={setExperiment} onRun={runNew} onReplay={replaySelected} onReset={() => setResetOpen(true)} />
+          <ExperimentPanel wallets={data.wallets} selected={selected} gateway={paymentsApi} busy={refreshing || !!loadError || !data.validation.valid} unresolved={!!pending || unresolvedBatch} amount={amount} experiment={experiment} adminActive={adminMode && paymentsApi.testActionsEnabled} onAdmin={toggleAdmin} onAmountChange={setAmount} onExperimentChange={setExperiment} onRun={runNew} onReplay={replaySelected} onReset={() => setResetOpen(true)} />
           <SelectedPayment detail={selectedDetail} loading={detailLoading} error={detailError} canReplay={canReplay} onReplay={replaySelected} />
           </div>
+          <BatchExperiment run={batch} running={batchRunning} stopping={batchStopping} blocked={actionsBlocked} faultEnabled={paymentsApi.testActionsEnabled} sample={sample} selectedRowId={selectedBatchRowId} onRun={config => void runBatch(config)} onStop={() => { batchStop.current = true; setBatchStopping(true) }} onSelect={selectBatchRow} onQuery={key => void queryBatchKey(key)} queryBusy={refreshing} />
           <div className="transactions-toolbar"><div className="search-field"><Icon name="search" /><label className="sr-only" htmlFor="payment-search">결제 검색</label><input id="payment-search" type="search" placeholder="결제 ID · 요청 키 · 금액 검색" value={search} onChange={event => setSearch(event.target.value)} aria-describedby="search-scope" /></div><span id="search-scope">현재 불러온 목록 {data.payments.length}건 내 검색</span></div>
-          <PaymentTable payments={data.payments} wallets={data.wallets} selectedId={selectedId} onSelect={setSelectedId} nextCursor={data.nextPaymentCursor} onMore={() => void loadMore('payments')} busy={refreshing} search={search} />
-          <div className="details-grid"><PaymentDetail detail={selectedDetail} loading={detailLoading} error={detailError} sample={sample} /><AttemptTimeline detail={selectedDetail} loading={detailLoading} error={detailError} onMore={() => void loadMore('attempts')} moreBusy={refreshing} sample={sample} /></div>
+          <PaymentTable payments={data.payments} wallets={data.wallets} selectedId={selectedId} onSelect={id => { setSelectedId(id); setAttemptSelection(null); setSelectedBatchRowId(null) }} nextCursor={data.nextPaymentCursor} onMore={() => void loadMore('payments')} busy={refreshing} search={search} />
+          <div className="details-grid"><PaymentDetail detail={selectedDetail} loading={detailLoading} error={detailError} sample={sample} /><AttemptTimeline detail={selectedDetail} loading={detailLoading} error={detailError} onMore={() => void loadMore('attempts')} moreBusy={refreshing} sample={sample} selectedId={selectedAttemptId} onSelect={selectAttempt} /></div>
           {selected?.status === 'PROCESSING' && !sample && <button className="button secondary" disabled={refreshing} onClick={() => void queryKey(selected)}>선택한 요청의 결과 조회</button>}
           <DataValidation data={data} sample={sample} />
         </div> : <div className="panel empty-state"><Icon name="database" /><h2>표시할 서버 데이터가 없습니다.</h2><p>연결 설정과 API 계약을 확인한 뒤 새로고침해 주세요.</p></div>}

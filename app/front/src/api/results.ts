@@ -6,6 +6,10 @@ export function submissionResult(response: ApiPaymentResponse): SubmitResult {
     paymentId: response.payment?.id ?? null,
     confirmation: response.confirmation,
     message: response.error ? `${response.error.code}: ${response.error.message}` : response.payment ? `${response.payment.status}${response.replayed ? ' · 기존 결과 반환' : ''}` : '결과 확인 필요',
+    requestId: response.requestId,
+    attemptId: response.attemptId,
+    status: response.payment?.status,
+    errorCode: response.error?.code ?? null,
   }
 }
 export function queryResult(response: ApiPaymentResponse): SubmitResult {

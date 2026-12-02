@@ -73,6 +73,25 @@ class PaymentIntegrationTest {
         assertThat(repo.attemptPage(result.body().payment().id(),20,null).items().getFirst().outcome()).isEqualTo(Outcome.SUCCEEDED);
         balances(90000,10000,1);
     }
+    @Test void responseMetadataLinksPostToStoredAttemptAndGetHasItsOwnRequestId() throws Exception {
+        var response=mvc.perform(post("/api/payments").header("Idempotency-Key","metadata-normal-0001")
+                .header("X-Request-Id","untrusted-client-id")
+                .contentType("application/json").content(json.writeValueAsString(request(100,FaultMode.NONE))))
+                .andExpect(status().isCreated()).andExpect(header().string("X-App-Instance","local-01")).andReturn().getResponse();
+        var body=json.readTree(response.getContentAsString());
+        String requestId=response.getHeader("X-Request-Id");
+        assertThat(requestId).isEqualTo(body.get("requestId").asText()).isNotEqualTo("untrusted-client-id");
+        UUID paymentId=UUID.fromString(body.get("payment").get("id").asText());
+        var attempt=repo.attemptPage(paymentId,20,null).items().getFirst();
+        assertThat(attempt.requestId().toString()).isEqualTo(requestId);
+        assertThat(attempt.id().toString()).isEqualTo(body.get("attemptId").asText());
+        assertThat(attempt.instanceId()).isEqualTo(response.getHeader("X-App-Instance"));
+        var lookup=mvc.perform(get("/api/payments/"+paymentId)).andExpect(status().isOk())
+                .andExpect(header().string("X-App-Instance","local-01")).andReturn().getResponse();
+        assertThat(lookup.getHeader("X-Request-Id")).isNotEqualTo(requestId);
+        assertThat(repo.attemptPage(paymentId,20,null).items()).hasSize(1);
+        balances(99900,100,1);
+    }
     @Test void insufficientBalanceIsRecordedAfterRollback() {
         var result=pay("reject-0001",100001,FaultMode.NONE);
         assertThat(result.status()).isEqualTo(422); assertThat(result.body().payment().resultCode()).isEqualTo("INSUFFICIENT_BALANCE");
@@ -312,7 +331,13 @@ class PaymentIntegrationTest {
                     var response=client.send(HttpRequest.newBuilder(URI.create("http://127.0.0.1:"+port+"/api/payments"))
                             .timeout(Duration.ofSeconds(15)).header("Content-Type","application/json").header("Idempotency-Key","two-process-same-0001")
                             .POST(HttpRequest.BodyPublishers.ofString(payload)).build(),HttpResponse.BodyHandlers.ofString());
-                    return new Result(response.statusCode(),json.readValue(response.body(),PaymentResponse.class));
+                    var body=json.readValue(response.body(),PaymentResponse.class);
+                    assertThat(response.headers().firstValue("X-App-Instance")).contains(i%2==0?"cross-01":"cross-02");
+                    assertThat(response.headers().firstValue("X-Request-Id")).contains(body.requestId().toString());
+                    var stored=repo.attemptPage(body.payment().id(),100,null).items().stream().filter(a->a.id().equals(body.attemptId())).findFirst().orElseThrow();
+                    assertThat(stored.instanceId()).isEqualTo(response.headers().firstValue("X-App-Instance").orElseThrow());
+                    assertThat(stored.requestId()).isEqualTo(body.requestId());
+                    return new Result(response.statusCode(),body);
                 } catch(Exception e) {throw new IllegalStateException(e);}
             });
             assertThat(results).allSatisfy(r->assertThat(r.status()).isIn(200,201,202));

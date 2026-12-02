@@ -1,12 +1,12 @@
 import { sampleDashboard, sampleDetails } from '../data/sample'
-import type { Dashboard, Payment, PaymentAttempt, PaymentGateway } from '../types/payment'
+import type { Dashboard, HttpObservation, Payment, PaymentAttempt, PaymentGateway } from '../types/payment'
 import { requestJson } from './client'
 import { decodeAttempt, decodeDashboard, decodeDetail, decodeEnvelope, decodePage, decodePayment, decodeReset } from './contract'
 import type { ApiPaymentRequest } from './contract'
 import { queryResult, submissionResult } from './results'
 
 const mapPayment = (p: ReturnType<typeof decodePayment>): Payment => ({ ...p, experiment: p.faultMode === 'NONE' ? 'NORMAL' : 'FAIL_AFTER_DEBIT', attemptCount: null, resultMessage: p.resultCode })
-const mapAttempt = (a: ReturnType<typeof decodeAttempt>): PaymentAttempt => ({ id: a.id, outcome: a.outcome, kind: a.kind, instanceId: a.instanceId, startedAt: a.startedAt, error: a.errorCode, steps: a.stages.map(stage => ({ name: stage.name, at: stage.observedAt, scope: stage.scope, note: stage.scope === 'COMMITTED_RESULT' ? '커밋 결과 기록' : '실행 관측 · 확정된 잔액 변경과 구분' })) })
+const mapAttempt = (a: ReturnType<typeof decodeAttempt>): PaymentAttempt => ({ id: a.id, requestId: a.requestId, finishedAt: a.finishedAt, observedPaymentStatus: a.observedPaymentStatus, outcome: a.outcome, kind: a.kind, instanceId: a.instanceId, startedAt: a.startedAt, error: a.errorCode, steps: a.stages.map(stage => ({ name: stage.name, at: stage.observedAt, scope: stage.scope, note: stage.scope === 'COMMITTED_RESULT' ? '커밋 결과 기록' : '실행 관측 · 확정된 잔액 변경과 구분' })) })
 
 // 실제 API/샘플 전환은 한 곳에서 수행한다. API 오류를 샘플로 대체하지 않는다.
 function createGateway(): PaymentGateway {
@@ -71,10 +71,12 @@ function createGateway(): PaymentGateway {
       const faultMode = request.experiment === 'NORMAL' ? 'NONE' : 'AFTER_BUYER_DEBIT'
       if (faultMode !== 'NONE' && !this.testActionsEnabled) throw new Error('관리자 모드와 서버 테스트 허용 여부를 확인해 주세요.')
       const body: ApiPaymentRequest = { buyerWalletId: request.buyerWalletId, merchantWalletId: request.merchantWalletId, amount: request.amount, faultMode }
-      return submissionResult(await requestJson('/api/payments', decodeEnvelope, {
+      let observation: HttpObservation | undefined
+      const result = submissionResult(await requestJson('/api/payments', decodeEnvelope, {
         method: 'POST', headers: { 'Idempotency-Key': request.requestKey },
         body: JSON.stringify(body),
-      }, true))
+      }, true, value => { observation = value }))
+      return { ...result, observation }
     },
     async reset() {
       if (!this.testActionsEnabled) throw new Error('테스트 관리 기능이 잠겨 있습니다.')
