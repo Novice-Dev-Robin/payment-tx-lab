@@ -1,0 +1,16 @@
+{
+  "project": "paymentlab-smoke-20261202074555",
+  "platform": "linux/amd64",
+  "cloud_or_vm_test": false,
+  "same_app_image": true,
+  "normal_20_server_distribution": {
+    "app-01": 10,
+    "app-02": 10
+  },
+  "duplicate_20_unique_payments": 1,
+  "rollback": "confirmed",
+  "direct_sql_ledger_and_privileges": "t|f|f",
+  "app_container_stop_replay": "app-01 execution replayed on app-02 without extra debit",
+  "database_validation": "passed",
+  "status": "passed"
+}

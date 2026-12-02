@@ -1,0 +1,27 @@
+# Credentials and private infrastructure data
+.env
+.env.*
+!.env.example
+!*.env.example
+*.tfvars
+!*.tfvars.example
+*.tfstate*
+*.tfplan
+.terraform/
+*.pem
+*.key
+*.p12
+*.ovpn
+crash.log
+crash.*.log
+# Local artifacts and dependency caches
+.tools/
+.preview/
+.gradle/
+node_modules/
+dist/
+build/
+*.tar
+*.tar.gz
+.DS_Store
+
