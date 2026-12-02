@@ -1,4 +1,4 @@
-import type { Dashboard, Payment, PaymentDetail } from '../types/payment'
+import type { Dashboard, ObservedStep, Payment, PaymentDetail } from '../types/payment'
 
 // 고정된 화면 예시다. 실제 DB 관측·계산·결제 처리 결과가 아니다.
 const payments: Payment[] = [
@@ -23,33 +23,24 @@ export const sampleDashboard: Dashboard = {
   ],
   payments,
 }
+const sampleStages = (names: string[], at: string): ObservedStep[] => names.map(name => ({ name, at, scope: ['REQUEST_REGISTRATION_COMMITTED', 'PAYMENT_AND_TRANSFER_RECORDED'].includes(name) ? 'COMMITTED_RESULT' : 'EXECUTION_OBSERVATION', note: '고정 샘플 단계 · 실제 실행 증거 아님' }))
 const detailEntries: PaymentDetail[] = payments.map(payment => ({
   payment,
+  confirmation: payment.status === 'PROCESSING' ? 'PENDING' : 'CONFIRMED',
+  observedAt: sampleDashboard.observedAt,
   transfer: payment.id === 'sample-001' ? {
     id: 'sample-transfer-001', amount: 12000, committedAt: '2026-12-01T11:28:00Z',
     buyerBefore: 100000, buyerAfter: 88000, merchantBefore: 0, merchantAfter: 12000,
   } : null,
   attempts: payment.id === 'sample-001' ? [
-    { id: 'sample-attempt-001', outcome: '커밋 완료 예시', startedAt: payment.createdAt, error: null, steps: [
-      { name: '구매자 차감 SQL 실행', at: null, note: '트랜잭션 내부 변경 시도' },
-      { name: '가맹점 증가 SQL 실행', at: null, note: '트랜잭션 내부 변경 시도' },
-      { name: '커밋 완료', at: '2026-12-01T11:28:00Z', note: '금액 이동 1건 확정' },
-    ] },
-    { id: 'sample-attempt-002', outcome: '기존 결과 반환 예시', startedAt: '2026-12-01T11:28:10Z', error: null, steps: [
-      { name: '동일 요청 키 확인', at: null, note: '추가 금액 이동 없이 기존 결과 반환' },
-    ] },
+    { id: 'sample-attempt-001', requestId: 'sample-request-001', kind: 'EXECUTE', instanceId: 'sample-01', outcome: 'SUCCEEDED', startedAt: payment.createdAt, finishedAt: payment.createdAt, error: null, steps: sampleStages(['REQUEST_REGISTRATION_COMMITTED', 'PAYMENT_LOCK_ACQUIRED', 'WALLETS_LOCK_ACQUIRED', 'BUYER_DEBIT_EXECUTED', 'MERCHANT_CREDIT_EXECUTED', 'TRANSFER_INSERT_EXECUTED', 'SUCCESS_STATUS_UPDATED', 'PAYMENT_AND_TRANSFER_RECORDED'], payment.createdAt) },
+    { id: 'sample-attempt-002', requestId: 'sample-request-002', kind: 'REPLAY', instanceId: 'sample-02', outcome: 'REPLAYED', startedAt: '2026-12-01T11:28:10Z', finishedAt: '2026-12-01T11:28:10Z', error: null, steps: sampleStages(['REQUEST_REGISTERED'], '2026-12-01T11:28:10Z') },
   ] : payment.id === 'sample-002' ? [
-    { id: 'sample-attempt-003', outcome: '롤백 예시', startedAt: payment.createdAt, error: '테스트 오류 주입 예시', steps: [
-      { name: '구매자 차감 SQL 실행', at: null, note: '변경 시도이며 확정된 차감이 아님' },
-      { name: '차감 직후 오류 주입', at: null, note: '테스트 전용 옵션' },
-      { name: '롤백', at: null, note: '차감 취소 · 커밋된 금액 이동 없음' },
-    ] },
+    { id: 'sample-attempt-003', kind: 'EXECUTE', instanceId: 'sample-01', outcome: 'ROLLED_BACK', startedAt: payment.createdAt, finishedAt: payment.createdAt, error: '테스트 오류 주입 예시', steps: sampleStages(['REQUEST_REGISTRATION_COMMITTED', 'PAYMENT_LOCK_ACQUIRED', 'WALLETS_LOCK_ACQUIRED', 'BUYER_DEBIT_EXECUTED', 'EXECUTION_ROLLBACK_CONFIRMED'], payment.createdAt) },
   ] : payment.id === 'sample-003' ? [
-    { id: 'sample-attempt-004', outcome: '잔액 부족 거부 예시', startedAt: payment.createdAt, error: '잔액 부족', steps: [
-      { name: '잔액 조건 확인', at: null, note: '금액 이동 없음' },
-    ] },
+    { id: 'sample-attempt-004', kind: 'EXECUTE', instanceId: 'sample-01', outcome: 'REJECTED', startedAt: payment.createdAt, finishedAt: payment.createdAt, error: '잔액 부족', steps: sampleStages(['REQUEST_REGISTRATION_COMMITTED', 'PAYMENT_LOCK_ACQUIRED', 'WALLETS_LOCK_ACQUIRED', 'EXECUTION_ROLLBACK_CONFIRMED'], payment.createdAt) },
   ] : [
-    { id: 'sample-attempt-005', kind: 'EXECUTE', instanceId: 'sample-app-01', outcome: '처리 중 예시', startedAt: payment.createdAt, error: null, steps: [] },
+    { id: 'sample-attempt-005', kind: 'EXECUTE', instanceId: 'sample-01', outcome: 'STARTED', startedAt: payment.createdAt, finishedAt: null, error: null, steps: [] },
   ],
 }))
 export const sampleDetails = Object.fromEntries(detailEntries.map(detail => [detail.payment.id, detail]))

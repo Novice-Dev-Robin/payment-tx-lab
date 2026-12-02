@@ -11,6 +11,8 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 @Component("labRequestContextFilter")
 public class RequestContextFilter extends OncePerRequestFilter {
+    private final LabProperties properties;
+    public RequestContextFilter(LabProperties properties) { this.properties=properties; }
     static final String ATTRIBUTE = RequestContextFilter.class.getName();
     static UUID requestId(HttpServletRequest request) { return (UUID) request.getAttribute(ATTRIBUTE); }
     @Override
@@ -19,6 +21,7 @@ public class RequestContextFilter extends OncePerRequestFilter {
         UUID id=UUID.randomUUID();
         request.setAttribute(ATTRIBUTE,id);
         response.setHeader("X-Request-Id",id.toString());
+        response.setHeader("X-App-Instance",properties.instanceId());
         response.setHeader("Cache-Control","no-store");
         chain.doFilter(request,response);
     }
