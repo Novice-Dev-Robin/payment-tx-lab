@@ -1,0 +1,25 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-02T15:08:14.144Z  INFO 1 --- [payment-tx-lab] [           main] c.e.paymentlab.PaymentLabApplication     : Starting PaymentLabApplication v0.1.0 using Java 21.0.13.1 with PID 1 (/app/application.jar started by paymentlab in /app)
+2026-12-02T15:08:14.152Z  INFO 1 --- [payment-tx-lab] [           main] c.e.paymentlab.PaymentLabApplication     : The following 1 profile is active: "test"
+2026-12-02T15:08:18.226Z  INFO 1 --- [payment-tx-lab] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-02T15:08:18.295Z  INFO 1 --- [payment-tx-lab] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-02T15:08:18.298Z  INFO 1 --- [payment-tx-lab] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-02T15:08:18.821Z  INFO 1 --- [payment-tx-lab] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-02T15:08:18.830Z  INFO 1 --- [payment-tx-lab] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 4525 ms
+2026-12-02T15:08:21.615Z  INFO 1 --- [payment-tx-lab] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-02T15:08:21.644Z  INFO 1 --- [payment-tx-lab] [           main] c.e.paymentlab.PaymentLabApplication     : Started PaymentLabApplication in 9.091 seconds (process running for 10.991)
+2026-12-02T15:08:22.089Z  INFO 1 --- [payment-tx-lab] [0.0-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-02T15:08:22.090Z  INFO 1 --- [payment-tx-lab] [0.0-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-02T15:08:22.093Z  INFO 1 --- [payment-tx-lab] [0.0-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-02T15:08:22.136Z  INFO 1 --- [payment-tx-lab] [0.0-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-02T15:08:22.395Z  INFO 1 --- [payment-tx-lab] [0.0-8080-exec-1] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@25678757
+2026-12-02T15:08:22.399Z  INFO 1 --- [payment-tx-lab] [0.0-8080-exec-1] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.

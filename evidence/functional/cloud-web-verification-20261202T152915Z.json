@@ -1,0 +1,751 @@
+{
+  "checked_at_utc": "2026-12-02T15:29:15.378222+00:00",
+  "web_deployment": {
+    "completed_at_utc": "2026-12-02T15:23:48.326491+00:00",
+    "image_id": "sha256:c8532c438048c616ab263bd242025b1ef022c7775fdfd5aa6f1ee929e8a0a61a",
+    "archive_sha256": "91e31adb94a0dbce2efb00b914e2fa3b5daa4111876e059a99fa13027f343b96",
+    "deployment_script_sha256": "58e0814f2f2a2829b591e3da98fada52a1a3e9e2c05d991e289e421df32a68f8",
+    "nginx_syntax_valid": true,
+    "nginx_version": "nginx version: nginx/1.30.8",
+    "previous_deployment": {
+      "completed_at_utc": "2026-12-02T15:17:45.920793+00:00",
+      "image_id": "sha256:651f0d3d6d4bf1dcdfa9f770cc842b65e0ad67219a38410eb51e81a098d326c2",
+      "archive_sha256": "e32ea285515bf1c93a21f2a3832504c2fb57a7e2f8adfce9f18226565a2ae00e",
+      "deployment_script_sha256": "58e0814f2f2a2829b591e3da98fada52a1a3e9e2c05d991e289e421df32a68f8",
+      "nginx_syntax_valid": true,
+      "nginx_version": "nginx version: nginx/1.30.8",
+      "ready_up": true
+    },
+    "previous_container_preserved": "payment-lab-web-before-http-uuid-20261202t152339z",
+    "frontend_tests_passed": 35,
+    "typecheck_and_build_passed": true,
+    "reason": "Fix private-IP HTTP randomUUID unavailability with getRandomValues-based UUID v4"
+  },
+  "original_browser_failure": {
+    "message": "crypto.randomUUID is not a function",
+    "observed_with": "integrated browser on private-IP HTTP before frontend fix",
+    "fixed": true
+  },
+  "browser_evidence": "evidence/functional/cloud-browser-20261202T152716Z.json",
+  "browser_checks_passed": 13,
+  "frontend_tests_passed": 35,
+  "frontend_typecheck_and_build_passed": true,
+  "nginx_post_count": 64,
+  "nginx_post_distribution": {
+    "app-02": 33,
+    "app-01": 31
+  },
+  "browser_post_http_status_counts": {
+    "201": 22,
+    "200": 16,
+    "409": 21,
+    "422": 1,
+    "202": 4
+  },
+  "nginx_browser_request_id_matches": true,
+  "sql": {
+    "wallets": 2,
+    "payments": 44,
+    "transfers": 22,
+    "attempts": 64,
+    "total_balance": 100000,
+    "minimum_balance": 3100,
+    "status_transfer_mismatches": 0,
+    "wallet_ledger_mismatches": 0,
+    "attempt_rows": [
+      {
+        "requestId": "3c80b075-a6e1-4120-bb08-d75cf6733767",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "ab93f625-c02b-422a-a989-b0b57285d2e7",
+        "instance": "app-02",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "1c00d600-27ed-4883-aadf-097be3aac218",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "ab370f53-fddf-48d3-be4e-b7465d81bfd5",
+        "instance": "app-01",
+        "outcome": "REJECTED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "69592e19-79cb-434d-a591-bf51ba906c49",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "2415c005-4967-425c-98c2-ce32ca17b0e4",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "cdb191a3-1e17-4359-be5c-501f7e6fb5d0",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "5e7154dd-18cd-4b7a-a8e7-bacc2ac72437",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "6a112603-7e78-4bbe-9ebb-a12b25782a5d",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "61033140-13fc-4e9f-b2fb-4ce5f54aa067",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "c42997ef-50fd-4433-a99c-2259f9953ca2",
+        "instance": "app-01",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "a7aa752a-4d3b-4639-85d3-984f76001696",
+        "instance": "app-01",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "978413cd-1436-4236-b1b8-1f4d508ba049",
+        "instance": "app-01",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "9d3b730b-0b67-46ad-adbf-7a318db90106",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "f4ffba06-b1bd-49d7-a2ae-560ea4ee308f",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "0c0ebea1-f398-4fea-bf0c-603aba467986",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "29536263-4906-4128-8d65-01dff0d9ef78",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "61b3a47b-b4fa-48d1-b931-acd2006ce09e",
+        "instance": "app-02",
+        "outcome": "IN_PROGRESS",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "3534726f-8619-426c-8428-c69969a3ea9d",
+        "instance": "app-02",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "2f8ef3a2-c2ba-4f83-9f13-dac3f8c5aac3",
+        "instance": "app-02",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "e4feb049-9cec-42ab-b19b-3177a4ebb6af",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "82fcc3e5-bb33-4318-9f8c-551725132b3f",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "c061a82c-6384-4a88-b475-05aa599e9ab7",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "ca2d64dc-baab-492d-8e3d-24a4fb6b6361",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "09f6e802-ca47-4749-ac7d-2864ad82e272",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "6cde94a7-f468-4d41-a2dc-9737e0f968a3",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "ab73a528-d5c3-41ee-9ec2-d838600b8276",
+        "instance": "app-02",
+        "outcome": "IN_PROGRESS",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "c0b62e6a-10af-435d-9eb0-d76d128432de",
+        "instance": "app-02",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "b5d07dbc-82c4-4d72-b8ec-4a4de3701762",
+        "instance": "app-02",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "e4eeb53b-98e0-45c0-83ba-620c948266e2",
+        "instance": "app-02",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "d59448bd-5dd5-485b-9fbc-72ae853cebb7",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "9dbc90cc-2875-49cd-95f5-70249cbec6fc",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "7be89136-3706-4074-b5dd-56634f85ee80",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "c284a6bb-efea-4d12-98b9-161623f10b9f",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "34a13b14-4563-40dd-a81a-4d74ca6cd216",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "d6cb1d81-7cf9-4450-b0bd-cfb5a280870a",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "5b5cf4c3-f58d-4482-be90-459f366a7a4c",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "4479eec8-3f84-4f7b-a7fa-e1dd32db6a2e",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "f48627e0-baf2-40b6-85a1-722ab779830a",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "999cfef3-012d-42c7-92ca-86c188126d0b",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "4da28730-aa11-420c-8795-74f9f9b877b2",
+        "instance": "app-02",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "a77e2d26-0e3f-4c99-b63d-54db54c1fbab",
+        "instance": "app-02",
+        "outcome": "IN_PROGRESS",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "56a67d59-cc52-4cbb-bc8f-a04e06879a5a",
+        "instance": "app-02",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "8c30d4e9-f7fe-4ff6-abfe-1169ba455ec2",
+        "instance": "app-02",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "39c53011-06e9-4946-ac0d-0b23e5b8ffc5",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "b88746a7-51f5-44e2-bef2-8dc366ab5205",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "7eb602ba-15cc-42c8-be66-235ad806047a",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "0b445e5b-eb05-43f0-8895-89df232dd732",
+        "instance": "app-01",
+        "outcome": "IN_PROGRESS",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "a1e03e70-c2c8-463e-8a49-72c23db8b89e",
+        "instance": "app-01",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "e5b5aeca-5c7c-4c6a-8378-c40a67a1eaca",
+        "instance": "app-01",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "a527f1e9-6918-4ba3-b0f1-0100f9462418",
+        "instance": "app-01",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "03dd6f42-a499-4fcf-af9b-906083af57a0",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "ab4a9a35-bb20-447d-9b51-536a66882c28",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "22ebce5e-554b-4176-99be-4b357e188d11",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "396465c7-eebb-4bc3-b4fa-913a4a7c01dc",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "e7763837-058b-4191-9321-2c724eee9dd9",
+        "instance": "app-01",
+        "outcome": "SUCCEEDED",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "5a807973-d3ec-48d1-8b1f-7b5123774e9d",
+        "instance": "app-01",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "604217cd-47cb-42de-a0c4-751c35d06eab",
+        "instance": "app-01",
+        "outcome": "REPLAYED",
+        "kind": "REPLAY"
+      },
+      {
+        "requestId": "edc3ee25-beb3-4298-aa81-951ccb6c5c31",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "bf5e3775-1330-43dc-99a9-3822239cf931",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "13bf5c65-f5a6-4b6d-b605-29c1ad980503",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "2a97e132-5fbc-469d-b293-e7270fe6f4ed",
+        "instance": "app-01",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "b478dacf-bd35-47e9-92c6-3d6db0d77d6b",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      },
+      {
+        "requestId": "4b6d47f5-1493-458f-9265-25fd63aa66f4",
+        "instance": "app-02",
+        "outcome": "ROLLED_BACK",
+        "kind": "EXECUTE"
+      }
+    ],
+    "duplicate_payments": [
+      {
+        "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+        "transfers": 1,
+        "attempts": 20
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "HTML entry via Nginx",
+      "passed": true
+    },
+    {
+      "name": "built JS delivered",
+      "passed": true
+    },
+    {
+      "name": "web image / host network / limits",
+      "passed": true
+    },
+    {
+      "name": "correct two upstreams / no backend secrets in web",
+      "passed": true
+    },
+    {
+      "name": "web env root / 600",
+      "passed": true
+    },
+    {
+      "name": "64 unique POST observations match Nginx log",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 6",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 7",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 8",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 9",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 10",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 11",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 12",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 13",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 14",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 15",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 16",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 17",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 18",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 19",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 20",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 21",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 22",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 23",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 24",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 25",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 26",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 27",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 28",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 29",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 30",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 31",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 32",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 33",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 34",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 35",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 36",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 37",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 38",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 39",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 40",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 41",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 42",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 43",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 44",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 45",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 46",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 47",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 48",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 49",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 50",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 51",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 52",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 53",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 54",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 55",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 56",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 57",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 58",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 59",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 60",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 61",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 62",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 63",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 64",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 65",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 66",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 67",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 68",
+      "passed": true
+    },
+    {
+      "name": "Nginx upstream / browser response 69",
+      "passed": true
+    },
+    {
+      "name": "SQL row counts / conserved funds / ledger",
+      "passed": true
+    },
+    {
+      "name": "SQL all attempts match browser request / instance",
+      "passed": true
+    },
+    {
+      "name": "SQL duplicate 20 attempts / one transfer",
+      "passed": true
+    },
+    {
+      "name": "pre-fix container stopped and preserved",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "full_vm_failure_tested": false,
+  "load_slo_tested": false,
+  "backup_restore_tested": false
+}

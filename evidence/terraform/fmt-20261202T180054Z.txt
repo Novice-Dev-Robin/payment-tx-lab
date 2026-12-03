@@ -1,0 +1,5 @@
+UTC: 20261202T180054Z
+Action: fmt
+Exit code: 0
+Resource IDs/IPs and credentials redacted; apply was not executed.
+

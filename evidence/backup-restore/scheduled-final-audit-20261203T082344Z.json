@@ -1,0 +1,54 @@
+{
+  "checked_at_utc": "2026-12-03T08:23:44.234939+00:00",
+  "all_passed": true,
+  "server": {
+    "status": {
+      "last_success": {
+        "owner": "payment-lab-scheduled-backup-v1",
+        "run": "20261203T082200Z_d80f4b57",
+        "started_at_utc": "2026-12-03T08:22:00.549882+00:00",
+        "completed_at_utc": "2026-12-03T08:22:01.523772+00:00",
+        "snapshot_observed_at": "2026-12-03T08:22:00.720361+00:00",
+        "bytes": 1409505,
+        "sha256": "0488eba66546ce46c21c70a374cdaabf56c2be2a9aa236cc423e3cc7a1fa24c8",
+        "snapshot_checks_passed": true,
+        "catalog_checked": true,
+        "restore_tested": false
+      },
+      "last_attempt": {
+        "run": "20261203T082200Z_d80f4b57",
+        "started_at_utc": "2026-12-03T08:22:00.549882+00:00",
+        "completed_at_utc": "2026-12-03T08:22:01.536323+00:00",
+        "result": "success"
+      },
+      "removed_runs": [],
+      "checked_at_utc": "2026-12-03T08:23:40.737779+00:00",
+      "snapshot_age_seconds": 100.017404,
+      "local_snapshot_fresh": true,
+      "stale_threshold_seconds": 300,
+      "external_copy_automated": false,
+      "keep_successful": 30,
+      "interval_seconds": 120
+    },
+    "successful_runs": 4,
+    "modes_valid": true,
+    "timer_active": "active",
+    "timer_enabled": "enabled",
+    "service_properties": "Result=success\nExecMainStatus=0",
+    "source_db_healthy": true,
+    "temporary_running": [],
+    "manual_restore_dump_sha256": "e16f36b7d8425d14b3c200d2e5519c76efc54b7e89e4767e8db408b7578eb8b6",
+    "recovery_ports_closed": true
+  },
+  "source_snapshot_unchanged": true,
+  "off_host_hash_and_permissions_verified": true,
+  "installed_scripts_match_source": true,
+  "source_four_services_running": true,
+  "manual_restore_dump_preserved": true,
+  "secret_or_private_identifier_matches": 0,
+  "backup_ignored_by_git": true,
+  "markdown_links_checked": 316,
+  "local_safety_tests_passed": 25,
+  "off_host_copy_automated": false,
+  "retention_live_threshold_not_exercised": true
+}

@@ -1,0 +1,89 @@
+{
+  "checked_at_utc": "2026-12-02T11:13:29.283283+00:00",
+  "operation": "initial VM creation verification",
+  "instances": [
+    {
+      "role": "app-01",
+      "name": "payment-lab-app-01",
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_MiB": 2048,
+      "offering": "Small",
+      "template": "Ubuntu_24.04",
+      "root_disk_GiB": [
+        20
+      ],
+      "ip_matches_terraform": true,
+      "ssh": {
+        "tcp_22": true,
+        "ssh_banner": true,
+        "authenticated": false
+      }
+    },
+    {
+      "role": "app-02",
+      "name": "payment-lab-app-02",
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_MiB": 2048,
+      "offering": "Small",
+      "template": "Ubuntu_24.04",
+      "root_disk_GiB": [
+        20
+      ],
+      "ip_matches_terraform": true,
+      "ssh": {
+        "tcp_22": true,
+        "ssh_banner": true,
+        "authenticated": false
+      }
+    },
+    {
+      "role": "db-01",
+      "name": "payment-lab-db-01",
+      "state": "Running",
+      "cpu_cores": 2,
+      "memory_MiB": 4096,
+      "offering": "Medium",
+      "template": "Ubuntu_24.04",
+      "root_disk_GiB": [
+        20
+      ],
+      "ip_matches_terraform": true,
+      "ssh": {
+        "tcp_22": true,
+        "ssh_banner": true,
+        "authenticated": false
+      }
+    },
+    {
+      "role": "web-01",
+      "name": "payment-lab-web-01",
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_MiB": 2048,
+      "offering": "Small",
+      "template": "Ubuntu_24.04",
+      "root_disk_GiB": [
+        20
+      ],
+      "ip_matches_terraform": true,
+      "ssh": {
+        "tcp_22": true,
+        "ssh_banner": true,
+        "authenticated": false
+      }
+    }
+  ],
+  "account_vm_count": 9,
+  "remaining_quota": {
+    "vmavailable": "7",
+    "cpuavailable": "3",
+    "memoryavailable": "6144",
+    "primarystorageavailable": "40",
+    "volumeavailable": "6"
+  },
+  "all_running": true,
+  "post_apply_plan_exit_code": 0,
+  "post_apply_no_changes": true
+}

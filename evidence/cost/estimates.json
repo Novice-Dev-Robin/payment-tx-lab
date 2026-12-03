@@ -1,0 +1,503 @@
+{
+  "calculated_at_utc": "2026-12-03T08:40:00.676470+00:00",
+  "source_prices": "aws-prices.json",
+  "source_resources": "solid-resources.json",
+  "cases": {
+    "monthly_base": {
+      "comparison_only": true,
+      "solid_actual_bill_usd": null,
+      "currency": "USD",
+      "region": "ap-northeast-2",
+      "assumptions": {
+        "compute_hours": "730",
+        "storage_hours": "730",
+        "ipv4_hours": "730",
+        "month_hours": "730",
+        "egress_billing_gb": "50",
+        "allocated_free_egress_gb": "100",
+        "public_ipv4_count": 1,
+        "root_storage_gb": 80,
+        "t3_billable_surplus_vcpu_hours": "0",
+        "app_size": "small",
+        "tax_included": false,
+        "local_backup_already_inside_root_storage": true
+      },
+      "instances": {
+        "web-01": "t3.small",
+        "app-01": "t3.small",
+        "app-02": "t3.small",
+        "db-01": "c6i.large"
+      },
+      "per_vm_compute_usd": {
+        "web-01": "18.98",
+        "app-01": "18.98",
+        "app-02": "18.98",
+        "db-01": "70.08"
+      },
+      "line_items_usd": {
+        "compute": "127.02",
+        "root_storage": "7.30",
+        "public_ipv4": "3.65",
+        "internet_egress": "0.00",
+        "t3_surplus_cpu": "0.00"
+      },
+      "unrounded_line_items_usd": {
+        "compute": "127.0200000000",
+        "root_storage": "7.2960000000",
+        "public_ipv4": "3.650",
+        "internet_egress": "0E-10",
+        "t3_surplus_cpu": "0.00"
+      },
+      "subtotal_usd": "137.97",
+      "unrounded_subtotal_usd": "137.9660000000",
+      "per_assumed_monthly_user_usd": {
+        "1": "137.97",
+        "10": "13.80",
+        "100": "1.38"
+      },
+      "excluded": [
+        "VAT/taxes and FX",
+        "automated off-host backup and storage",
+        "NAT/VPN/ALB/managed database",
+        "DNS/domain/TLS operations",
+        "cross-AZ traffic, extra IOPS and paid monitoring",
+        "developer labor and existing Mac costs"
+      ],
+      "limits": [
+        "No performance equivalence between Solid and AWS",
+        "730 hours is a comparison convention, not a monthly billing calendar",
+        "Egress and surplus credits are assumptions, not measured consumption",
+        "No AWS resources were deployed"
+      ]
+    },
+    "monthly_app_medium": {
+      "comparison_only": true,
+      "solid_actual_bill_usd": null,
+      "currency": "USD",
+      "region": "ap-northeast-2",
+      "assumptions": {
+        "compute_hours": "730",
+        "storage_hours": "730",
+        "ipv4_hours": "730",
+        "month_hours": "730",
+        "egress_billing_gb": "50",
+        "allocated_free_egress_gb": "100",
+        "public_ipv4_count": 1,
+        "root_storage_gb": 80,
+        "t3_billable_surplus_vcpu_hours": "0",
+        "app_size": "medium",
+        "tax_included": false,
+        "local_backup_already_inside_root_storage": true
+      },
+      "instances": {
+        "web-01": "t3.small",
+        "app-01": "t3.medium",
+        "app-02": "t3.medium",
+        "db-01": "c6i.large"
+      },
+      "per_vm_compute_usd": {
+        "web-01": "18.98",
+        "app-01": "37.96",
+        "app-02": "37.96",
+        "db-01": "70.08"
+      },
+      "line_items_usd": {
+        "compute": "164.98",
+        "root_storage": "7.30",
+        "public_ipv4": "3.65",
+        "internet_egress": "0.00",
+        "t3_surplus_cpu": "0.00"
+      },
+      "unrounded_line_items_usd": {
+        "compute": "164.9800000000",
+        "root_storage": "7.2960000000",
+        "public_ipv4": "3.650",
+        "internet_egress": "0E-10",
+        "t3_surplus_cpu": "0.00"
+      },
+      "subtotal_usd": "175.93",
+      "unrounded_subtotal_usd": "175.9260000000",
+      "per_assumed_monthly_user_usd": {
+        "1": "175.93",
+        "10": "17.59",
+        "100": "1.76"
+      },
+      "excluded": [
+        "VAT/taxes and FX",
+        "automated off-host backup and storage",
+        "NAT/VPN/ALB/managed database",
+        "DNS/domain/TLS operations",
+        "cross-AZ traffic, extra IOPS and paid monitoring",
+        "developer labor and existing Mac costs"
+      ],
+      "limits": [
+        "No performance equivalence between Solid and AWS",
+        "730 hours is a comparison convention, not a monthly billing calendar",
+        "Egress and surplus credits are assumptions, not measured consumption",
+        "No AWS resources were deployed"
+      ]
+    },
+    "monthly_500gb": {
+      "comparison_only": true,
+      "solid_actual_bill_usd": null,
+      "currency": "USD",
+      "region": "ap-northeast-2",
+      "assumptions": {
+        "compute_hours": "730",
+        "storage_hours": "730",
+        "ipv4_hours": "730",
+        "month_hours": "730",
+        "egress_billing_gb": "500",
+        "allocated_free_egress_gb": "100",
+        "public_ipv4_count": 1,
+        "root_storage_gb": 80,
+        "t3_billable_surplus_vcpu_hours": "0",
+        "app_size": "small",
+        "tax_included": false,
+        "local_backup_already_inside_root_storage": true
+      },
+      "instances": {
+        "web-01": "t3.small",
+        "app-01": "t3.small",
+        "app-02": "t3.small",
+        "db-01": "c6i.large"
+      },
+      "per_vm_compute_usd": {
+        "web-01": "18.98",
+        "app-01": "18.98",
+        "app-02": "18.98",
+        "db-01": "70.08"
+      },
+      "line_items_usd": {
+        "compute": "127.02",
+        "root_storage": "7.30",
+        "public_ipv4": "3.65",
+        "internet_egress": "50.40",
+        "t3_surplus_cpu": "0.00"
+      },
+      "unrounded_line_items_usd": {
+        "compute": "127.0200000000",
+        "root_storage": "7.2960000000",
+        "public_ipv4": "3.650",
+        "internet_egress": "50.4000000000",
+        "t3_surplus_cpu": "0.00"
+      },
+      "subtotal_usd": "188.37",
+      "unrounded_subtotal_usd": "188.3660000000",
+      "per_assumed_monthly_user_usd": {
+        "1": "188.37",
+        "10": "18.84",
+        "100": "1.88"
+      },
+      "excluded": [
+        "VAT/taxes and FX",
+        "automated off-host backup and storage",
+        "NAT/VPN/ALB/managed database",
+        "DNS/domain/TLS operations",
+        "cross-AZ traffic, extra IOPS and paid monitoring",
+        "developer labor and existing Mac costs"
+      ],
+      "limits": [
+        "No performance equivalence between Solid and AWS",
+        "730 hours is a comparison convention, not a monthly billing calendar",
+        "Egress and surplus credits are assumptions, not measured consumption",
+        "No AWS resources were deployed"
+      ]
+    },
+    "monthly_no_free_transfer_left": {
+      "comparison_only": true,
+      "solid_actual_bill_usd": null,
+      "currency": "USD",
+      "region": "ap-northeast-2",
+      "assumptions": {
+        "compute_hours": "730",
+        "storage_hours": "730",
+        "ipv4_hours": "730",
+        "month_hours": "730",
+        "egress_billing_gb": "50",
+        "allocated_free_egress_gb": "0",
+        "public_ipv4_count": 1,
+        "root_storage_gb": 80,
+        "t3_billable_surplus_vcpu_hours": "0",
+        "app_size": "small",
+        "tax_included": false,
+        "local_backup_already_inside_root_storage": true
+      },
+      "instances": {
+        "web-01": "t3.small",
+        "app-01": "t3.small",
+        "app-02": "t3.small",
+        "db-01": "c6i.large"
+      },
+      "per_vm_compute_usd": {
+        "web-01": "18.98",
+        "app-01": "18.98",
+        "app-02": "18.98",
+        "db-01": "70.08"
+      },
+      "line_items_usd": {
+        "compute": "127.02",
+        "root_storage": "7.30",
+        "public_ipv4": "3.65",
+        "internet_egress": "6.30",
+        "t3_surplus_cpu": "0.00"
+      },
+      "unrounded_line_items_usd": {
+        "compute": "127.0200000000",
+        "root_storage": "7.2960000000",
+        "public_ipv4": "3.650",
+        "internet_egress": "6.3000000000",
+        "t3_surplus_cpu": "0.00"
+      },
+      "subtotal_usd": "144.27",
+      "unrounded_subtotal_usd": "144.2660000000",
+      "per_assumed_monthly_user_usd": {
+        "1": "144.27",
+        "10": "14.43",
+        "100": "1.44"
+      },
+      "excluded": [
+        "VAT/taxes and FX",
+        "automated off-host backup and storage",
+        "NAT/VPN/ALB/managed database",
+        "DNS/domain/TLS operations",
+        "cross-AZ traffic, extra IOPS and paid monitoring",
+        "developer labor and existing Mac costs"
+      ],
+      "limits": [
+        "No performance equivalence between Solid and AWS",
+        "730 hours is a comparison convention, not a monthly billing calendar",
+        "Egress and surplus credits are assumptions, not measured consumption",
+        "No AWS resources were deployed"
+      ]
+    },
+    "demo_48h_release_all": {
+      "comparison_only": true,
+      "solid_actual_bill_usd": null,
+      "currency": "USD",
+      "region": "ap-northeast-2",
+      "assumptions": {
+        "compute_hours": "48",
+        "storage_hours": "48",
+        "ipv4_hours": "48",
+        "month_hours": "730",
+        "egress_billing_gb": "50",
+        "allocated_free_egress_gb": "100",
+        "public_ipv4_count": 1,
+        "root_storage_gb": 80,
+        "t3_billable_surplus_vcpu_hours": "0",
+        "app_size": "small",
+        "tax_included": false,
+        "local_backup_already_inside_root_storage": true
+      },
+      "instances": {
+        "web-01": "t3.small",
+        "app-01": "t3.small",
+        "app-02": "t3.small",
+        "db-01": "c6i.large"
+      },
+      "per_vm_compute_usd": {
+        "web-01": "1.25",
+        "app-01": "1.25",
+        "app-02": "1.25",
+        "db-01": "4.61"
+      },
+      "line_items_usd": {
+        "compute": "8.35",
+        "root_storage": "0.48",
+        "public_ipv4": "0.24",
+        "internet_egress": "0.00",
+        "t3_surplus_cpu": "0.00"
+      },
+      "unrounded_line_items_usd": {
+        "compute": "8.3520000000",
+        "root_storage": "0.4797369863013698630136986301",
+        "public_ipv4": "0.240",
+        "internet_egress": "0E-10",
+        "t3_surplus_cpu": "0.00"
+      },
+      "subtotal_usd": "9.07",
+      "unrounded_subtotal_usd": "9.071736986301369863013698630",
+      "per_assumed_monthly_user_usd": {
+        "1": "9.07",
+        "10": "0.91",
+        "100": "0.09"
+      },
+      "excluded": [
+        "VAT/taxes and FX",
+        "automated off-host backup and storage",
+        "NAT/VPN/ALB/managed database",
+        "DNS/domain/TLS operations",
+        "cross-AZ traffic, extra IOPS and paid monitoring",
+        "developer labor and existing Mac costs"
+      ],
+      "limits": [
+        "No performance equivalence between Solid and AWS",
+        "730 hours is a comparison convention, not a monthly billing calendar",
+        "Egress and surplus credits are assumptions, not measured consumption",
+        "No AWS resources were deployed"
+      ]
+    },
+    "demo_48h_keep_storage_and_ip_month": {
+      "comparison_only": true,
+      "solid_actual_bill_usd": null,
+      "currency": "USD",
+      "region": "ap-northeast-2",
+      "assumptions": {
+        "compute_hours": "48",
+        "storage_hours": "730",
+        "ipv4_hours": "730",
+        "month_hours": "730",
+        "egress_billing_gb": "50",
+        "allocated_free_egress_gb": "100",
+        "public_ipv4_count": 1,
+        "root_storage_gb": 80,
+        "t3_billable_surplus_vcpu_hours": "0",
+        "app_size": "small",
+        "tax_included": false,
+        "local_backup_already_inside_root_storage": true
+      },
+      "instances": {
+        "web-01": "t3.small",
+        "app-01": "t3.small",
+        "app-02": "t3.small",
+        "db-01": "c6i.large"
+      },
+      "per_vm_compute_usd": {
+        "web-01": "1.25",
+        "app-01": "1.25",
+        "app-02": "1.25",
+        "db-01": "4.61"
+      },
+      "line_items_usd": {
+        "compute": "8.35",
+        "root_storage": "7.30",
+        "public_ipv4": "3.65",
+        "internet_egress": "0.00",
+        "t3_surplus_cpu": "0.00"
+      },
+      "unrounded_line_items_usd": {
+        "compute": "8.3520000000",
+        "root_storage": "7.2960000000",
+        "public_ipv4": "3.650",
+        "internet_egress": "0E-10",
+        "t3_surplus_cpu": "0.00"
+      },
+      "subtotal_usd": "19.30",
+      "unrounded_subtotal_usd": "19.2980000000",
+      "per_assumed_monthly_user_usd": {
+        "1": "19.30",
+        "10": "1.93",
+        "100": "0.19"
+      },
+      "excluded": [
+        "VAT/taxes and FX",
+        "automated off-host backup and storage",
+        "NAT/VPN/ALB/managed database",
+        "DNS/domain/TLS operations",
+        "cross-AZ traffic, extra IOPS and paid monitoring",
+        "developer labor and existing Mac costs"
+      ],
+      "limits": [
+        "No performance equivalence between Solid and AWS",
+        "730 hours is a comparison convention, not a monthly billing calendar",
+        "Egress and surplus credits are assumptions, not measured consumption",
+        "No AWS resources were deployed"
+      ]
+    },
+    "monthly_100_surplus_vcpu_hours": {
+      "comparison_only": true,
+      "solid_actual_bill_usd": null,
+      "currency": "USD",
+      "region": "ap-northeast-2",
+      "assumptions": {
+        "compute_hours": "730",
+        "storage_hours": "730",
+        "ipv4_hours": "730",
+        "month_hours": "730",
+        "egress_billing_gb": "50",
+        "allocated_free_egress_gb": "100",
+        "public_ipv4_count": 1,
+        "root_storage_gb": 80,
+        "t3_billable_surplus_vcpu_hours": "100",
+        "app_size": "small",
+        "tax_included": false,
+        "local_backup_already_inside_root_storage": true
+      },
+      "instances": {
+        "web-01": "t3.small",
+        "app-01": "t3.small",
+        "app-02": "t3.small",
+        "db-01": "c6i.large"
+      },
+      "per_vm_compute_usd": {
+        "web-01": "18.98",
+        "app-01": "18.98",
+        "app-02": "18.98",
+        "db-01": "70.08"
+      },
+      "line_items_usd": {
+        "compute": "127.02",
+        "root_storage": "7.30",
+        "public_ipv4": "3.65",
+        "internet_egress": "0.00",
+        "t3_surplus_cpu": "5.00"
+      },
+      "unrounded_line_items_usd": {
+        "compute": "127.0200000000",
+        "root_storage": "7.2960000000",
+        "public_ipv4": "3.650",
+        "internet_egress": "0E-10",
+        "t3_surplus_cpu": "5.00"
+      },
+      "subtotal_usd": "142.97",
+      "unrounded_subtotal_usd": "142.9660000000",
+      "per_assumed_monthly_user_usd": {
+        "1": "142.97",
+        "10": "14.30",
+        "100": "1.43"
+      },
+      "excluded": [
+        "VAT/taxes and FX",
+        "automated off-host backup and storage",
+        "NAT/VPN/ALB/managed database",
+        "DNS/domain/TLS operations",
+        "cross-AZ traffic, extra IOPS and paid monitoring",
+        "developer labor and existing Mac costs"
+      ],
+      "limits": [
+        "No performance equivalence between Solid and AWS",
+        "730 hours is a comparison convention, not a monthly billing calendar",
+        "Egress and surplus credits are assumptions, not measured consumption",
+        "No AWS resources were deployed"
+      ]
+    }
+  },
+  "activity_assumptions": {
+    "active_hours_per_month": 30,
+    "base_rps": 5,
+    "growth_rps": 50,
+    "base_requests": 540000,
+    "growth_requests": 5400000,
+    "payment_fraction": "0.10",
+    "base_new_payments": 54000,
+    "growth_new_payments": 540000,
+    "measured_monthly_activity": false,
+    "base_allocated_egress_gb": 50,
+    "growth_allocated_egress_gb": 500
+  },
+  "allocated_cost_per_million_requests_usd": {
+    "base": "255.49",
+    "growth_with_500gb_budget": "34.88"
+  },
+  "actual_solid_project_bill": null,
+  "actual_historical_vm_running_hours_complete": false,
+  "assumptions_not_measurements": [
+    "730h comparison month",
+    "48h demo lifetime",
+    "1/10/100 monthly users",
+    "30h active workload",
+    "50/500 GB egress",
+    "zero baseline T3 surplus charges"
+  ]
+}

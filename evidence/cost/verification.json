@@ -1,0 +1,58 @@
+{
+  "checked_at_utc": "2026-12-03T08:47:42.712709+00:00",
+  "all_passed": true,
+  "commands": [
+    {
+      "command": "python3 scripts/estimate-cost.py",
+      "exit_code": 0,
+      "matches_saved_evidence": true
+    },
+    {
+      "command": "python3 scripts/estimate-cost.py --egress-gb 500",
+      "exit_code": 0,
+      "matches_saved_evidence": true
+    },
+    {
+      "command": "python3 scripts/estimate-cost.py --free-egress-gb 0",
+      "exit_code": 0,
+      "matches_saved_evidence": true
+    },
+    {
+      "command": "python3 scripts/estimate-cost.py --app-size medium",
+      "exit_code": 0,
+      "matches_saved_evidence": true
+    },
+    {
+      "command": "python3 scripts/estimate-cost.py --compute-hours 48 --storage-hours 48 --ipv4-hours 48",
+      "exit_code": 0,
+      "matches_saved_evidence": true
+    },
+    {
+      "command": "python3 scripts/estimate-cost.py --compute-hours 48",
+      "exit_code": 0,
+      "matches_saved_evidence": true
+    },
+    {
+      "command": "python3 scripts/estimate-cost.py --surplus-vcpu-hours 100",
+      "exit_code": 0,
+      "matches_saved_evidence": true
+    }
+  ],
+  "cost_tests_passed": 5,
+  "invalid_cli_cases_rejected": 3,
+  "markdown_links_checked": 387,
+  "public_candidate_files_scanned": 388,
+  "secret_or_current_private_identifier_matches": 0,
+  "private_cloud_response_ignored": true,
+  "git_diff_check_passed": true,
+  "cloud_mutation_calls": 0,
+  "evidence_sha256": {
+    "evidence/cost/aws-prices.json": "44ee0d779c2f8b4ed962a2d2d04d50b56543053ecf065309686535384aeb25e4",
+    "evidence/cost/estimates.json": "b6329b7b2ed5fdfeeaf54c83fc0511df0f939f48529e58645a066faf85fea704",
+    "evidence/cost/solid-resources.json": "05422dd1d992d19c30f9530ef12c8e099f2bf9656b240b199ef2d42977d2ceb1"
+  },
+  "limits": [
+    "Exact current credential strings and current VM IDs/IPs checked, not full Git history audit",
+    "AWS units are hypothetical and do not establish actual Solid charges"
+  ]
+}

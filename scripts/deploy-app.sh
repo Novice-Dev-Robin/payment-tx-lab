@@ -13,8 +13,10 @@ if docker container inspect payment-lab-app >/dev/null 2>&1; then
   echo 'Existing app container; review replacement separately' >&2; exit 1
 fi
 docker image inspect payment-lab-back:local --format 'Image={{.Id}} Platform={{.Os}}/{{.Architecture}}'
+[[ $(docker image inspect payment-lab-back:local --format '{{.Os}}/{{.Architecture}}') == linux/amd64 ]] || exit 1
 docker run -d --name payment-lab-app --restart unless-stopped --network host \
   --read-only --tmpfs /tmp:rw,nosuid,noexec,size=128m --cap-drop ALL \
   --security-opt no-new-privileges --memory 1400m \
+  --log-driver local --log-opt max-size=10m --log-opt max-file=3 \
   --env-file "$env_file" -e "APP_INSTANCE_ID=$instance" payment-lab-back:local
 

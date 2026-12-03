@@ -99,6 +99,7 @@ export interface HttpObservation {
   clientRequestId: string
   requestId: string | null
   server: string | null
+  entryProxy?: 'nginx' | null
   method: string
   receivedAt: string | null
   status: number | null

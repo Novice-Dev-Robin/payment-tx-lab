@@ -435,7 +435,7 @@ td { padding: 16px 14px; border-bottom: 1px solid var(--line); }
 .flow-selection select { max-width: 100%; border-radius: 10px; width: 310px; }
 .flow-selection span, .flow-selection small, .flow-legend { color: var(--muted); font-size: 12px; }
 .flow-legend { margin: 18px 0; line-height: 1.8; }
-.request-flow { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr) minmax(0,1.15fr) minmax(0,1.15fr); gap: 24px; align-items: stretch; }
+.request-flow { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.85fr) minmax(0,1.2fr) minmax(0,1.2fr); gap: 24px; align-items: stretch; }
 .request-flow > * { min-width: 0; position: relative; }
 .request-flow > * + *::before { content: '→'; position: absolute; top: 50%; left: -21px; color: #777; font-size: 20px; }
 .flow-tier, .server-tier { padding: 18px 14px; border: 1px dashed #c7c7c7; border-radius: 15px; background: #fafafa; overflow-wrap: anywhere; }
@@ -444,6 +444,13 @@ td { padding: 16px 14px; border-bottom: 1px solid var(--line); }
 .flow-tier p { margin: 9px 0; font-size: 12px; color: #626262; }
 .flow-tier small, .server-tier > small { display: block; font-size: 11px; line-height: 1.8; color: #777; }
 .flow-tier code { display: block; margin-top: 10px; font-size: 10px; }
+.entry-tier { align-self: center; }
+.entry-destination { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+.entry-destination span { display: block; font-size: 11px; color: var(--muted); }
+.entry-destination strong { display: block; margin-top: 6px; font-size: 13px; }
+.entry-help { margin-top: 15px; font-size: 11px; color: var(--muted); }
+.entry-help summary { cursor: pointer; }
+.entry-help p { font-size: 11px; line-height: 1.7; }
 .is-observed { border: 1px solid #252525; background: white; }
 .app-branches { display: grid; gap: 12px; position: relative; margin: 0 7px 12px; }
 .app-branches::before, .app-branches::after { content: ''; position: absolute; top: 25%; bottom: 25%; width: 7px; border: 1px dashed #aaa; pointer-events: none; }

@@ -1,0 +1,104 @@
+UTC: 20261203T073456Z
+Approved scope: four task VMs only; preserve shared network and other five VMs.
+
+data.cloudstack_service_offering.medium: Reading...
+data.cloudstack_service_offering.small: Reading...
+data.cloudstack_zone.dku: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_zone.dku: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.small: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.medium: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=[RESOURCE_ID]]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # cloudstack_instance.lab["app-01"] will be created
+  + resource "cloudstack_instance" "lab" {
+      + display_name     = "payment-lab-app-01"
+      + expunge          = false
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = (known after apply)
+      + name             = "payment-lab-app-01-rebuild1"
+      + network_id       = (sensitive value)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "[RESOURCE_ID]"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "[RESOURCE_ID]"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "[RESOURCE_ID]"
+    }
+
+  # cloudstack_instance.lab["app-02"] will be created
+  + resource "cloudstack_instance" "lab" {
+      + display_name     = "payment-lab-app-02"
+      + expunge          = false
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = (known after apply)
+      + name             = "payment-lab-app-02-rebuild1"
+      + network_id       = (sensitive value)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "[RESOURCE_ID]"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "[RESOURCE_ID]"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "[RESOURCE_ID]"
+    }
+
+  # cloudstack_instance.lab["db-01"] will be created
+  + resource "cloudstack_instance" "lab" {
+      + display_name     = "payment-lab-db-01"
+      + expunge          = false
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = (known after apply)
+      + name             = "payment-lab-db-01-rebuild1"
+      + network_id       = (sensitive value)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "[RESOURCE_ID]"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "[RESOURCE_ID]"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "[RESOURCE_ID]"
+    }
+
+  # cloudstack_instance.lab["web-01"] will be created
+  + resource "cloudstack_instance" "lab" {
+      + display_name     = "payment-lab-web-01"
+      + expunge          = false
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = (known after apply)
+      + name             = "payment-lab-web-01-rebuild1"
+      + network_id       = (sensitive value)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "[RESOURCE_ID]"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "[RESOURCE_ID]"
+      + uefi             = false
+      + user_data        = (sensitive value)
+      + zone             = "[RESOURCE_ID]"
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + instances = (sensitive value)
+
+Exit code: 0

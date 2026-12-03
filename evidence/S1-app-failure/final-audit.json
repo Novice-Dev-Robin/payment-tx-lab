@@ -1,0 +1,40 @@
+{
+  "checked_at_utc": "2026-12-02T18:19:24.908159+00:00",
+  "all_passed": true,
+  "containers": {
+    "web-01": {
+      "running": true,
+      "health": null,
+      "image": "sha256:55e94cc9da6fa42bd461062551631d7828f9b0d84a6eae9274754996bbc8036c",
+      "restart": "unless-stopped",
+      "env_root_600": true
+    },
+    "app-01": {
+      "running": true,
+      "health": null,
+      "image": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+      "restart": "unless-stopped",
+      "env_root_600": true
+    },
+    "app-02": {
+      "running": true,
+      "health": null,
+      "image": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+      "restart": "unless-stopped",
+      "env_root_600": true
+    },
+    "db-01": {
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382",
+      "restart": "unless-stopped",
+      "env_root_600": true
+    }
+  },
+  "html_js_served_by_nginx": true,
+  "markdown_links_checked": 111,
+  "secret_or_private_identifier_matches": 0,
+  "s1_safety_tests_passed": 4,
+  "git_commit_or_push_executed": false,
+  "terraform_apply_or_destroy_executed": false
+}

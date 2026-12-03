@@ -1,0 +1,16 @@
+{
+  "issue": "Missing closing parenthesis in DB activity sampler SQL",
+  "observed_psql_error": "ERROR: syntax error at or near FROM",
+  "affected_profile": "before-5-20261203T043731Z.json",
+  "bad_sampler_sha256": "b6eab71f513bf8bf71dafa7711b28aed18f4d7926bbf5b620cc3f236ec72537a",
+  "affected_db_samples": 154,
+  "original_failure_files": [
+    "before-5-1-20261203T043731Z-resources.json",
+    "before-5-2-20261203T043731Z-resources.json"
+  ],
+  "http_and_container_samples_valid": true,
+  "db_activity_metrics_available": false,
+  "fixed_sampler_actual_sql_and_ssh_verified": true,
+  "fixed_sampler_sha256": "1308d4064ec92c2b3fc82116d97b24d38d4ab1d60e0ba9d5195f3b228d745cca",
+  "service_failure": false
+}

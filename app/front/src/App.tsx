@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { paymentsApi } from './api/payments'
+import { createUuid } from './lib/uuid'
 import type { Dashboard, Experiment, PaymentDetail as Detail, PaymentRequest } from './types/payment'
 import { dateTime, parseAmount, won } from './lib/format'
 import { clearBatch, readBatch, readPendingRequest, saveBatch, savePendingRequest } from './lib/pending'
@@ -275,7 +276,7 @@ export default function App() {
   function runNew(nextExperiment: Experiment) {
     if (!canCreate || parsedAmount === null || !buyer || !merchant || (nextExperiment === 'FAIL_AFTER_DEBIT' && !paymentsApi.testActionsEnabled)) return
     setExperiment(nextExperiment)
-    void submit({ requestKey: crypto.randomUUID(), amount: parsedAmount, buyerWalletId: buyer.id, merchantWalletId: merchant.id, experiment: nextExperiment })
+    void submit({ requestKey: createUuid(), amount: parsedAmount, buyerWalletId: buyer.id, merchantWalletId: merchant.id, experiment: nextExperiment })
   }
   function replaySelected() {
     if (!canReplay || !selected) return

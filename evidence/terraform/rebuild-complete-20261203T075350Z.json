@@ -1,0 +1,262 @@
+{
+  "checked_at_utc": "2026-12-03T07:54:08.903830+00:00",
+  "all_passed": true,
+  "scope": "Actual Terraform destroy of four task VMs, permanent recovery of their four ROOT disks, Terraform create, new guest setup, restore, same images and API verification",
+  "old_four_vms_and_roots_absent": true,
+  "all_four_vm_ids_changed": true,
+  "protected_five_vms_and_other_volumes_preserved": true,
+  "same_shared_network_referenced": true,
+  "services": {
+    "app-01": {
+      "vm_state": "Running",
+      "cpu": 1,
+      "memory_mib": 2048,
+      "root_gib": 20,
+      "image": "sha256:0951adef88b7916ec07548f14c1f4010aa82c2dc6147f570b26feb588abf3701",
+      "container_running": true,
+      "restart_count": 0,
+      "root_env_mode_600": true,
+      "exact_firewall_rules_verified": true,
+      "memory_limit_bytes": 1468006400
+    },
+    "app-02": {
+      "vm_state": "Running",
+      "cpu": 1,
+      "memory_mib": 2048,
+      "root_gib": 20,
+      "image": "sha256:0951adef88b7916ec07548f14c1f4010aa82c2dc6147f570b26feb588abf3701",
+      "container_running": true,
+      "restart_count": 0,
+      "root_env_mode_600": true,
+      "exact_firewall_rules_verified": true,
+      "memory_limit_bytes": 1468006400
+    },
+    "db-01": {
+      "vm_state": "Running",
+      "cpu": 2,
+      "memory_mib": 4096,
+      "root_gib": 20,
+      "image": "sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382",
+      "container_running": true,
+      "restart_count": 0,
+      "root_env_mode_600": true,
+      "exact_firewall_rules_verified": true,
+      "memory_limit_bytes": 3221225472
+    },
+    "web-01": {
+      "vm_state": "Running",
+      "cpu": 1,
+      "memory_mib": 2048,
+      "root_gib": 20,
+      "image": "sha256:55e94cc9da6fa42bd461062551631d7828f9b0d84a6eae9274754996bbc8036c",
+      "container_running": true,
+      "restart_count": 0,
+      "root_env_mode_600": true,
+      "exact_firewall_rules_verified": true,
+      "memory_limit_bytes": 268435456
+    }
+  },
+  "backup_sha256": "e16f36b7d8425d14b3c200d2e5519c76efc54b7e89e4767e8db408b7578eb8b6",
+  "source_snapshot_tables": {
+    "wallets": {
+      "md5": "70cebc50cdcac184aab37f16be951f86",
+      "rows": 2
+    },
+    "payments": {
+      "md5": "f570ed5bcc93c0ddfb052ae0e28460a3",
+      "rows": 5234
+    },
+    "transfers": {
+      "md5": "219d76cd68ff2fe6aa812f1d3b140a94",
+      "rows": 5211
+    },
+    "payment_attempts": {
+      "md5": "04040b5a23e0e99b406ac2705853c175",
+      "rows": 5257
+    },
+    "flyway_schema_history": {
+      "md5": "f79da93b2f1cf52ac681d78e71385263",
+      "rows": 1
+    }
+  },
+  "final_tables": {
+    "wallets": {
+      "md5": "3f3ab436ae56e690432928438fc2d58c",
+      "rows": 2
+    },
+    "payments": {
+      "md5": "6fdca2ba582f980514ef65353266bbdc",
+      "rows": 5236
+    },
+    "transfers": {
+      "md5": "7b1d6cd936ccbc633bcf69ec0a5ee30f",
+      "rows": 5212
+    },
+    "payment_attempts": {
+      "md5": "36823a487e1b615caba5ccfe2db30a87",
+      "rows": 5260
+    },
+    "flyway_schema_history": {
+      "md5": "f79da93b2f1cf52ac681d78e71385263",
+      "rows": 1
+    }
+  },
+  "final_wallets": [
+    {
+      "id": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+      "balance": 80710,
+      "initial": 100000
+    },
+    {
+      "id": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+      "balance": 19290,
+      "initial": 0
+    }
+  ],
+  "total_balance": 100000,
+  "historical_data_loss_detected": false,
+  "normal_payment_additions": 1,
+  "rollback_payment_additions": 1,
+  "extra_attempts": 3,
+  "write_gate_removed": true,
+  "prevent_destroy_restored": true,
+  "terraform_no_changes_evidence": "evidence/terraform/plan-20261203T074151Z.txt",
+  "tflint_passed": true,
+  "metrics": {
+    "controlled_write_unavailability_seconds": 1469.826172,
+    "destroy_submission_to_verified_recovery_seconds": 1381.970551,
+    "terraform_destroy_seconds": 10.925328,
+    "terraform_create_seconds": 67.421338,
+    "scope": "Conservative end at successful functional verification; includes approvals, script preparation, installation and validation; no continuous HTTP outage sampling",
+    "controlled_cutoff_lost_confirmed_payments": 0,
+    "uncontrolled_failure_rpo_not_measured": true,
+    "scheduled_backup_cadence_not_configured": true
+  },
+  "timeline": [
+    {
+      "event": "freeze_started",
+      "at_utc": "2026-12-03T07:29:06.206075+00:00"
+    },
+    {
+      "event": "writes_frozen_verified",
+      "at_utc": "2026-12-03T07:29:10.063977+00:00"
+    },
+    {
+      "event": "final_backup_restored_and_cutoff_verified",
+      "at_utc": "2026-12-03T07:29:51.064409+00:00",
+      "backup_sha256": "e16f36b7d8425d14b3c200d2e5519c76efc54b7e89e4767e8db408b7578eb8b6"
+    },
+    {
+      "event": "destroy_plan_verified",
+      "at_utc": "2026-12-03T07:30:03.901832+00:00",
+      "actions": {
+        "cloudstack_instance.lab[\"app-01\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"app-02\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"db-01\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"web-01\"]": [
+          "delete"
+        ]
+      }
+    },
+    {
+      "event": "destroy_apply_submitted",
+      "at_utc": "2026-12-03T07:30:37.919598+00:00",
+      "plan_sha256": "87994ada89d2cadd9e53983a7fad0cfb0af84e209ee938b4192075e934cc7a38"
+    },
+    {
+      "event": "destroy_apply_completed",
+      "at_utc": "2026-12-03T07:30:48.844926+00:00"
+    },
+    {
+      "event": "create_plan_verified",
+      "at_utc": "2026-12-03T07:34:58.218892+00:00",
+      "actions": {
+        "cloudstack_instance.lab[\"app-01\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"app-02\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"db-01\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"web-01\"]": [
+          "create"
+        ]
+      }
+    },
+    {
+      "event": "create_apply_submitted",
+      "at_utc": "2026-12-03T07:35:57.706238+00:00",
+      "plan_sha256": "f3ec3f8b1de3afe05359b398ef5ae44e4bb401c4bfcb2a785d96443e526a98bd"
+    },
+    {
+      "event": "create_apply_completed",
+      "at_utc": "2026-12-03T07:37:05.127576+00:00"
+    },
+    {
+      "event": "new_inventory_saved_all_four_ids_changed",
+      "at_utc": "2026-12-03T07:37:05.129416+00:00"
+    },
+    {
+      "event": "all_new_vms_ssh_verified",
+      "at_utc": "2026-12-03T07:38:48.301691+00:00"
+    },
+    {
+      "event": "web-01_docker_firewall_ready",
+      "at_utc": "2026-12-03T07:40:04.030565+00:00"
+    },
+    {
+      "event": "app-01_docker_firewall_ready",
+      "at_utc": "2026-12-03T07:40:58.711122+00:00"
+    },
+    {
+      "event": "app-02_docker_firewall_ready",
+      "at_utc": "2026-12-03T07:41:50.168925+00:00"
+    },
+    {
+      "event": "db-01_docker_firewall_ready",
+      "at_utc": "2026-12-03T07:42:43.128528+00:00"
+    },
+    {
+      "event": "new_db_initialized_empty",
+      "at_utc": "2026-12-03T07:43:48.577509+00:00"
+    },
+    {
+      "event": "new_primary_snapshot_restored_and_verified",
+      "at_utc": "2026-12-03T07:44:20.252054+00:00"
+    },
+    {
+      "event": "deploy_apps_failed",
+      "at_utc": "2026-12-03T07:46:29.359833+00:00",
+      "error_type": "RuntimeError"
+    },
+    {
+      "event": "app-01_latest_app_ready",
+      "at_utc": "2026-12-03T07:49:24.440081+00:00"
+    },
+    {
+      "event": "app-02_latest_app_ready",
+      "at_utc": "2026-12-03T07:50:08.992317+00:00"
+    },
+    {
+      "event": "new_web_ready_with_write_gate",
+      "at_utc": "2026-12-03T07:52:09.286971+00:00"
+    },
+    {
+      "event": "service_recovered_functionally_verified",
+      "at_utc": "2026-12-03T07:53:39.890149+00:00"
+    }
+  ],
+  "verification_evidence": "evidence/terraform/rebuild-service-verification-20261203T075314Z.json",
+  "secret_or_private_identifier_matches": 0,
+  "markdown_links_checked": 265,
+  "git_diff_check_passed": true,
+  "host_key_trust": "TOFU per unused role/rebuild1 alias; changed keys refused; independent console fingerprint not verified"
+}

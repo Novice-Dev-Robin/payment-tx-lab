@@ -1,0 +1,63 @@
+{
+  "verified_at_utc": "2026-12-03T08:32:35.002543+00:00",
+  "source": "Read-only CloudStack API, identity checked against current Terraform state",
+  "virtual_machines": {
+    "app-01": {
+      "state": "Running",
+      "offering": "Small",
+      "cpu_cores": 1,
+      "memory_mib": 2048,
+      "root_bytes": 21474836480,
+      "created_at": "2026-12-03T16:35:58+0900"
+    },
+    "app-02": {
+      "state": "Running",
+      "offering": "Small",
+      "cpu_cores": 1,
+      "memory_mib": 2048,
+      "root_bytes": 21474836480,
+      "created_at": "2026-12-03T16:35:58+0900"
+    },
+    "db-01": {
+      "state": "Running",
+      "offering": "Medium",
+      "cpu_cores": 2,
+      "memory_mib": 4096,
+      "root_bytes": 21474836480,
+      "created_at": "2026-12-03T16:35:58+0900"
+    },
+    "web-01": {
+      "state": "Running",
+      "offering": "Small",
+      "cpu_cores": 1,
+      "memory_mib": 2048,
+      "root_bytes": 21474836480,
+      "created_at": "2026-12-03T16:35:58+0900"
+    }
+  },
+  "total_cpu_cores": 5,
+  "total_memory_mib": 10240,
+  "total_root_bytes": 85899345920,
+  "offerings": [
+    {
+      "name": "Small",
+      "cpu_cores": 1,
+      "memory_mib": 2048,
+      "price_related_fields": {}
+    },
+    {
+      "name": "Medium",
+      "cpu_cores": 2,
+      "memory_mib": 4096,
+      "price_related_fields": {}
+    }
+  ],
+  "visible_price_related_api_names": [
+    "listVirtualMachinesUsageHistory",
+    "listVolumesUsageHistory",
+    "quotaIsEnabled"
+  ],
+  "solid_unit_price_confirmed": false,
+  "note": "Missing price fields do not prove free usage. No billing or subsidy policy was supplied.",
+  "mutation_api_calls": 0
+}

@@ -1,0 +1,141 @@
+{
+  "retrieved_at_utc": "2026-12-03T08:39:04.773518+00:00",
+  "currency": "USD",
+  "region": "ap-northeast-2",
+  "comparison_only": true,
+  "catalogs": [
+    {
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+      "metadata": [
+        "\"FormatVersion\",\"v1.0\"",
+        "\"Disclaimer\",\"This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/\"",
+        "\"Publication Date\",\"2026-12-01T19:55:09Z\"",
+        "\"Version\",\"20261201195509\"",
+        "\"OfferCode\",\"AmazonEC2\""
+      ],
+      "download_sha256": "676191ad3a512334c91182f1d59dfcffbc6bf9e4b50f336ceedeb424ae3430b7"
+    },
+    {
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/ap-northeast-2/index.csv",
+      "metadata": [
+        "\"FormatVersion\",\"v1.0\"",
+        "\"Disclaimer\",\"This pricing list is for informational purposes only. All prices are subject to the additional terms included in the pricing pages on http://aws.amazon.com. All Free Tier prices are also subject to the terms included at https://aws.amazon.com/free/\"",
+        "\"Publication Date\",\"2026-11-19T10:58:41Z\"",
+        "\"Version\",\"20261119105841\"",
+        "\"OfferCode\",\"AWSDataTransfer\""
+      ],
+      "download_sha256": "dcd4a96562a0e63371977ca0da7d5092910974bb641dd3aa86d2b02a437c5ca3"
+    }
+  ],
+  "rates": {
+    "t3.small": {
+      "usd_per_unit": "0.0260000000",
+      "unit": "Hrs",
+      "sku": "PZHVQ3KFPA3RHA5V",
+      "rate_code": "PZHVQ3KFPA3RHA5V.JRTCKXETXF.6YS6EN2CT7",
+      "effective_date": "2026-11-01",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+      "attributes": {
+        "TermType": "OnDemand",
+        "Location": "Asia Pacific (Seoul)",
+        "Instance Type": "t3.small",
+        "vCPU": "2",
+        "Memory": "2 GiB",
+        "Operating System": "Linux",
+        "Tenancy": "Shared",
+        "CapacityStatus": "Used",
+        "usageType": "APN2-BoxUsage:t3.small",
+        "StartingRange": "0",
+        "EndingRange": "Inf"
+      }
+    },
+    "t3.medium": {
+      "usd_per_unit": "0.0520000000",
+      "unit": "Hrs",
+      "sku": "G5CAZXC4M5ENHEZN",
+      "rate_code": "G5CAZXC4M5ENHEZN.JRTCKXETXF.6YS6EN2CT7",
+      "effective_date": "2026-11-01",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+      "attributes": {
+        "TermType": "OnDemand",
+        "Location": "Asia Pacific (Seoul)",
+        "Instance Type": "t3.medium",
+        "vCPU": "2",
+        "Memory": "4 GiB",
+        "Operating System": "Linux",
+        "Tenancy": "Shared",
+        "CapacityStatus": "Used",
+        "usageType": "APN2-BoxUsage:t3.medium",
+        "StartingRange": "0",
+        "EndingRange": "Inf"
+      }
+    },
+    "c6i.large": {
+      "usd_per_unit": "0.0960000000",
+      "unit": "Hrs",
+      "sku": "23MGE6DFM4A5NZ7M",
+      "rate_code": "23MGE6DFM4A5NZ7M.JRTCKXETXF.6YS6EN2CT7",
+      "effective_date": "2026-11-01",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+      "attributes": {
+        "TermType": "OnDemand",
+        "Location": "Asia Pacific (Seoul)",
+        "Instance Type": "c6i.large",
+        "vCPU": "2",
+        "Memory": "4 GiB",
+        "Operating System": "Linux",
+        "Tenancy": "Shared",
+        "CapacityStatus": "Used",
+        "usageType": "APN2-BoxUsage:c6i.large",
+        "StartingRange": "0",
+        "EndingRange": "Inf"
+      }
+    },
+    "gp3": {
+      "usd_per_unit": "0.0912000000",
+      "unit": "GB-Mo",
+      "sku": "MTK7D9SGKGYR3JD6",
+      "rate_code": "MTK7D9SGKGYR3JD6.JRTCKXETXF.6YS6EN2CT7",
+      "effective_date": "2026-11-01",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-northeast-2/index.csv",
+      "attributes": {
+        "TermType": "OnDemand",
+        "Location": "Asia Pacific (Seoul)",
+        "usageType": "APN2-EBS:VolumeUsage.gp3",
+        "StartingRange": "0",
+        "EndingRange": "Inf"
+      }
+    },
+    "egress_first_tier": {
+      "usd_per_unit": "0.1260000000",
+      "unit": "GB",
+      "sku": "9AS8NERTGECRPGT7",
+      "rate_code": "9AS8NERTGECRPGT7.JRTCKXETXF.Q3Z75P77EN",
+      "effective_date": "2026-11-01",
+      "source_url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AWSDataTransfer/current/ap-northeast-2/index.csv",
+      "starting_range": "0",
+      "ending_range": "10240",
+      "from_location": "Asia Pacific (Seoul)",
+      "to_location": "External",
+      "global_free_tier_applied_separately": true
+    },
+    "ipv4": {
+      "usd_per_unit": "0.005",
+      "unit": "IP-hour",
+      "source_url": "https://aws.amazon.com/vpc/pricing/",
+      "source_kind": "Official pricing page; in-use and idle public IPv4"
+    },
+    "t3_surplus_cpu": {
+      "usd_per_unit": "0.05",
+      "unit": "vCPU-hour",
+      "source_url": "https://aws.amazon.com/ec2/pricing/on-demand/",
+      "source_kind": "Official pricing page; Linux T3 Unlimited surplus credits"
+    }
+  },
+  "policy_sources": {
+    "egress_free_tier": "https://aws.amazon.com/ec2/pricing/on-demand/",
+    "gp3_billing": "https://aws.amazon.com/ebs/pricing/",
+    "t3_baseline": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/burstable-credits-baseline-concepts.html"
+  },
+  "note": "Snapshot of public list prices, not a quotation, performance equivalence, or actual Solid Cloud charges. No paid resources created."
+}

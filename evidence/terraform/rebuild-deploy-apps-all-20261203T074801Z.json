@@ -1,0 +1,21 @@
+{
+  "instances": {
+    "app-01": {
+      "image_id": "sha256:0951adef88b7916ec07548f14c1f4010aa82c2dc6147f570b26feb588abf3701",
+      "archive_sha256": "b97b77171861d0405b042ff0ef0027cef5c2f2eae37bed1d2c3ad1610cc13be8",
+      "readiness_up": true,
+      "db_migration_enabled": false
+    },
+    "app-02": {
+      "image_id": "sha256:0951adef88b7916ec07548f14c1f4010aa82c2dc6147f570b26feb588abf3701",
+      "archive_sha256": "b97b77171861d0405b042ff0ef0027cef5c2f2eae37bed1d2c3ad1610cc13be8",
+      "readiness_up": true,
+      "db_migration_enabled": false
+    }
+  },
+  "snapshot_unchanged": true,
+  "phase": "apps",
+  "role": null,
+  "completed_at_utc": "2026-12-03T07:50:10.226844+00:00",
+  "phase_complete": true
+}

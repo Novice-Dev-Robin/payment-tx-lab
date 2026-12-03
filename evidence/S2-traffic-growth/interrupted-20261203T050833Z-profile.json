@@ -1,0 +1,36 @@
+{
+  "started_at_utc": "2026-12-03T05:08:33.912073+00:00",
+  "phase": "after",
+  "rate": 50,
+  "trials": [],
+  "all_completed": false,
+  "conditions": {
+    "warmup_seconds": 30,
+    "drain_gap_seconds": 5,
+    "measured_seconds": 180,
+    "read_percent": 90,
+    "payment_percent": 10,
+    "amount": 1,
+    "driver": "Mac native ARM64 k6 over OpenVPN",
+    "trials": 2,
+    "max_vus": 150,
+    "preallocated_vus": 100,
+    "http_timeout_seconds": 15,
+    "confirmation_deadline_seconds": 30,
+    "data_reset": false,
+    "random_seed": "none; deterministic iteration modulo 10",
+    "goals": {
+      "http_success_min": 0.99,
+      "system_error_max_exclusive": 0.01,
+      "payment_confirmation_min": 0.99,
+      "read_p95_ms": 500,
+      "payment_p95_ms": 1000
+    }
+  },
+  "k6_version": "k6 v1.8.3 (commit/58bbfd8e48, go1.26.11, darwin/arm64)",
+  "source_hashes": {
+    "tests/s2-load.py": "88eea389261fa38fe8d91bad4f3c898ea95691939fef1a857a8678ec5dfc1d47",
+    "tests/k6/mixed.js": "8912a26a52464bebb5ed0977194bf297af89b7ea82e2d3500170222e313701f5",
+    "tests/s2-monitor.py": "1308d4064ec92c2b3fc82116d97b24d38d4ab1d60e0ba9d5195f3b228d745cca"
+  }
+}

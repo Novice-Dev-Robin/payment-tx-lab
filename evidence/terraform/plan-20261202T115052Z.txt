@@ -1,0 +1,65 @@
+UTC: 20261202T115052Z
+Action: plan
+Exit code: 0
+Resource IDs/IPs and credentials redacted; apply was not executed.
+
+data.cloudstack_zone.dku: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_service_offering.small: Reading...
+data.cloudstack_service_offering.medium: Reading...
+data.cloudstack_service_offering.small: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_zone.dku: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.medium: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=[RESOURCE_ID]]
+cloudstack_instance.lab["db-01"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-02"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["web-01"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-01"]: Refreshing state... [id=[RESOURCE_ID]]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  ~ update in-place
+
+Terraform will perform the following actions:
+
+  # cloudstack_instance.lab["app-01"] will be updated in-place
+  ~ resource "cloudstack_instance" "lab" {
+        id               = "[RESOURCE_ID]"
+        name             = "payment-lab-app-01"
+        tags             = {}
+      # Warning: this attribute value will be marked as sensitive and will not
+      # display in UI output after applying this change.
+      ~ user_data        = (sensitive value)
+        # (12 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.lab["app-02"] will be updated in-place
+  ~ resource "cloudstack_instance" "lab" {
+        id               = "[RESOURCE_ID]"
+        name             = "payment-lab-app-02"
+        tags             = {}
+      # Warning: this attribute value will be marked as sensitive and will not
+      # display in UI output after applying this change.
+      ~ user_data        = (sensitive value)
+        # (12 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.lab["db-01"] will be updated in-place
+  ~ resource "cloudstack_instance" "lab" {
+        id               = "[RESOURCE_ID]"
+        name             = "payment-lab-db-01"
+        tags             = {}
+      # Warning: this attribute value will be marked as sensitive and will not
+      # display in UI output after applying this change.
+      ~ user_data        = (sensitive value)
+        # (12 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 3 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: ../.tools/terraform/deploy.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "../.tools/terraform/deploy.tfplan"

@@ -1,0 +1,50 @@
+{
+  "verified_at_utc": "2026-12-03T05:05:56.636686+00:00",
+  "source": "Live CloudStack read API + Terraform state identity + Docker selected non-secret settings",
+  "vms": {
+    "app-01": {
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_mib": 2048,
+      "offering": "Small",
+      "root_disk_gib_in_terraform": 20,
+      "runtime": {
+        "DB_POOL_SIZE": "10",
+        "DB_MIGRATION_ENABLED": "false",
+        "APP_INSTANCE_ID": "app-01"
+      }
+    },
+    "app-02": {
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_mib": 2048,
+      "offering": "Small",
+      "root_disk_gib_in_terraform": 20,
+      "runtime": {
+        "DB_POOL_SIZE": "10",
+        "DB_MIGRATION_ENABLED": "false",
+        "APP_INSTANCE_ID": "app-02"
+      }
+    },
+    "db-01": {
+      "state": "Running",
+      "cpu_cores": 2,
+      "memory_mib": 4096,
+      "offering": "Medium",
+      "root_disk_gib_in_terraform": 20
+    },
+    "web-01": {
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_mib": 2048,
+      "offering": "Small",
+      "root_disk_gib_in_terraform": 20
+    }
+  },
+  "total_cpu": 5,
+  "total_memory_mib": 10240,
+  "total_root_disk_gib": 80,
+  "terraform_resource_changes": false,
+  "source_commit": "513b13acd71e1c5ce72ab17c329173968488e092",
+  "working_tree_dirty": true
+}

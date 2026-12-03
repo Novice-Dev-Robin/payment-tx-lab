@@ -1,0 +1,21 @@
+{
+  "started_at_utc": "2026-12-03T08:14:19.963184+00:00",
+  "execute_requested": true,
+  "all_passed": true,
+  "interval_seconds": 120,
+  "keep_successful": 30,
+  "manual_backups_preserved": true,
+  "external_copy_automated": false,
+  "calendar_analysis": "Original form: *-*-* *:0/2:00 UTC\nNormalized form: *-*-* *:00/2:00 UTC\n    Next elapse: Thu 2026-12-03 08:16:00 UTC\n       From now: 1min 38s left\n   Iteration #2: Thu 2026-12-03 08:18:00 UTC\n       From now: 3min 38s left\n   Iteration #3: Thu 2026-12-03 08:20:00 UTC\n       From now: 5min left",
+  "systemd_verify": "",
+  "timer_enabled": true,
+  "timer_active": true,
+  "files_sha256": {
+    "scripts/scheduled-backup.py": "f341af24a537332c8274c317223fa36003bb08c41bb1d7d7c2ba72a036507a5f",
+    "scripts/db-recovery.py": "66b0201a91be85d51e7cf66b539fe3edb4e81fadf4d6f41b26ca50da01a8998c",
+    "service": "010c5a582a3ecc4ae6a5f7a2a808a734919ef9aedd2ff15ef012a6f6c61d7adc",
+    "timer": "d81fa3a219b3f8075eeac90f71ddb029965af9a1631be57db18a657a0af9cc29"
+  },
+  "next_elapse": "TimersCalendar={ OnCalendar=*-*-* *:00/2:00 UTC ; next_elapse=Thu 2026-12-03 08:16:00 UTC }\nNextElapseUSecRealtime=Thu 2026-12-03 08:16:00 UTC\nLastTriggerUSec=",
+  "completed_at_utc": "2026-12-03T08:14:27.677533+00:00"
+}

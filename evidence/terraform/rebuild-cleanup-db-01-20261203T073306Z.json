@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-12-03T07:33:03.626444+00:00",
+  "role": "db-01",
+  "execute_requested": true,
+  "active_in_terraform_state": false,
+  "states": [
+    "Destroyed"
+  ],
+  "root_volumes": 1,
+  "off_host_backup_hash_verified": true,
+  "result": "retired VM and attached ROOT disk absent"
+}

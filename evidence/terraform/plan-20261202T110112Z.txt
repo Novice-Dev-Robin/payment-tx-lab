@@ -1,0 +1,111 @@
+UTC: 20261202T110112Z
+Action: plan
+Exit code: 0
+Resource IDs/IPs and credentials redacted; apply was not executed.
+
+data.cloudstack_service_offering.small: Reading...
+data.cloudstack_zone.dku: Reading...
+data.cloudstack_service_offering.medium: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_zone.dku: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.small: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.medium: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=[RESOURCE_ID]]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # cloudstack_instance.lab["app-01"] will be created
+  + resource "cloudstack_instance" "lab" {
+      + display_name     = "payment-lab-app-01"
+      + expunge          = false
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = (known after apply)
+      + name             = "payment-lab-app-01"
+      + network_id       = (sensitive value)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "[RESOURCE_ID]"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "[RESOURCE_ID]"
+      + uefi             = false
+      + user_data        = "2392ef3b185b8ad36d02bd4d232a4b0719ed2fd9"
+      + zone             = "[RESOURCE_ID]"
+    }
+
+  # cloudstack_instance.lab["app-02"] will be created
+  + resource "cloudstack_instance" "lab" {
+      + display_name     = "payment-lab-app-02"
+      + expunge          = false
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = (known after apply)
+      + name             = "payment-lab-app-02"
+      + network_id       = (sensitive value)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "[RESOURCE_ID]"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "[RESOURCE_ID]"
+      + uefi             = false
+      + user_data        = "ef55afc3a3c2945274c9787f00a17ad134edd52b"
+      + zone             = "[RESOURCE_ID]"
+    }
+
+  # cloudstack_instance.lab["db-01"] will be created
+  + resource "cloudstack_instance" "lab" {
+      + display_name     = "payment-lab-db-01"
+      + expunge          = false
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = (known after apply)
+      + name             = "payment-lab-db-01"
+      + network_id       = (sensitive value)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "[RESOURCE_ID]"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "[RESOURCE_ID]"
+      + uefi             = false
+      + user_data        = "2e53df213921b2c6deb5761900854cf20ebf2175"
+      + zone             = "[RESOURCE_ID]"
+    }
+
+  # cloudstack_instance.lab["web-01"] will be created
+  + resource "cloudstack_instance" "lab" {
+      + display_name     = "payment-lab-web-01"
+      + expunge          = false
+      + group            = (known after apply)
+      + id               = (known after apply)
+      + ip_address       = (known after apply)
+      + name             = "payment-lab-web-01"
+      + network_id       = (sensitive value)
+      + project          = (known after apply)
+      + root_disk_size   = 20
+      + service_offering = "[RESOURCE_ID]"
+      + start_vm         = true
+      + tags             = (known after apply)
+      + template         = "[RESOURCE_ID]"
+      + uefi             = false
+      + user_data        = "7fba87bcf96970490e4c66cf52225f81e39df271"
+      + zone             = "[RESOURCE_ID]"
+    }
+
+Plan: 4 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + instances = (sensitive value)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: ../.tools/terraform/deploy.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "../.tools/terraform/deploy.tfplan"

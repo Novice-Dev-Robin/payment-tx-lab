@@ -1,0 +1,43 @@
+{
+  "checked_at_utc": "2026-12-03T07:24:53.949596+00:00",
+  "all_passed": true,
+  "source_snapshot_unchanged": true,
+  "services": {
+    "app-01": {
+      "hostname": "app-01",
+      "running": true,
+      "image": "sha256:0951adef88b7916ec07548f14c1f4010aa82c2dc6147f570b26feb588abf3701",
+      "health": null
+    },
+    "app-02": {
+      "hostname": "app-02",
+      "running": true,
+      "image": "sha256:0951adef88b7916ec07548f14c1f4010aa82c2dc6147f570b26feb588abf3701",
+      "health": null
+    },
+    "db-01": {
+      "hostname": "db-01",
+      "running": true,
+      "image": "sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382",
+      "health": "healthy"
+    },
+    "web-01": {
+      "hostname": "web-01",
+      "running": true,
+      "image": "sha256:55e94cc9da6fa42bd461062551631d7828f9b0d84a6eae9274754996bbc8036c",
+      "health": null
+    }
+  },
+  "other_five_vms_unchanged": true,
+  "backup_hash_and_private_modes_verified": true,
+  "real_terraform_state_unchanged": true,
+  "prevent_destroy_still_enabled": true,
+  "temporary_running": 0,
+  "recovery_ports_closed": true,
+  "web_readiness_dashboard_and_independent_validation_passed": true,
+  "secret_or_private_identifier_matches": 0,
+  "backup_ignored_by_git": true,
+  "markdown_links_checked": 195,
+  "local_safety_checks_passed": 8,
+  "apply_destroy_expunge_executed": false
+}

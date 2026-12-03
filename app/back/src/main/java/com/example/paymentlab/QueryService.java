@@ -10,9 +10,10 @@ public class QueryService {
     final Transactions tx;
     final LabProperties properties;
     final org.springframework.core.env.Environment environment;
+    final DashboardQuery dashboardQuery;
     public QueryService(PaymentRepository repo, Transactions tx, LabProperties properties,
-                        org.springframework.core.env.Environment environment) {
-        this.repo=repo; this.tx=tx; this.properties=properties; this.environment=environment;
+                        org.springframework.core.env.Environment environment, DashboardQuery dashboardQuery) {
+        this.repo=repo; this.tx=tx; this.properties=properties; this.environment=environment; this.dashboardQuery=dashboardQuery;
     }
     boolean testEnabled() {
         return properties.testOperationsEnabled() && environment.acceptsProfiles(org.springframework.core.env.Profiles.of("local","test"));
@@ -81,16 +82,6 @@ public class QueryService {
         return new Validation(violations.isEmpty(),initial,current,List.copyOf(checks),List.copyOf(violations),pending,unfinished,repo.snapshotTime(),"DATABASE");
     }
     public Dashboard dashboard() {
-        return tx.read(() -> {
-            Map<PaymentStatus,Long> payments=new EnumMap<>(PaymentStatus.class);
-            for (var status:PaymentStatus.values()) payments.put(status,0L);
-            repo.jdbc().query("SELECT status,count(*) FROM payments GROUP BY status", (org.springframework.jdbc.core.RowCallbackHandler) r -> payments.put(PaymentStatus.valueOf(r.getString(1)),r.getLong(2)));
-            Map<Outcome,Long> outcomes=new EnumMap<>(Outcome.class);
-            for(var outcome:Outcome.values()) outcomes.put(outcome,0L);
-            repo.jdbc().query("SELECT outcome,count(*) FROM payment_attempts GROUP BY outcome", (org.springframework.jdbc.core.RowCallbackHandler) r -> outcomes.put(Outcome.valueOf(r.getString(1)),r.getLong(2)));
-            long total=outcomes.values().stream().mapToLong(Long::longValue).sum();
-            long reconciliations=repo.count("SELECT count(*) FROM payment_attempts WHERE kind='RECONCILE'");
-            return new Dashboard(repo.wallets(),payments,new AttemptCounts(total,total-reconciliations,reconciliations,outcomes),validateSnapshot(),repo.snapshotTime(),testEnabled());
-        });
+        return tx.read(() -> dashboardQuery.load(testEnabled()));
     }
 }

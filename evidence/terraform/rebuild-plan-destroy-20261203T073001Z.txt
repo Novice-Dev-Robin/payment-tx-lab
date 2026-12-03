@@ -1,0 +1,104 @@
+UTC: 20261203T073001Z
+Approved scope: four task VMs only; preserve shared network and other five VMs.
+
+data.cloudstack_service_offering.small: Reading...
+data.cloudstack_zone.dku: Reading...
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_service_offering.medium: Reading...
+data.cloudstack_zone.dku: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.medium: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.small: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=[RESOURCE_ID]]
+cloudstack_instance.lab["web-01"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-01"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-02"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["db-01"]: Refreshing state... [id=[RESOURCE_ID]]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # cloudstack_instance.lab["app-01"] will be destroyed
+  - resource "cloudstack_instance" "lab" {
+      - display_name     = "payment-lab-app-01" -> null
+      - expunge          = false -> null
+      - id               = "[RESOURCE_ID]" -> null
+      - ip_address       = "[IP]" -> null
+      - name             = "payment-lab-app-01-ssh1" -> null
+      - network_id       = (sensitive value) -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "[RESOURCE_ID]" -> null
+      - start_vm         = true -> null
+      - tags             = {} -> null
+      - template         = "[RESOURCE_ID]" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "[RESOURCE_ID]" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.lab["app-02"] will be destroyed
+  - resource "cloudstack_instance" "lab" {
+      - display_name     = "payment-lab-app-02" -> null
+      - expunge          = false -> null
+      - id               = "[RESOURCE_ID]" -> null
+      - ip_address       = "[IP]" -> null
+      - name             = "payment-lab-app-02-ssh1" -> null
+      - network_id       = (sensitive value) -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "[RESOURCE_ID]" -> null
+      - start_vm         = true -> null
+      - tags             = {} -> null
+      - template         = "[RESOURCE_ID]" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "[RESOURCE_ID]" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.lab["db-01"] will be destroyed
+  - resource "cloudstack_instance" "lab" {
+      - display_name     = "payment-lab-db-01" -> null
+      - expunge          = false -> null
+      - id               = "[RESOURCE_ID]" -> null
+      - ip_address       = "[IP]" -> null
+      - name             = "payment-lab-db-01-ssh1" -> null
+      - network_id       = (sensitive value) -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "[RESOURCE_ID]" -> null
+      - start_vm         = true -> null
+      - tags             = {} -> null
+      - template         = "[RESOURCE_ID]" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "[RESOURCE_ID]" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+  # cloudstack_instance.lab["web-01"] will be destroyed
+  - resource "cloudstack_instance" "lab" {
+      - display_name     = "payment-lab-web-01" -> null
+      - expunge          = false -> null
+      - id               = "[RESOURCE_ID]" -> null
+      - ip_address       = "[IP]" -> null
+      - name             = "payment-lab-web-01-ssh1" -> null
+      - network_id       = (sensitive value) -> null
+      - root_disk_size   = 20 -> null
+      - service_offering = "[RESOURCE_ID]" -> null
+      - start_vm         = true -> null
+      - tags             = {} -> null
+      - template         = "[RESOURCE_ID]" -> null
+      - uefi             = false -> null
+      - user_data        = (sensitive value) -> null
+      - zone             = "[RESOURCE_ID]" -> null
+        # (2 unchanged attributes hidden)
+    }
+
+Plan: 0 to add, 0 to change, 4 to destroy.
+
+Changes to Outputs:
+  - instances = (sensitive value) -> null
+
+Exit code: 0

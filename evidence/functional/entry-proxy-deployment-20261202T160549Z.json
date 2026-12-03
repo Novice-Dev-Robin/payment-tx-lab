@@ -1,0 +1,11 @@
+{
+  "completed_at_utc": "2026-12-02T16:05:59.428437+00:00",
+  "image_id": "sha256:f1b2fcdac97e7050eb3266c80eebf611843d1d36ff413e529222bec83068c58a",
+  "archive_sha256": "288ec8cd35a3744dc2fd16b60a224794e181f9d013b13efa50f0ef2afc0101b6",
+  "previous_container_preserved": "payment-lab-web-before-entry-proxy-20261202t160549z",
+  "frontend_tests_passed": 38,
+  "nginx_syntax_valid": true,
+  "web_only_replaced": true,
+  "apps_and_db_unchanged": true,
+  "rollback_on_deployment_failure": true
+}

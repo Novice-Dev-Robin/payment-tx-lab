@@ -1,0 +1,14 @@
+{
+  "checked_at_utc": "2026-12-02T11:49:11.471218+00:00",
+  "role": "web-01",
+  "other_three_vm_ids_unchanged": true,
+  "authenticated": true,
+  "host_key_policy": "accept-new; changed host keys remain rejected",
+  "architecture": "x86_64",
+  "hostname": "web-01",
+  "sudo_root": true,
+  "cloud_init_exit_code": 0,
+  "cloud_init_status": "status: done\nextended_status: done\nboot_status_code: enabled-by-generator\nlast_update: Thu, 01 Jan 1970 00:00:17 +0000\ndetail: DataSourceCloudStack\nerrors: []\nrecoverable_errors: {}",
+  "ssh_source_observed": true,
+  "attempt": 1
+}

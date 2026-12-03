@@ -1,0 +1,7 @@
+{
+  "issues": [],
+  "errors": [],
+  "process_exit_code": 0,
+  "execution_platform": "linux/arm64",
+  "image_pull": "never; cached pinned image"
+}

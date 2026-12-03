@@ -1,0 +1,972 @@
+{
+  "checkedAtUtc": "2026-12-02T15:27:22.977Z",
+  "entry": "web-01 via VPN HTTP",
+  "writeScenarios": true,
+  "features": {
+    "secureContext": false,
+    "randomUUID": "undefined",
+    "getRandomValues": "function"
+  },
+  "checks": [
+    "private-IP HTTP without native randomUUID: real API dashboard rendered",
+    "empty DB only: first virtual wallets initialized, total 100000",
+    "browser normal payment: POST response linked to stored request / attempt / server",
+    "browser replay preserves key / payload and creates no additional debit",
+    "browser injected rollback: T2 rollback / T3 record, unchanged balances, no transfer",
+    "browser insufficient balance: REJECTED, not system failure",
+    "browser normal batch 20 / concurrency 5: both real backend servers respond",
+    "browser duplicate batch 20: one successful payment / one key, no automatic POST retry",
+    "browser rollback batch 20: no balance changes / no committed transfers",
+    "selected browser batch row linked to its stored processing attempt",
+    "actual cloud UI at 1440 / 1280 / 390: no document horizontal overflow",
+    "no browser Runtime exceptions after HTTP fix",
+    "64 browser POST attempts / final states / conserved total 100000"
+  ],
+  "batchResults": {
+    "normal": {
+      "requests": 20,
+      "concurrency": 5,
+      "successfulPayments": 20,
+      "postResponseDistribution": {
+        "app-01": 10,
+        "app-02": 10
+      }
+    },
+    "duplicate": {
+      "requests": 20,
+      "concurrency": 5,
+      "successfulPayments": 1,
+      "postResponseDistribution": {
+        "app-01": 10,
+        "app-02": 10
+      }
+    },
+    "rollback": {
+      "requests": 20,
+      "concurrency": 5,
+      "rolledBackPayments": 20,
+      "postResponseDistribution": {
+        "app-01": 10,
+        "app-02": 10
+      }
+    }
+  },
+  "finalDashboard": {
+    "wallets": [
+      {
+        "id": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "role": "BUYER",
+        "label": "구매자",
+        "initialBalance": 100000,
+        "balance": 96900,
+        "createdAt": "2026-12-02T15:27:17.808450Z"
+      },
+      {
+        "id": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "role": "MERCHANT",
+        "label": "가맹점",
+        "initialBalance": 0,
+        "balance": 3100,
+        "createdAt": "2026-12-02T15:27:17.808582Z"
+      }
+    ],
+    "paymentCounts": {
+      "PROCESSING": 0,
+      "SUCCEEDED": 22,
+      "REJECTED": 1,
+      "ROLLED_BACK": 21,
+      "FAILED": 0
+    },
+    "attemptCounts": {
+      "total": 64,
+      "paymentRequests": 64,
+      "reconciliations": 0,
+      "byOutcome": {
+        "STARTED": 0,
+        "SUCCEEDED": 22,
+        "REJECTED": 1,
+        "ROLLED_BACK": 21,
+        "FAILED": 0,
+        "REPLAYED": 16,
+        "IN_PROGRESS": 4,
+        "KEY_CONFLICT": 0,
+        "UNCONFIRMED": 0,
+        "RECONCILED": 0
+      }
+    },
+    "validation": {
+      "valid": true,
+      "initialTotal": 100000,
+      "currentTotal": 100000,
+      "walletChecks": [
+        {
+          "walletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+          "initialBalance": 100000,
+          "incoming": 0,
+          "outgoing": 3100,
+          "expectedBalance": 96900,
+          "actualBalance": 96900,
+          "difference": 0
+        },
+        {
+          "walletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+          "initialBalance": 0,
+          "incoming": 3100,
+          "outgoing": 0,
+          "expectedBalance": 3100,
+          "actualBalance": 3100,
+          "difference": 0
+        }
+      ],
+      "violations": [],
+      "pendingPayments": 0,
+      "unfinishedAttempts": 0,
+      "checkedAt": "2026-12-02T15:27:23.014654Z",
+      "source": "DATABASE"
+    },
+    "observedAt": "2026-12-02T15:27:23.014654Z",
+    "testOperationsEnabled": true
+  },
+  "browserPosts": [
+    {
+      "key": "b597cf0c-076b-4e44-a6f2-2caf8119937e",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 1000,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "3c80b075-a6e1-4120-bb08-d75cf6733767",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "b597cf0c-076b-4e44-a6f2-2caf8119937e",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 1000,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "ab93f625-c02b-422a-a989-b0b57285d2e7",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "2389b385-fed5-4b81-b66b-9b11d75cf057",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "1c00d600-27ed-4883-aadf-097be3aac218",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "a716333f-8516-4579-850d-cd6d14c1347d",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100000,
+        "faultMode": "NONE"
+      },
+      "status": 422,
+      "server": "app-01",
+      "requestId": "ab370f53-fddf-48d3-be4e-b7465d81bfd5",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "3dba6337-f6f1-48dc-839f-db28d0e79630",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "69592e19-79cb-434d-a591-bf51ba906c49",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "981df332-0722-4463-b161-b5cf8ca1802c",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "2415c005-4967-425c-98c2-ce32ca17b0e4",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "68cfd822-f20c-4b3e-b496-9af3f3c932b8",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "ca2d64dc-baab-492d-8e3d-24a4fb6b6361",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "cc3d87c4-767f-4f33-ad71-e363103be362",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "5e7154dd-18cd-4b7a-a8e7-bacc2ac72437",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "abdf3598-c3ad-45ab-a0e5-31cbe5473334",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "0c0ebea1-f398-4fea-bf0c-603aba467986",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "8e1f47a0-2453-4e7e-81ac-916e04508e9c",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "7be89136-3706-4074-b5dd-56634f85ee80",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "4b0238f1-98e5-40ed-82f8-42489dab3db9",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "cdb191a3-1e17-4359-be5c-501f7e6fb5d0",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "e995d0fa-f8fb-4875-a8eb-2c53e31c0a33",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "c284a6bb-efea-4d12-98b9-161623f10b9f",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "b0001aa8-336d-4bd4-9740-14b768746bb7",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "09f6e802-ca47-4749-ac7d-2864ad82e272",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "8a8c541e-c7cb-449c-9ec5-01bacd87b638",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "34a13b14-4563-40dd-a81a-4d74ca6cd216",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "b54a1c7f-77bb-4337-9add-81ed6cdebc80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "f48627e0-baf2-40b6-85a1-722ab779830a",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "66115506-642d-4d61-a067-9f8a3caa22b6",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "6a112603-7e78-4bbe-9ebb-a12b25782a5d",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "c9c90906-f8a7-4fb9-af8b-e92fec14b2d7",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "6cde94a7-f468-4d41-a2dc-9737e0f968a3",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "1f759e91-42de-4a3f-90f0-cfe7f60a2d6c",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "d6cb1d81-7cf9-4450-b0bd-cfb5a280870a",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "b9a0263e-228c-4c95-a381-ad126df18a75",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "999cfef3-012d-42c7-92ca-86c188126d0b",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5c18ebe4-219d-4d8a-804a-0bcd84a0a1df",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "7eb602ba-15cc-42c8-be66-235ad806047a",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "6b29333b-93cb-46bf-b270-5e5d64e0f73a",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "29536263-4906-4128-8d65-01dff0d9ef78",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "8dba9abf-06fb-43b7-81c9-af66edf9f324",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "61033140-13fc-4e9f-b2fb-4ce5f54aa067",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "7994e3fd-6598-4cd7-9e92-91447eb338a0",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-02",
+      "requestId": "4da28730-aa11-420c-8795-74f9f9b877b2",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "c54de97d-88ce-4657-9d65-cfae8898cbe3",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "5b5cf4c3-f58d-4482-be90-459f366a7a4c",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 202,
+      "server": "app-02",
+      "requestId": "61b3a47b-b4fa-48d1-b931-acd2006ce09e",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 201,
+      "server": "app-01",
+      "requestId": "e7763837-058b-4191-9321-2c724eee9dd9",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 202,
+      "server": "app-02",
+      "requestId": "ab73a528-d5c3-41ee-9ec2-d838600b8276",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 202,
+      "server": "app-01",
+      "requestId": "0b445e5b-eb05-43f0-8895-89df232dd732",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 202,
+      "server": "app-02",
+      "requestId": "a77e2d26-0e3f-4c99-b63d-54db54c1fbab",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-01",
+      "requestId": "5a807973-d3ec-48d1-8b1f-7b5123774e9d",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "c0b62e6a-10af-435d-9eb0-d76d128432de",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-01",
+      "requestId": "c42997ef-50fd-4433-a99c-2259f9953ca2",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "56a67d59-cc52-4cbb-bc8f-a04e06879a5a",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-01",
+      "requestId": "a1e03e70-c2c8-463e-8a49-72c23db8b89e",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "3534726f-8619-426c-8428-c69969a3ea9d",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-01",
+      "requestId": "a7aa752a-4d3b-4639-85d3-984f76001696",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "8c30d4e9-f7fe-4ff6-abfe-1169ba455ec2",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-01",
+      "requestId": "604217cd-47cb-42de-a0c4-751c35d06eab",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "b5d07dbc-82c4-4d72-b8ec-4a4de3701762",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-01",
+      "requestId": "e5b5aeca-5c7c-4c6a-8378-c40a67a1eaca",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "2f8ef3a2-c2ba-4f83-9f13-dac3f8c5aac3",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-01",
+      "requestId": "978413cd-1436-4236-b1b8-1f4d508ba049",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "e4eeb53b-98e0-45c0-83ba-620c948266e2",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5a7bdd5f-e9fb-4f17-b447-66c65d46bd80",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-01",
+      "requestId": "a527f1e9-6918-4ba3-b0f1-0100f9462418",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "9f04fe59-e014-4952-a52d-06b4b28db8ac",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "9d3b730b-0b67-46ad-adbf-7a318db90106",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "aa2f1ca9-5359-4a92-b14d-3257c3906b54",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "e4feb049-9cec-42ab-b19b-3177a4ebb6af",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "c5b73637-241d-431e-9971-4b304b815bd9",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "edc3ee25-beb3-4298-aa81-951ccb6c5c31",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "1e079952-8c9d-4a0e-84b8-854c6c07aad6",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "d59448bd-5dd5-485b-9fbc-72ae853cebb7",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "6b769d0f-803b-48b0-ae43-b593a9ed2e1c",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "03dd6f42-a499-4fcf-af9b-906083af57a0",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "604827ea-94bb-4621-84ba-abd4f1202b93",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "9dbc90cc-2875-49cd-95f5-70249cbec6fc",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "b3880bca-7f83-4e78-ba37-9104f596fd75",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "f4ffba06-b1bd-49d7-a2ae-560ea4ee308f",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "30112217-7293-42c7-a787-ec04b843ecb9",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "82fcc3e5-bb33-4318-9f8c-551725132b3f",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "3d85d55c-d836-4a04-8e25-8bfa7e076bc4",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "ab4a9a35-bb20-447d-9b51-536a66882c28",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "2b74201c-37f5-4b6f-ba67-9340b00cb18b",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "39c53011-06e9-4946-ac0d-0b23e5b8ffc5",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "1b8beb8b-7999-4db8-b7e5-c45608c21ddf",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "22ebce5e-554b-4176-99be-4b357e188d11",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "a674106b-57e4-4343-aa03-0039f21b37b6",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "c061a82c-6384-4a88-b475-05aa599e9ab7",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "aaba5cb4-e82c-4b3a-887b-90cf530d9997",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "bf5e3775-1330-43dc-99a9-3822239cf931",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "212566c6-9d67-476f-9f4d-8b2d2116cfe1",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "4479eec8-3f84-4f7b-a7fa-e1dd32db6a2e",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "782b2d89-5830-4752-87e4-008fdb58aa02",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "2a97e132-5fbc-469d-b293-e7270fe6f4ed",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "1545147a-600e-49be-a57d-2628991cc5ce",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "b88746a7-51f5-44e2-bef2-8dc366ab5205",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "5597a69c-41e1-4c78-acb7-aa1892048ef1",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "13bf5c65-f5a6-4b6d-b605-29c1ad980503",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "06d23f29-2400-4cd0-8850-a4a0668f4330",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "b478dacf-bd35-47e9-92c6-3d6db0d77d6b",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "103bde69-40e1-4d34-b258-e04eee20ea1f",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-01",
+      "requestId": "396465c7-eebb-4bc3-b4fa-913a4a7c01dc",
+      "entryProxy": "nginx"
+    },
+    {
+      "key": "1828710c-065b-47cb-ab1e-fe5aba4bfd85",
+      "body": {
+        "buyerWalletId": "59320e53-0f35-46bf-87cf-58cbec6c33ba",
+        "merchantWalletId": "856bf12d-26f9-4ed6-8581-23357c5073b9",
+        "amount": 100,
+        "faultMode": "AFTER_BUYER_DEBIT"
+      },
+      "status": 409,
+      "server": "app-02",
+      "requestId": "4b6d47f5-1493-458f-9265-25fd63aa66f4",
+      "entryProxy": "nginx"
+    }
+  ],
+  "runtimeExceptions": [],
+  "screenshots": [
+    "evidence/functional/cloud-rollback-flow-20261202T152716Z.png",
+    "evidence/functional/cloud-dashboard-1440-20261202T152716Z.png",
+    "evidence/functional/cloud-dashboard-1280-20261202T152716Z.png",
+    "evidence/functional/cloud-dashboard-390-20261202T152716Z.png"
+  ],
+  "allPassed": true
+}

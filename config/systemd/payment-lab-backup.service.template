@@ -1,0 +1,25 @@
+[Unit]
+Description=Payment Lab verified PostgreSQL backup
+Requires=docker.service
+After=docker.service
+ConditionPathExists=/etc/payment-lab-role
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+UMask=0077
+ExecStart=/usr/bin/python3 ${SCRIPT_DIR}/scheduled-backup.py
+RuntimeDirectory=payment-lab-backup
+RuntimeDirectoryMode=0700
+Environment=DOCKER_CONFIG=/run/payment-lab-backup/docker-config
+TimeoutStartSec=110
+MemoryMax=256M
+Nice=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/backups/payment-lab /run/payment-lab-backup
+StandardOutput=journal
+StandardError=journal

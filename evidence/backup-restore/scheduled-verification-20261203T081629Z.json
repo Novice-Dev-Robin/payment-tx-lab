@@ -1,0 +1,2003 @@
+{
+  "started_at_utc": "2026-12-03T08:16:29.946053+00:00",
+  "all_passed": true,
+  "minimum_runs": 2,
+  "source_payments_submitted": false,
+  "source_stopped_or_reset": false,
+  "manual_service_start": false,
+  "external_copy_automated": false,
+  "scheduled_interval_seconds": 120,
+  "keep_successful": 30,
+  "observation": {
+    "status": {
+      "last_success": {
+        "owner": "payment-lab-scheduled-backup-v1",
+        "run": "20261203T081800Z_508851bd",
+        "started_at_utc": "2026-12-03T08:18:00.289667+00:00",
+        "completed_at_utc": "2026-12-03T08:18:01.263989+00:00",
+        "snapshot_observed_at": "2026-12-03T08:18:00.456608+00:00",
+        "bytes": 1409505,
+        "sha256": "e1b2e116758a34fba86069aa860da6dc948173af9293fc2544f46d1280f14d60",
+        "snapshot_checks_passed": true,
+        "catalog_checked": true,
+        "restore_tested": false
+      },
+      "last_attempt": {
+        "run": "20261203T081800Z_508851bd",
+        "started_at_utc": "2026-12-03T08:18:00.289667+00:00",
+        "completed_at_utc": "2026-12-03T08:18:01.271945+00:00",
+        "result": "success"
+      },
+      "removed_runs": [],
+      "checked_at_utc": "2026-12-03T08:18:06.482476+00:00",
+      "snapshot_age_seconds": 6.025855,
+      "local_snapshot_fresh": true,
+      "stale_threshold_seconds": 300,
+      "external_copy_automated": false,
+      "keep_successful": 30,
+      "interval_seconds": 120
+    },
+    "successful_runs": [
+      {
+        "owner": "payment-lab-scheduled-backup-v1",
+        "run": "20261203T081600Z_df19eae2",
+        "started_at_utc": "2026-12-03T08:16:00.289651+00:00",
+        "completed_at_utc": "2026-12-03T08:16:01.310896+00:00",
+        "snapshot_observed_at": "2026-12-03T08:16:00.463682+00:00",
+        "bytes": 1409505,
+        "sha256": "419c3c660fd415766261033f98dc707dfac3b02ce781ecd9f455812667e024c3",
+        "snapshot_checks_passed": true,
+        "catalog_checked": true,
+        "restore_tested": false
+      },
+      {
+        "owner": "payment-lab-scheduled-backup-v1",
+        "run": "20261203T081800Z_508851bd",
+        "started_at_utc": "2026-12-03T08:18:00.289667+00:00",
+        "completed_at_utc": "2026-12-03T08:18:01.263989+00:00",
+        "snapshot_observed_at": "2026-12-03T08:18:00.456608+00:00",
+        "bytes": 1409505,
+        "sha256": "e1b2e116758a34fba86069aa860da6dc948173af9293fc2544f46d1280f14d60",
+        "snapshot_checks_passed": true,
+        "catalog_checked": true,
+        "restore_tested": false
+      }
+    ],
+    "journal": [
+      {
+        "message": {
+          "event": "backup_success",
+          "owner": "payment-lab-scheduled-backup-v1",
+          "run": "20261203T081600Z_df19eae2",
+          "started_at_utc": "2026-12-03T08:16:00.289651+00:00",
+          "completed_at_utc": "2026-12-03T08:16:01.310896+00:00",
+          "snapshot_observed_at": "2026-12-03T08:16:00.463682+00:00",
+          "bytes": 1409505,
+          "sha256": "419c3c660fd415766261033f98dc707dfac3b02ce781ecd9f455812667e024c3",
+          "snapshot_checks_passed": true,
+          "catalog_checked": true,
+          "restore_tested": false,
+          "rotated_count": 0
+        },
+        "invocation_id": "2531f224aab743f6b06d5a8968aafe8a",
+        "journal_realtime_us": "1796285761317763"
+      },
+      {
+        "message": {
+          "event": "backup_success",
+          "owner": "payment-lab-scheduled-backup-v1",
+          "run": "20261203T081800Z_508851bd",
+          "started_at_utc": "2026-12-03T08:18:00.289667+00:00",
+          "completed_at_utc": "2026-12-03T08:18:01.263989+00:00",
+          "snapshot_observed_at": "2026-12-03T08:18:00.456608+00:00",
+          "bytes": 1409505,
+          "sha256": "e1b2e116758a34fba86069aa860da6dc948173af9293fc2544f46d1280f14d60",
+          "snapshot_checks_passed": true,
+          "catalog_checked": true,
+          "restore_tested": false,
+          "rotated_count": 0
+        },
+        "invocation_id": "25ce4762355f4206adbe0a46eb5188b0",
+        "journal_realtime_us": "1796285881272438"
+      }
+    ],
+    "timer_enabled": "enabled",
+    "timer_active": "active",
+    "timer_properties": "TimersCalendar={ OnCalendar=*-*-* *:00/2:00 UTC ; next_elapse=Thu 2026-12-03 08:20:00 UTC }\nNextElapseUSecRealtime=Thu 2026-12-03 08:20:00 UTC\nLastTriggerUSec=Thu 2026-12-03 08:18:00 UTC",
+    "service_properties": "Result=success\nExecMainStatus=0\nTriggeredBy=payment-lab-backup.timer"
+  },
+  "distinct_systemd_invocations": true,
+  "observed_snapshot_intervals_seconds": [
+    119.992926
+  ],
+  "observed_runs_goal_met": true,
+  "local_freshness_goal_seconds": 300,
+  "verified_run": "20261203T081800Z_508851bd",
+  "off_host_backup": {
+    "bytes": 1409505,
+    "sha256": "e1b2e116758a34fba86069aa860da6dc948173af9293fc2544f46d1280f14d60",
+    "mode": "0600",
+    "directory_mode": "0700",
+    "copy_and_restore_verified_at_utc": "2026-12-03T08:18:42.220120+00:00",
+    "snapshot_observed_at": "2026-12-03T08:18:00.456608+00:00",
+    "relative_path": ".tools/scheduled-backup/verification-20261203t081629z"
+  },
+  "recovery": {
+    "started_at_utc": "2026-12-03T08:18:27.036971+00:00",
+    "completed_at_utc": "2026-12-03T08:18:39.713597+00:00",
+    "restore_to_payment_seconds": 12.67662869500009,
+    "sql_restore_seconds": 0.9552263049999965,
+    "pre_probe_manifest_matches": true,
+    "restored_data": {
+      "tables": {
+        "wallets": {
+          "md5": "3f3ab436ae56e690432928438fc2d58c",
+          "rows": 2
+        },
+        "payments": {
+          "md5": "6fdca2ba582f980514ef65353266bbdc",
+          "rows": 5236
+        },
+        "transfers": {
+          "md5": "7b1d6cd936ccbc633bcf69ec0a5ee30f",
+          "rows": 5212
+        },
+        "payment_attempts": {
+          "md5": "36823a487e1b615caba5ccfe2db30a87",
+          "rows": 5260
+        },
+        "flyway_schema_history": {
+          "md5": "f79da93b2f1cf52ac681d78e71385263",
+          "rows": 1
+        }
+      },
+      "indexes": [
+        {
+          "name": "flyway_schema_history_pk",
+          "table": "flyway_schema_history",
+          "definition": "CREATE UNIQUE INDEX flyway_schema_history_pk ON public.flyway_schema_history USING btree (installed_rank)"
+        },
+        {
+          "name": "flyway_schema_history_s_idx",
+          "table": "flyway_schema_history",
+          "definition": "CREATE INDEX flyway_schema_history_s_idx ON public.flyway_schema_history USING btree (success)"
+        },
+        {
+          "name": "attempts_payment_idx",
+          "table": "payment_attempts",
+          "definition": "CREATE INDEX attempts_payment_idx ON public.payment_attempts USING btree (payment_id, started_at DESC, id DESC)"
+        },
+        {
+          "name": "payment_attempts_pkey",
+          "table": "payment_attempts",
+          "definition": "CREATE UNIQUE INDEX payment_attempts_pkey ON public.payment_attempts USING btree (id)"
+        },
+        {
+          "name": "payment_attempts_request_id_key",
+          "table": "payment_attempts",
+          "definition": "CREATE UNIQUE INDEX payment_attempts_request_id_key ON public.payment_attempts USING btree (request_id)"
+        },
+        {
+          "name": "payments_buyer_idx",
+          "table": "payments",
+          "definition": "CREATE INDEX payments_buyer_idx ON public.payments USING btree (buyer_wallet_id)"
+        },
+        {
+          "name": "payments_created_idx",
+          "table": "payments",
+          "definition": "CREATE INDEX payments_created_idx ON public.payments USING btree (created_at DESC, id DESC)"
+        },
+        {
+          "name": "payments_merchant_idx",
+          "table": "payments",
+          "definition": "CREATE INDEX payments_merchant_idx ON public.payments USING btree (merchant_wallet_id)"
+        },
+        {
+          "name": "payments_pkey",
+          "table": "payments",
+          "definition": "CREATE UNIQUE INDEX payments_pkey ON public.payments USING btree (id)"
+        },
+        {
+          "name": "payments_request_key_key",
+          "table": "payments",
+          "definition": "CREATE UNIQUE INDEX payments_request_key_key ON public.payments USING btree (request_key)"
+        },
+        {
+          "name": "payments_status_idx",
+          "table": "payments",
+          "definition": "CREATE INDEX payments_status_idx ON public.payments USING btree (status, created_at)"
+        },
+        {
+          "name": "transfers_buyer_idx",
+          "table": "transfers",
+          "definition": "CREATE INDEX transfers_buyer_idx ON public.transfers USING btree (buyer_wallet_id)"
+        },
+        {
+          "name": "transfers_merchant_idx",
+          "table": "transfers",
+          "definition": "CREATE INDEX transfers_merchant_idx ON public.transfers USING btree (merchant_wallet_id)"
+        },
+        {
+          "name": "transfers_payment_id_key",
+          "table": "transfers",
+          "definition": "CREATE UNIQUE INDEX transfers_payment_id_key ON public.transfers USING btree (payment_id)"
+        },
+        {
+          "name": "transfers_pkey",
+          "table": "transfers",
+          "definition": "CREATE UNIQUE INDEX transfers_pkey ON public.transfers USING btree (id)"
+        },
+        {
+          "name": "wallets_pkey",
+          "table": "wallets",
+          "definition": "CREATE UNIQUE INDEX wallets_pkey ON public.wallets USING btree (id)"
+        }
+      ],
+      "wallets": [
+        {
+          "id": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+          "balance": 80710,
+          "initial": 100000
+        },
+        {
+          "id": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+          "balance": 19290,
+          "initial": 0
+        }
+      ],
+      "constraints": [
+        {
+          "name": "flyway_schema_history_description_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL description"
+        },
+        {
+          "name": "flyway_schema_history_execution_time_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL execution_time"
+        },
+        {
+          "name": "flyway_schema_history_installed_by_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL installed_by"
+        },
+        {
+          "name": "flyway_schema_history_installed_on_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL installed_on"
+        },
+        {
+          "name": "flyway_schema_history_installed_rank_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL installed_rank"
+        },
+        {
+          "name": "flyway_schema_history_pk",
+          "table": "flyway_schema_history",
+          "definition": "PRIMARY KEY (installed_rank)"
+        },
+        {
+          "name": "flyway_schema_history_script_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL script"
+        },
+        {
+          "name": "flyway_schema_history_success_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL success"
+        },
+        {
+          "name": "flyway_schema_history_type_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL type"
+        },
+        {
+          "name": "payment_attempts_check",
+          "table": "payment_attempts",
+          "definition": "CHECK (((((outcome)::text = ANY (ARRAY[('STARTED'::character varying)::text, ('UNCONFIRMED'::character varying)::text])) AND (finished_at IS NULL)) OR (((outcome)::text <> ALL (ARRAY[('STARTED'::character varying)::text, ('UNCONFIRMED'::character varying)::text])) AND (finished_at IS NOT NULL))))"
+        },
+        {
+          "name": "payment_attempts_id_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL id"
+        },
+        {
+          "name": "payment_attempts_instance_id_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL instance_id"
+        },
+        {
+          "name": "payment_attempts_kind_check",
+          "table": "payment_attempts",
+          "definition": "CHECK (((kind)::text = ANY (ARRAY[('EXECUTE'::character varying)::text, ('REPLAY'::character varying)::text, ('CONFLICT'::character varying)::text, ('RECONCILE'::character varying)::text])))"
+        },
+        {
+          "name": "payment_attempts_kind_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL kind"
+        },
+        {
+          "name": "payment_attempts_observed_payment_status_check",
+          "table": "payment_attempts",
+          "definition": "CHECK (((observed_payment_status)::text = ANY (ARRAY[('PROCESSING'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text])))"
+        },
+        {
+          "name": "payment_attempts_observed_payment_status_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL observed_payment_status"
+        },
+        {
+          "name": "payment_attempts_outcome_check",
+          "table": "payment_attempts",
+          "definition": "CHECK (((outcome)::text = ANY (ARRAY[('STARTED'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text, ('REPLAYED'::character varying)::text, ('IN_PROGRESS'::character varying)::text, ('KEY_CONFLICT'::character varying)::text, ('UNCONFIRMED'::character varying)::text, ('RECONCILED'::character varying)::text])))"
+        },
+        {
+          "name": "payment_attempts_outcome_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL outcome"
+        },
+        {
+          "name": "payment_attempts_payment_id_fkey",
+          "table": "payment_attempts",
+          "definition": "FOREIGN KEY (payment_id) REFERENCES payments(id)"
+        },
+        {
+          "name": "payment_attempts_payment_id_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL payment_id"
+        },
+        {
+          "name": "payment_attempts_pkey",
+          "table": "payment_attempts",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "payment_attempts_request_id_key",
+          "table": "payment_attempts",
+          "definition": "UNIQUE (request_id)"
+        },
+        {
+          "name": "payment_attempts_request_id_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL request_id"
+        },
+        {
+          "name": "payment_attempts_request_payload_check",
+          "table": "payment_attempts",
+          "definition": "CHECK ((jsonb_typeof(request_payload) = 'object'::text))"
+        },
+        {
+          "name": "payment_attempts_request_payload_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL request_payload"
+        },
+        {
+          "name": "payment_attempts_stages_check",
+          "table": "payment_attempts",
+          "definition": "CHECK ((jsonb_typeof(stages) = 'array'::text))"
+        },
+        {
+          "name": "payment_attempts_stages_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL stages"
+        },
+        {
+          "name": "payment_attempts_started_at_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL started_at"
+        },
+        {
+          "name": "payments_amount_check",
+          "table": "payments",
+          "definition": "CHECK (((amount >= 1) AND (amount <= 1000000000)))"
+        },
+        {
+          "name": "payments_amount_not_null",
+          "table": "payments",
+          "definition": "NOT NULL amount"
+        },
+        {
+          "name": "payments_buyer_wallet_id_fkey",
+          "table": "payments",
+          "definition": "FOREIGN KEY (buyer_wallet_id) REFERENCES wallets(id)"
+        },
+        {
+          "name": "payments_buyer_wallet_id_not_null",
+          "table": "payments",
+          "definition": "NOT NULL buyer_wallet_id"
+        },
+        {
+          "name": "payments_check",
+          "table": "payments",
+          "definition": "CHECK ((buyer_wallet_id <> merchant_wallet_id))"
+        },
+        {
+          "name": "payments_check1",
+          "table": "payments",
+          "definition": "CHECK (((((status)::text = 'PROCESSING'::text) AND (execution_token IS NOT NULL) AND (completed_at IS NULL) AND (result_code IS NULL)) OR (((status)::text <> 'PROCESSING'::text) AND (execution_token IS NULL) AND (completed_at IS NOT NULL) AND (result_code IS NOT NULL))))"
+        },
+        {
+          "name": "payments_created_at_not_null",
+          "table": "payments",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "name": "payments_fault_mode_check",
+          "table": "payments",
+          "definition": "CHECK (((fault_mode)::text = ANY (ARRAY[('NONE'::character varying)::text, ('AFTER_BUYER_DEBIT'::character varying)::text])))"
+        },
+        {
+          "name": "payments_fault_mode_not_null",
+          "table": "payments",
+          "definition": "NOT NULL fault_mode"
+        },
+        {
+          "name": "payments_id_not_null",
+          "table": "payments",
+          "definition": "NOT NULL id"
+        },
+        {
+          "name": "payments_merchant_wallet_id_fkey",
+          "table": "payments",
+          "definition": "FOREIGN KEY (merchant_wallet_id) REFERENCES wallets(id)"
+        },
+        {
+          "name": "payments_merchant_wallet_id_not_null",
+          "table": "payments",
+          "definition": "NOT NULL merchant_wallet_id"
+        },
+        {
+          "name": "payments_pkey",
+          "table": "payments",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "payments_request_key_check",
+          "table": "payments",
+          "definition": "CHECK (((request_key)::text ~ '^[A-Za-z0-9_-]{8,128}$'::text))"
+        },
+        {
+          "name": "payments_request_key_key",
+          "table": "payments",
+          "definition": "UNIQUE (request_key)"
+        },
+        {
+          "name": "payments_request_key_not_null",
+          "table": "payments",
+          "definition": "NOT NULL request_key"
+        },
+        {
+          "name": "payments_status_check",
+          "table": "payments",
+          "definition": "CHECK (((status)::text = ANY (ARRAY[('PROCESSING'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text])))"
+        },
+        {
+          "name": "payments_status_not_null",
+          "table": "payments",
+          "definition": "NOT NULL status"
+        },
+        {
+          "name": "transfers_amount_check",
+          "table": "transfers",
+          "definition": "CHECK (((amount >= 1) AND (amount <= 1000000000)))"
+        },
+        {
+          "name": "transfers_amount_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL amount"
+        },
+        {
+          "name": "transfers_buyer_balance_after_check",
+          "table": "transfers",
+          "definition": "CHECK (((buyer_balance_after >= 0) AND (buyer_balance_after <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "transfers_buyer_balance_after_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL buyer_balance_after"
+        },
+        {
+          "name": "transfers_buyer_balance_before_check",
+          "table": "transfers",
+          "definition": "CHECK (((buyer_balance_before >= 0) AND (buyer_balance_before <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "transfers_buyer_balance_before_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL buyer_balance_before"
+        },
+        {
+          "name": "transfers_buyer_wallet_id_fkey",
+          "table": "transfers",
+          "definition": "FOREIGN KEY (buyer_wallet_id) REFERENCES wallets(id)"
+        },
+        {
+          "name": "transfers_buyer_wallet_id_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL buyer_wallet_id"
+        },
+        {
+          "name": "transfers_check",
+          "table": "transfers",
+          "definition": "CHECK ((buyer_wallet_id <> merchant_wallet_id))"
+        },
+        {
+          "name": "transfers_check1",
+          "table": "transfers",
+          "definition": "CHECK (((buyer_balance_before - buyer_balance_after) = amount))"
+        },
+        {
+          "name": "transfers_check2",
+          "table": "transfers",
+          "definition": "CHECK (((merchant_balance_after - merchant_balance_before) = amount))"
+        },
+        {
+          "name": "transfers_created_at_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "name": "transfers_id_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL id"
+        },
+        {
+          "name": "transfers_merchant_balance_after_check",
+          "table": "transfers",
+          "definition": "CHECK (((merchant_balance_after >= 0) AND (merchant_balance_after <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "transfers_merchant_balance_after_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL merchant_balance_after"
+        },
+        {
+          "name": "transfers_merchant_balance_before_check",
+          "table": "transfers",
+          "definition": "CHECK (((merchant_balance_before >= 0) AND (merchant_balance_before <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "transfers_merchant_balance_before_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL merchant_balance_before"
+        },
+        {
+          "name": "transfers_merchant_wallet_id_fkey",
+          "table": "transfers",
+          "definition": "FOREIGN KEY (merchant_wallet_id) REFERENCES wallets(id)"
+        },
+        {
+          "name": "transfers_merchant_wallet_id_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL merchant_wallet_id"
+        },
+        {
+          "name": "transfers_payment_id_fkey",
+          "table": "transfers",
+          "definition": "FOREIGN KEY (payment_id) REFERENCES payments(id)"
+        },
+        {
+          "name": "transfers_payment_id_key",
+          "table": "transfers",
+          "definition": "UNIQUE (payment_id)"
+        },
+        {
+          "name": "transfers_payment_id_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL payment_id"
+        },
+        {
+          "name": "transfers_pkey",
+          "table": "transfers",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "wallets_balance_check",
+          "table": "wallets",
+          "definition": "CHECK (((balance >= 0) AND (balance <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "wallets_balance_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL balance"
+        },
+        {
+          "name": "wallets_created_at_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "name": "wallets_id_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL id"
+        },
+        {
+          "name": "wallets_initial_balance_check",
+          "table": "wallets",
+          "definition": "CHECK (((initial_balance >= 0) AND (initial_balance <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "wallets_initial_balance_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL initial_balance"
+        },
+        {
+          "name": "wallets_label_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL label"
+        },
+        {
+          "name": "wallets_pkey",
+          "table": "wallets",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "wallets_role_check",
+          "table": "wallets",
+          "definition": "CHECK (((role)::text = ANY (ARRAY[('BUYER'::character varying)::text, ('MERCHANT'::character varying)::text])))"
+        },
+        {
+          "name": "wallets_role_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL role"
+        }
+      ],
+      "total_balance": 100000,
+      "payment_counts": {
+        "REJECTED": 1,
+        "SUCCEEDED": 5212,
+        "ROLLED_BACK": 23
+      },
+      "negative_wallets": 0,
+      "pending_payments": 0,
+      "ledger_mismatches": 0,
+      "table_permissions": [
+        {
+          "acl": null,
+          "owner": "payment_lab_migrator",
+          "table": "flyway_schema_history"
+        },
+        {
+          "acl": [
+            "payment_lab_app=arwd/payment_lab_migrator",
+            "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+          ],
+          "owner": "payment_lab_migrator",
+          "table": "payment_attempts"
+        },
+        {
+          "acl": [
+            "payment_lab_app=arwd/payment_lab_migrator",
+            "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+          ],
+          "owner": "payment_lab_migrator",
+          "table": "payments"
+        },
+        {
+          "acl": [
+            "payment_lab_app=arwd/payment_lab_migrator",
+            "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+          ],
+          "owner": "payment_lab_migrator",
+          "table": "transfers"
+        },
+        {
+          "acl": [
+            "payment_lab_app=arwd/payment_lab_migrator",
+            "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+          ],
+          "owner": "payment_lab_migrator",
+          "table": "wallets"
+        }
+      ],
+      "schema_permissions": {
+        "acl": [
+          "payment_lab_app=U/pg_database_owner",
+          "pg_database_owner=UC/pg_database_owner",
+          "=U/pg_database_owner"
+        ],
+        "owner": "pg_database_owner"
+      },
+      "unfinished_attempts": 0,
+      "database_permissions": {
+        "acl": [
+          "payment_lab_app=c/payment_lab_migrator",
+          "payment_lab_migrator=CTc/payment_lab_migrator"
+        ],
+        "owner": "payment_lab_migrator"
+      },
+      "status_transfer_mismatches": 0
+    },
+    "constraint_rejection_checks": [
+      "wallets_balance_check",
+      "payments_status_check",
+      "payments_request_key_key",
+      "transfers_payment_id_key"
+    ],
+    "before_marker_restored": null,
+    "after_marker_restored": null,
+    "snapshot_verification_without_source_markers": true,
+    "normal_payment_resumed": true,
+    "recovery_probe_payment_id": "35388c91-7065-47d6-8692-607727ad48fd",
+    "post_probe_data": {
+      "tables": {
+        "wallets": {
+          "md5": "fc8f4b18f77812964fd3257fc604ae84",
+          "rows": 2
+        },
+        "payments": {
+          "md5": "2da6f1b5361a4db1d01e5f6b0b5385c8",
+          "rows": 5237
+        },
+        "transfers": {
+          "md5": "9a28cf71e44de290867b58968ddde660",
+          "rows": 5213
+        },
+        "payment_attempts": {
+          "md5": "205adf5acfbc2323ecd7f081fa08258d",
+          "rows": 5261
+        },
+        "flyway_schema_history": {
+          "md5": "f79da93b2f1cf52ac681d78e71385263",
+          "rows": 1
+        }
+      },
+      "indexes": [
+        {
+          "name": "flyway_schema_history_pk",
+          "table": "flyway_schema_history",
+          "definition": "CREATE UNIQUE INDEX flyway_schema_history_pk ON public.flyway_schema_history USING btree (installed_rank)"
+        },
+        {
+          "name": "flyway_schema_history_s_idx",
+          "table": "flyway_schema_history",
+          "definition": "CREATE INDEX flyway_schema_history_s_idx ON public.flyway_schema_history USING btree (success)"
+        },
+        {
+          "name": "attempts_payment_idx",
+          "table": "payment_attempts",
+          "definition": "CREATE INDEX attempts_payment_idx ON public.payment_attempts USING btree (payment_id, started_at DESC, id DESC)"
+        },
+        {
+          "name": "payment_attempts_pkey",
+          "table": "payment_attempts",
+          "definition": "CREATE UNIQUE INDEX payment_attempts_pkey ON public.payment_attempts USING btree (id)"
+        },
+        {
+          "name": "payment_attempts_request_id_key",
+          "table": "payment_attempts",
+          "definition": "CREATE UNIQUE INDEX payment_attempts_request_id_key ON public.payment_attempts USING btree (request_id)"
+        },
+        {
+          "name": "payments_buyer_idx",
+          "table": "payments",
+          "definition": "CREATE INDEX payments_buyer_idx ON public.payments USING btree (buyer_wallet_id)"
+        },
+        {
+          "name": "payments_created_idx",
+          "table": "payments",
+          "definition": "CREATE INDEX payments_created_idx ON public.payments USING btree (created_at DESC, id DESC)"
+        },
+        {
+          "name": "payments_merchant_idx",
+          "table": "payments",
+          "definition": "CREATE INDEX payments_merchant_idx ON public.payments USING btree (merchant_wallet_id)"
+        },
+        {
+          "name": "payments_pkey",
+          "table": "payments",
+          "definition": "CREATE UNIQUE INDEX payments_pkey ON public.payments USING btree (id)"
+        },
+        {
+          "name": "payments_request_key_key",
+          "table": "payments",
+          "definition": "CREATE UNIQUE INDEX payments_request_key_key ON public.payments USING btree (request_key)"
+        },
+        {
+          "name": "payments_status_idx",
+          "table": "payments",
+          "definition": "CREATE INDEX payments_status_idx ON public.payments USING btree (status, created_at)"
+        },
+        {
+          "name": "transfers_buyer_idx",
+          "table": "transfers",
+          "definition": "CREATE INDEX transfers_buyer_idx ON public.transfers USING btree (buyer_wallet_id)"
+        },
+        {
+          "name": "transfers_merchant_idx",
+          "table": "transfers",
+          "definition": "CREATE INDEX transfers_merchant_idx ON public.transfers USING btree (merchant_wallet_id)"
+        },
+        {
+          "name": "transfers_payment_id_key",
+          "table": "transfers",
+          "definition": "CREATE UNIQUE INDEX transfers_payment_id_key ON public.transfers USING btree (payment_id)"
+        },
+        {
+          "name": "transfers_pkey",
+          "table": "transfers",
+          "definition": "CREATE UNIQUE INDEX transfers_pkey ON public.transfers USING btree (id)"
+        },
+        {
+          "name": "wallets_pkey",
+          "table": "wallets",
+          "definition": "CREATE UNIQUE INDEX wallets_pkey ON public.wallets USING btree (id)"
+        }
+      ],
+      "wallets": [
+        {
+          "id": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+          "balance": 80709,
+          "initial": 100000
+        },
+        {
+          "id": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+          "balance": 19291,
+          "initial": 0
+        }
+      ],
+      "constraints": [
+        {
+          "name": "flyway_schema_history_description_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL description"
+        },
+        {
+          "name": "flyway_schema_history_execution_time_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL execution_time"
+        },
+        {
+          "name": "flyway_schema_history_installed_by_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL installed_by"
+        },
+        {
+          "name": "flyway_schema_history_installed_on_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL installed_on"
+        },
+        {
+          "name": "flyway_schema_history_installed_rank_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL installed_rank"
+        },
+        {
+          "name": "flyway_schema_history_pk",
+          "table": "flyway_schema_history",
+          "definition": "PRIMARY KEY (installed_rank)"
+        },
+        {
+          "name": "flyway_schema_history_script_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL script"
+        },
+        {
+          "name": "flyway_schema_history_success_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL success"
+        },
+        {
+          "name": "flyway_schema_history_type_not_null",
+          "table": "flyway_schema_history",
+          "definition": "NOT NULL type"
+        },
+        {
+          "name": "payment_attempts_check",
+          "table": "payment_attempts",
+          "definition": "CHECK (((((outcome)::text = ANY (ARRAY[('STARTED'::character varying)::text, ('UNCONFIRMED'::character varying)::text])) AND (finished_at IS NULL)) OR (((outcome)::text <> ALL (ARRAY[('STARTED'::character varying)::text, ('UNCONFIRMED'::character varying)::text])) AND (finished_at IS NOT NULL))))"
+        },
+        {
+          "name": "payment_attempts_id_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL id"
+        },
+        {
+          "name": "payment_attempts_instance_id_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL instance_id"
+        },
+        {
+          "name": "payment_attempts_kind_check",
+          "table": "payment_attempts",
+          "definition": "CHECK (((kind)::text = ANY (ARRAY[('EXECUTE'::character varying)::text, ('REPLAY'::character varying)::text, ('CONFLICT'::character varying)::text, ('RECONCILE'::character varying)::text])))"
+        },
+        {
+          "name": "payment_attempts_kind_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL kind"
+        },
+        {
+          "name": "payment_attempts_observed_payment_status_check",
+          "table": "payment_attempts",
+          "definition": "CHECK (((observed_payment_status)::text = ANY (ARRAY[('PROCESSING'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text])))"
+        },
+        {
+          "name": "payment_attempts_observed_payment_status_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL observed_payment_status"
+        },
+        {
+          "name": "payment_attempts_outcome_check",
+          "table": "payment_attempts",
+          "definition": "CHECK (((outcome)::text = ANY (ARRAY[('STARTED'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text, ('REPLAYED'::character varying)::text, ('IN_PROGRESS'::character varying)::text, ('KEY_CONFLICT'::character varying)::text, ('UNCONFIRMED'::character varying)::text, ('RECONCILED'::character varying)::text])))"
+        },
+        {
+          "name": "payment_attempts_outcome_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL outcome"
+        },
+        {
+          "name": "payment_attempts_payment_id_fkey",
+          "table": "payment_attempts",
+          "definition": "FOREIGN KEY (payment_id) REFERENCES payments(id)"
+        },
+        {
+          "name": "payment_attempts_payment_id_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL payment_id"
+        },
+        {
+          "name": "payment_attempts_pkey",
+          "table": "payment_attempts",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "payment_attempts_request_id_key",
+          "table": "payment_attempts",
+          "definition": "UNIQUE (request_id)"
+        },
+        {
+          "name": "payment_attempts_request_id_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL request_id"
+        },
+        {
+          "name": "payment_attempts_request_payload_check",
+          "table": "payment_attempts",
+          "definition": "CHECK ((jsonb_typeof(request_payload) = 'object'::text))"
+        },
+        {
+          "name": "payment_attempts_request_payload_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL request_payload"
+        },
+        {
+          "name": "payment_attempts_stages_check",
+          "table": "payment_attempts",
+          "definition": "CHECK ((jsonb_typeof(stages) = 'array'::text))"
+        },
+        {
+          "name": "payment_attempts_stages_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL stages"
+        },
+        {
+          "name": "payment_attempts_started_at_not_null",
+          "table": "payment_attempts",
+          "definition": "NOT NULL started_at"
+        },
+        {
+          "name": "payments_amount_check",
+          "table": "payments",
+          "definition": "CHECK (((amount >= 1) AND (amount <= 1000000000)))"
+        },
+        {
+          "name": "payments_amount_not_null",
+          "table": "payments",
+          "definition": "NOT NULL amount"
+        },
+        {
+          "name": "payments_buyer_wallet_id_fkey",
+          "table": "payments",
+          "definition": "FOREIGN KEY (buyer_wallet_id) REFERENCES wallets(id)"
+        },
+        {
+          "name": "payments_buyer_wallet_id_not_null",
+          "table": "payments",
+          "definition": "NOT NULL buyer_wallet_id"
+        },
+        {
+          "name": "payments_check",
+          "table": "payments",
+          "definition": "CHECK ((buyer_wallet_id <> merchant_wallet_id))"
+        },
+        {
+          "name": "payments_check1",
+          "table": "payments",
+          "definition": "CHECK (((((status)::text = 'PROCESSING'::text) AND (execution_token IS NOT NULL) AND (completed_at IS NULL) AND (result_code IS NULL)) OR (((status)::text <> 'PROCESSING'::text) AND (execution_token IS NULL) AND (completed_at IS NOT NULL) AND (result_code IS NOT NULL))))"
+        },
+        {
+          "name": "payments_created_at_not_null",
+          "table": "payments",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "name": "payments_fault_mode_check",
+          "table": "payments",
+          "definition": "CHECK (((fault_mode)::text = ANY (ARRAY[('NONE'::character varying)::text, ('AFTER_BUYER_DEBIT'::character varying)::text])))"
+        },
+        {
+          "name": "payments_fault_mode_not_null",
+          "table": "payments",
+          "definition": "NOT NULL fault_mode"
+        },
+        {
+          "name": "payments_id_not_null",
+          "table": "payments",
+          "definition": "NOT NULL id"
+        },
+        {
+          "name": "payments_merchant_wallet_id_fkey",
+          "table": "payments",
+          "definition": "FOREIGN KEY (merchant_wallet_id) REFERENCES wallets(id)"
+        },
+        {
+          "name": "payments_merchant_wallet_id_not_null",
+          "table": "payments",
+          "definition": "NOT NULL merchant_wallet_id"
+        },
+        {
+          "name": "payments_pkey",
+          "table": "payments",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "payments_request_key_check",
+          "table": "payments",
+          "definition": "CHECK (((request_key)::text ~ '^[A-Za-z0-9_-]{8,128}$'::text))"
+        },
+        {
+          "name": "payments_request_key_key",
+          "table": "payments",
+          "definition": "UNIQUE (request_key)"
+        },
+        {
+          "name": "payments_request_key_not_null",
+          "table": "payments",
+          "definition": "NOT NULL request_key"
+        },
+        {
+          "name": "payments_status_check",
+          "table": "payments",
+          "definition": "CHECK (((status)::text = ANY (ARRAY[('PROCESSING'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text])))"
+        },
+        {
+          "name": "payments_status_not_null",
+          "table": "payments",
+          "definition": "NOT NULL status"
+        },
+        {
+          "name": "transfers_amount_check",
+          "table": "transfers",
+          "definition": "CHECK (((amount >= 1) AND (amount <= 1000000000)))"
+        },
+        {
+          "name": "transfers_amount_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL amount"
+        },
+        {
+          "name": "transfers_buyer_balance_after_check",
+          "table": "transfers",
+          "definition": "CHECK (((buyer_balance_after >= 0) AND (buyer_balance_after <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "transfers_buyer_balance_after_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL buyer_balance_after"
+        },
+        {
+          "name": "transfers_buyer_balance_before_check",
+          "table": "transfers",
+          "definition": "CHECK (((buyer_balance_before >= 0) AND (buyer_balance_before <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "transfers_buyer_balance_before_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL buyer_balance_before"
+        },
+        {
+          "name": "transfers_buyer_wallet_id_fkey",
+          "table": "transfers",
+          "definition": "FOREIGN KEY (buyer_wallet_id) REFERENCES wallets(id)"
+        },
+        {
+          "name": "transfers_buyer_wallet_id_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL buyer_wallet_id"
+        },
+        {
+          "name": "transfers_check",
+          "table": "transfers",
+          "definition": "CHECK ((buyer_wallet_id <> merchant_wallet_id))"
+        },
+        {
+          "name": "transfers_check1",
+          "table": "transfers",
+          "definition": "CHECK (((buyer_balance_before - buyer_balance_after) = amount))"
+        },
+        {
+          "name": "transfers_check2",
+          "table": "transfers",
+          "definition": "CHECK (((merchant_balance_after - merchant_balance_before) = amount))"
+        },
+        {
+          "name": "transfers_created_at_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "name": "transfers_id_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL id"
+        },
+        {
+          "name": "transfers_merchant_balance_after_check",
+          "table": "transfers",
+          "definition": "CHECK (((merchant_balance_after >= 0) AND (merchant_balance_after <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "transfers_merchant_balance_after_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL merchant_balance_after"
+        },
+        {
+          "name": "transfers_merchant_balance_before_check",
+          "table": "transfers",
+          "definition": "CHECK (((merchant_balance_before >= 0) AND (merchant_balance_before <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "transfers_merchant_balance_before_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL merchant_balance_before"
+        },
+        {
+          "name": "transfers_merchant_wallet_id_fkey",
+          "table": "transfers",
+          "definition": "FOREIGN KEY (merchant_wallet_id) REFERENCES wallets(id)"
+        },
+        {
+          "name": "transfers_merchant_wallet_id_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL merchant_wallet_id"
+        },
+        {
+          "name": "transfers_payment_id_fkey",
+          "table": "transfers",
+          "definition": "FOREIGN KEY (payment_id) REFERENCES payments(id)"
+        },
+        {
+          "name": "transfers_payment_id_key",
+          "table": "transfers",
+          "definition": "UNIQUE (payment_id)"
+        },
+        {
+          "name": "transfers_payment_id_not_null",
+          "table": "transfers",
+          "definition": "NOT NULL payment_id"
+        },
+        {
+          "name": "transfers_pkey",
+          "table": "transfers",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "wallets_balance_check",
+          "table": "wallets",
+          "definition": "CHECK (((balance >= 0) AND (balance <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "wallets_balance_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL balance"
+        },
+        {
+          "name": "wallets_created_at_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL created_at"
+        },
+        {
+          "name": "wallets_id_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL id"
+        },
+        {
+          "name": "wallets_initial_balance_check",
+          "table": "wallets",
+          "definition": "CHECK (((initial_balance >= 0) AND (initial_balance <= '1000000000000'::bigint)))"
+        },
+        {
+          "name": "wallets_initial_balance_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL initial_balance"
+        },
+        {
+          "name": "wallets_label_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL label"
+        },
+        {
+          "name": "wallets_pkey",
+          "table": "wallets",
+          "definition": "PRIMARY KEY (id)"
+        },
+        {
+          "name": "wallets_role_check",
+          "table": "wallets",
+          "definition": "CHECK (((role)::text = ANY (ARRAY[('BUYER'::character varying)::text, ('MERCHANT'::character varying)::text])))"
+        },
+        {
+          "name": "wallets_role_not_null",
+          "table": "wallets",
+          "definition": "NOT NULL role"
+        }
+      ],
+      "total_balance": 100000,
+      "payment_counts": {
+        "REJECTED": 1,
+        "SUCCEEDED": 5213,
+        "ROLLED_BACK": 23
+      },
+      "negative_wallets": 0,
+      "pending_payments": 0,
+      "ledger_mismatches": 0,
+      "table_permissions": [
+        {
+          "acl": null,
+          "owner": "payment_lab_migrator",
+          "table": "flyway_schema_history"
+        },
+        {
+          "acl": [
+            "payment_lab_app=arwd/payment_lab_migrator",
+            "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+          ],
+          "owner": "payment_lab_migrator",
+          "table": "payment_attempts"
+        },
+        {
+          "acl": [
+            "payment_lab_app=arwd/payment_lab_migrator",
+            "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+          ],
+          "owner": "payment_lab_migrator",
+          "table": "payments"
+        },
+        {
+          "acl": [
+            "payment_lab_app=arwd/payment_lab_migrator",
+            "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+          ],
+          "owner": "payment_lab_migrator",
+          "table": "transfers"
+        },
+        {
+          "acl": [
+            "payment_lab_app=arwd/payment_lab_migrator",
+            "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+          ],
+          "owner": "payment_lab_migrator",
+          "table": "wallets"
+        }
+      ],
+      "schema_permissions": {
+        "acl": [
+          "payment_lab_app=U/pg_database_owner",
+          "pg_database_owner=UC/pg_database_owner",
+          "=U/pg_database_owner"
+        ],
+        "owner": "pg_database_owner"
+      },
+      "unfinished_attempts": 0,
+      "database_permissions": {
+        "acl": [
+          "payment_lab_app=c/payment_lab_migrator",
+          "payment_lab_migrator=CTc/payment_lab_migrator"
+        ],
+        "owner": "payment_lab_migrator"
+      },
+      "status_transfer_mismatches": 0
+    },
+    "db_container": "payment-lab-recovery-db-20261203t081629z",
+    "app_container": "payment-lab-recovery-app-20261203t081629z",
+    "volume": "payment-lab-recovery-data-20261203t081629z",
+    "db_image_id": "sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382",
+    "backend_image_id": "sha256:0951adef88b7916ec07548f14c1f4010aa82c2dc6147f570b26feb588abf3701",
+    "listen_addresses": {
+      "database": "127.0.0.1:15432",
+      "application": "127.0.0.1:18080"
+    },
+    "scope": "isolated same-VM logical restore plus application restart and successful payment; no VM recreation"
+  },
+  "source_unchanged": true,
+  "source_snapshot": {
+    "tables": {
+      "wallets": {
+        "md5": "3f3ab436ae56e690432928438fc2d58c",
+        "rows": 2
+      },
+      "payments": {
+        "md5": "6fdca2ba582f980514ef65353266bbdc",
+        "rows": 5236
+      },
+      "transfers": {
+        "md5": "7b1d6cd936ccbc633bcf69ec0a5ee30f",
+        "rows": 5212
+      },
+      "payment_attempts": {
+        "md5": "36823a487e1b615caba5ccfe2db30a87",
+        "rows": 5260
+      },
+      "flyway_schema_history": {
+        "md5": "f79da93b2f1cf52ac681d78e71385263",
+        "rows": 1
+      }
+    },
+    "indexes": [
+      {
+        "name": "flyway_schema_history_pk",
+        "table": "flyway_schema_history",
+        "definition": "CREATE UNIQUE INDEX flyway_schema_history_pk ON public.flyway_schema_history USING btree (installed_rank)"
+      },
+      {
+        "name": "flyway_schema_history_s_idx",
+        "table": "flyway_schema_history",
+        "definition": "CREATE INDEX flyway_schema_history_s_idx ON public.flyway_schema_history USING btree (success)"
+      },
+      {
+        "name": "attempts_payment_idx",
+        "table": "payment_attempts",
+        "definition": "CREATE INDEX attempts_payment_idx ON public.payment_attempts USING btree (payment_id, started_at DESC, id DESC)"
+      },
+      {
+        "name": "payment_attempts_pkey",
+        "table": "payment_attempts",
+        "definition": "CREATE UNIQUE INDEX payment_attempts_pkey ON public.payment_attempts USING btree (id)"
+      },
+      {
+        "name": "payment_attempts_request_id_key",
+        "table": "payment_attempts",
+        "definition": "CREATE UNIQUE INDEX payment_attempts_request_id_key ON public.payment_attempts USING btree (request_id)"
+      },
+      {
+        "name": "payments_buyer_idx",
+        "table": "payments",
+        "definition": "CREATE INDEX payments_buyer_idx ON public.payments USING btree (buyer_wallet_id)"
+      },
+      {
+        "name": "payments_created_idx",
+        "table": "payments",
+        "definition": "CREATE INDEX payments_created_idx ON public.payments USING btree (created_at DESC, id DESC)"
+      },
+      {
+        "name": "payments_merchant_idx",
+        "table": "payments",
+        "definition": "CREATE INDEX payments_merchant_idx ON public.payments USING btree (merchant_wallet_id)"
+      },
+      {
+        "name": "payments_pkey",
+        "table": "payments",
+        "definition": "CREATE UNIQUE INDEX payments_pkey ON public.payments USING btree (id)"
+      },
+      {
+        "name": "payments_request_key_key",
+        "table": "payments",
+        "definition": "CREATE UNIQUE INDEX payments_request_key_key ON public.payments USING btree (request_key)"
+      },
+      {
+        "name": "payments_status_idx",
+        "table": "payments",
+        "definition": "CREATE INDEX payments_status_idx ON public.payments USING btree (status, created_at)"
+      },
+      {
+        "name": "transfers_buyer_idx",
+        "table": "transfers",
+        "definition": "CREATE INDEX transfers_buyer_idx ON public.transfers USING btree (buyer_wallet_id)"
+      },
+      {
+        "name": "transfers_merchant_idx",
+        "table": "transfers",
+        "definition": "CREATE INDEX transfers_merchant_idx ON public.transfers USING btree (merchant_wallet_id)"
+      },
+      {
+        "name": "transfers_payment_id_key",
+        "table": "transfers",
+        "definition": "CREATE UNIQUE INDEX transfers_payment_id_key ON public.transfers USING btree (payment_id)"
+      },
+      {
+        "name": "transfers_pkey",
+        "table": "transfers",
+        "definition": "CREATE UNIQUE INDEX transfers_pkey ON public.transfers USING btree (id)"
+      },
+      {
+        "name": "wallets_pkey",
+        "table": "wallets",
+        "definition": "CREATE UNIQUE INDEX wallets_pkey ON public.wallets USING btree (id)"
+      }
+    ],
+    "wallets": [
+      {
+        "id": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+        "balance": 80710,
+        "initial": 100000
+      },
+      {
+        "id": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+        "balance": 19290,
+        "initial": 0
+      }
+    ],
+    "constraints": [
+      {
+        "name": "flyway_schema_history_description_not_null",
+        "table": "flyway_schema_history",
+        "definition": "NOT NULL description"
+      },
+      {
+        "name": "flyway_schema_history_execution_time_not_null",
+        "table": "flyway_schema_history",
+        "definition": "NOT NULL execution_time"
+      },
+      {
+        "name": "flyway_schema_history_installed_by_not_null",
+        "table": "flyway_schema_history",
+        "definition": "NOT NULL installed_by"
+      },
+      {
+        "name": "flyway_schema_history_installed_on_not_null",
+        "table": "flyway_schema_history",
+        "definition": "NOT NULL installed_on"
+      },
+      {
+        "name": "flyway_schema_history_installed_rank_not_null",
+        "table": "flyway_schema_history",
+        "definition": "NOT NULL installed_rank"
+      },
+      {
+        "name": "flyway_schema_history_pk",
+        "table": "flyway_schema_history",
+        "definition": "PRIMARY KEY (installed_rank)"
+      },
+      {
+        "name": "flyway_schema_history_script_not_null",
+        "table": "flyway_schema_history",
+        "definition": "NOT NULL script"
+      },
+      {
+        "name": "flyway_schema_history_success_not_null",
+        "table": "flyway_schema_history",
+        "definition": "NOT NULL success"
+      },
+      {
+        "name": "flyway_schema_history_type_not_null",
+        "table": "flyway_schema_history",
+        "definition": "NOT NULL type"
+      },
+      {
+        "name": "payment_attempts_check",
+        "table": "payment_attempts",
+        "definition": "CHECK (((((outcome)::text = ANY (ARRAY[('STARTED'::character varying)::text, ('UNCONFIRMED'::character varying)::text])) AND (finished_at IS NULL)) OR (((outcome)::text <> ALL (ARRAY[('STARTED'::character varying)::text, ('UNCONFIRMED'::character varying)::text])) AND (finished_at IS NOT NULL))))"
+      },
+      {
+        "name": "payment_attempts_id_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "payment_attempts_instance_id_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL instance_id"
+      },
+      {
+        "name": "payment_attempts_kind_check",
+        "table": "payment_attempts",
+        "definition": "CHECK (((kind)::text = ANY (ARRAY[('EXECUTE'::character varying)::text, ('REPLAY'::character varying)::text, ('CONFLICT'::character varying)::text, ('RECONCILE'::character varying)::text])))"
+      },
+      {
+        "name": "payment_attempts_kind_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL kind"
+      },
+      {
+        "name": "payment_attempts_observed_payment_status_check",
+        "table": "payment_attempts",
+        "definition": "CHECK (((observed_payment_status)::text = ANY (ARRAY[('PROCESSING'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text])))"
+      },
+      {
+        "name": "payment_attempts_observed_payment_status_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL observed_payment_status"
+      },
+      {
+        "name": "payment_attempts_outcome_check",
+        "table": "payment_attempts",
+        "definition": "CHECK (((outcome)::text = ANY (ARRAY[('STARTED'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text, ('REPLAYED'::character varying)::text, ('IN_PROGRESS'::character varying)::text, ('KEY_CONFLICT'::character varying)::text, ('UNCONFIRMED'::character varying)::text, ('RECONCILED'::character varying)::text])))"
+      },
+      {
+        "name": "payment_attempts_outcome_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL outcome"
+      },
+      {
+        "name": "payment_attempts_payment_id_fkey",
+        "table": "payment_attempts",
+        "definition": "FOREIGN KEY (payment_id) REFERENCES payments(id)"
+      },
+      {
+        "name": "payment_attempts_payment_id_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL payment_id"
+      },
+      {
+        "name": "payment_attempts_pkey",
+        "table": "payment_attempts",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "payment_attempts_request_id_key",
+        "table": "payment_attempts",
+        "definition": "UNIQUE (request_id)"
+      },
+      {
+        "name": "payment_attempts_request_id_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL request_id"
+      },
+      {
+        "name": "payment_attempts_request_payload_check",
+        "table": "payment_attempts",
+        "definition": "CHECK ((jsonb_typeof(request_payload) = 'object'::text))"
+      },
+      {
+        "name": "payment_attempts_request_payload_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL request_payload"
+      },
+      {
+        "name": "payment_attempts_stages_check",
+        "table": "payment_attempts",
+        "definition": "CHECK ((jsonb_typeof(stages) = 'array'::text))"
+      },
+      {
+        "name": "payment_attempts_stages_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL stages"
+      },
+      {
+        "name": "payment_attempts_started_at_not_null",
+        "table": "payment_attempts",
+        "definition": "NOT NULL started_at"
+      },
+      {
+        "name": "payments_amount_check",
+        "table": "payments",
+        "definition": "CHECK (((amount >= 1) AND (amount <= 1000000000)))"
+      },
+      {
+        "name": "payments_amount_not_null",
+        "table": "payments",
+        "definition": "NOT NULL amount"
+      },
+      {
+        "name": "payments_buyer_wallet_id_fkey",
+        "table": "payments",
+        "definition": "FOREIGN KEY (buyer_wallet_id) REFERENCES wallets(id)"
+      },
+      {
+        "name": "payments_buyer_wallet_id_not_null",
+        "table": "payments",
+        "definition": "NOT NULL buyer_wallet_id"
+      },
+      {
+        "name": "payments_check",
+        "table": "payments",
+        "definition": "CHECK ((buyer_wallet_id <> merchant_wallet_id))"
+      },
+      {
+        "name": "payments_check1",
+        "table": "payments",
+        "definition": "CHECK (((((status)::text = 'PROCESSING'::text) AND (execution_token IS NOT NULL) AND (completed_at IS NULL) AND (result_code IS NULL)) OR (((status)::text <> 'PROCESSING'::text) AND (execution_token IS NULL) AND (completed_at IS NOT NULL) AND (result_code IS NOT NULL))))"
+      },
+      {
+        "name": "payments_created_at_not_null",
+        "table": "payments",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "name": "payments_fault_mode_check",
+        "table": "payments",
+        "definition": "CHECK (((fault_mode)::text = ANY (ARRAY[('NONE'::character varying)::text, ('AFTER_BUYER_DEBIT'::character varying)::text])))"
+      },
+      {
+        "name": "payments_fault_mode_not_null",
+        "table": "payments",
+        "definition": "NOT NULL fault_mode"
+      },
+      {
+        "name": "payments_id_not_null",
+        "table": "payments",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "payments_merchant_wallet_id_fkey",
+        "table": "payments",
+        "definition": "FOREIGN KEY (merchant_wallet_id) REFERENCES wallets(id)"
+      },
+      {
+        "name": "payments_merchant_wallet_id_not_null",
+        "table": "payments",
+        "definition": "NOT NULL merchant_wallet_id"
+      },
+      {
+        "name": "payments_pkey",
+        "table": "payments",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "payments_request_key_check",
+        "table": "payments",
+        "definition": "CHECK (((request_key)::text ~ '^[A-Za-z0-9_-]{8,128}$'::text))"
+      },
+      {
+        "name": "payments_request_key_key",
+        "table": "payments",
+        "definition": "UNIQUE (request_key)"
+      },
+      {
+        "name": "payments_request_key_not_null",
+        "table": "payments",
+        "definition": "NOT NULL request_key"
+      },
+      {
+        "name": "payments_status_check",
+        "table": "payments",
+        "definition": "CHECK (((status)::text = ANY (ARRAY[('PROCESSING'::character varying)::text, ('SUCCEEDED'::character varying)::text, ('REJECTED'::character varying)::text, ('ROLLED_BACK'::character varying)::text, ('FAILED'::character varying)::text])))"
+      },
+      {
+        "name": "payments_status_not_null",
+        "table": "payments",
+        "definition": "NOT NULL status"
+      },
+      {
+        "name": "transfers_amount_check",
+        "table": "transfers",
+        "definition": "CHECK (((amount >= 1) AND (amount <= 1000000000)))"
+      },
+      {
+        "name": "transfers_amount_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL amount"
+      },
+      {
+        "name": "transfers_buyer_balance_after_check",
+        "table": "transfers",
+        "definition": "CHECK (((buyer_balance_after >= 0) AND (buyer_balance_after <= '1000000000000'::bigint)))"
+      },
+      {
+        "name": "transfers_buyer_balance_after_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL buyer_balance_after"
+      },
+      {
+        "name": "transfers_buyer_balance_before_check",
+        "table": "transfers",
+        "definition": "CHECK (((buyer_balance_before >= 0) AND (buyer_balance_before <= '1000000000000'::bigint)))"
+      },
+      {
+        "name": "transfers_buyer_balance_before_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL buyer_balance_before"
+      },
+      {
+        "name": "transfers_buyer_wallet_id_fkey",
+        "table": "transfers",
+        "definition": "FOREIGN KEY (buyer_wallet_id) REFERENCES wallets(id)"
+      },
+      {
+        "name": "transfers_buyer_wallet_id_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL buyer_wallet_id"
+      },
+      {
+        "name": "transfers_check",
+        "table": "transfers",
+        "definition": "CHECK ((buyer_wallet_id <> merchant_wallet_id))"
+      },
+      {
+        "name": "transfers_check1",
+        "table": "transfers",
+        "definition": "CHECK (((buyer_balance_before - buyer_balance_after) = amount))"
+      },
+      {
+        "name": "transfers_check2",
+        "table": "transfers",
+        "definition": "CHECK (((merchant_balance_after - merchant_balance_before) = amount))"
+      },
+      {
+        "name": "transfers_created_at_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "name": "transfers_id_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "transfers_merchant_balance_after_check",
+        "table": "transfers",
+        "definition": "CHECK (((merchant_balance_after >= 0) AND (merchant_balance_after <= '1000000000000'::bigint)))"
+      },
+      {
+        "name": "transfers_merchant_balance_after_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL merchant_balance_after"
+      },
+      {
+        "name": "transfers_merchant_balance_before_check",
+        "table": "transfers",
+        "definition": "CHECK (((merchant_balance_before >= 0) AND (merchant_balance_before <= '1000000000000'::bigint)))"
+      },
+      {
+        "name": "transfers_merchant_balance_before_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL merchant_balance_before"
+      },
+      {
+        "name": "transfers_merchant_wallet_id_fkey",
+        "table": "transfers",
+        "definition": "FOREIGN KEY (merchant_wallet_id) REFERENCES wallets(id)"
+      },
+      {
+        "name": "transfers_merchant_wallet_id_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL merchant_wallet_id"
+      },
+      {
+        "name": "transfers_payment_id_fkey",
+        "table": "transfers",
+        "definition": "FOREIGN KEY (payment_id) REFERENCES payments(id)"
+      },
+      {
+        "name": "transfers_payment_id_key",
+        "table": "transfers",
+        "definition": "UNIQUE (payment_id)"
+      },
+      {
+        "name": "transfers_payment_id_not_null",
+        "table": "transfers",
+        "definition": "NOT NULL payment_id"
+      },
+      {
+        "name": "transfers_pkey",
+        "table": "transfers",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "wallets_balance_check",
+        "table": "wallets",
+        "definition": "CHECK (((balance >= 0) AND (balance <= '1000000000000'::bigint)))"
+      },
+      {
+        "name": "wallets_balance_not_null",
+        "table": "wallets",
+        "definition": "NOT NULL balance"
+      },
+      {
+        "name": "wallets_created_at_not_null",
+        "table": "wallets",
+        "definition": "NOT NULL created_at"
+      },
+      {
+        "name": "wallets_id_not_null",
+        "table": "wallets",
+        "definition": "NOT NULL id"
+      },
+      {
+        "name": "wallets_initial_balance_check",
+        "table": "wallets",
+        "definition": "CHECK (((initial_balance >= 0) AND (initial_balance <= '1000000000000'::bigint)))"
+      },
+      {
+        "name": "wallets_initial_balance_not_null",
+        "table": "wallets",
+        "definition": "NOT NULL initial_balance"
+      },
+      {
+        "name": "wallets_label_not_null",
+        "table": "wallets",
+        "definition": "NOT NULL label"
+      },
+      {
+        "name": "wallets_pkey",
+        "table": "wallets",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "name": "wallets_role_check",
+        "table": "wallets",
+        "definition": "CHECK (((role)::text = ANY (ARRAY[('BUYER'::character varying)::text, ('MERCHANT'::character varying)::text])))"
+      },
+      {
+        "name": "wallets_role_not_null",
+        "table": "wallets",
+        "definition": "NOT NULL role"
+      }
+    ],
+    "total_balance": 100000,
+    "payment_counts": {
+      "REJECTED": 1,
+      "SUCCEEDED": 5212,
+      "ROLLED_BACK": 23
+    },
+    "negative_wallets": 0,
+    "pending_payments": 0,
+    "ledger_mismatches": 0,
+    "table_permissions": [
+      {
+        "acl": null,
+        "owner": "payment_lab_migrator",
+        "table": "flyway_schema_history"
+      },
+      {
+        "acl": [
+          "payment_lab_app=arwd/payment_lab_migrator",
+          "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+        ],
+        "owner": "payment_lab_migrator",
+        "table": "payment_attempts"
+      },
+      {
+        "acl": [
+          "payment_lab_app=arwd/payment_lab_migrator",
+          "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+        ],
+        "owner": "payment_lab_migrator",
+        "table": "payments"
+      },
+      {
+        "acl": [
+          "payment_lab_app=arwd/payment_lab_migrator",
+          "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+        ],
+        "owner": "payment_lab_migrator",
+        "table": "transfers"
+      },
+      {
+        "acl": [
+          "payment_lab_app=arwd/payment_lab_migrator",
+          "payment_lab_migrator=arwdDxtm/payment_lab_migrator"
+        ],
+        "owner": "payment_lab_migrator",
+        "table": "wallets"
+      }
+    ],
+    "schema_permissions": {
+      "acl": [
+        "payment_lab_app=U/pg_database_owner",
+        "pg_database_owner=UC/pg_database_owner",
+        "=U/pg_database_owner"
+      ],
+      "owner": "pg_database_owner"
+    },
+    "unfinished_attempts": 0,
+    "database_permissions": {
+      "acl": [
+        "payment_lab_app=c/payment_lab_migrator",
+        "payment_lab_migrator=CTc/payment_lab_migrator"
+      ],
+      "owner": "payment_lab_migrator"
+    },
+    "status_transfer_mismatches": 0
+  },
+  "temporary_containers_stopped": {
+    "payment-lab-recovery-db-20261203t081629z": true,
+    "payment-lab-recovery-app-20261203t081629z": true
+  },
+  "restore_tested_for_selected_run_only": true,
+  "final_observation": {
+    "status": {
+      "last_success": {
+        "owner": "payment-lab-scheduled-backup-v1",
+        "run": "20261203T081800Z_508851bd",
+        "started_at_utc": "2026-12-03T08:18:00.289667+00:00",
+        "completed_at_utc": "2026-12-03T08:18:01.263989+00:00",
+        "snapshot_observed_at": "2026-12-03T08:18:00.456608+00:00",
+        "bytes": 1409505,
+        "sha256": "e1b2e116758a34fba86069aa860da6dc948173af9293fc2544f46d1280f14d60",
+        "snapshot_checks_passed": true,
+        "catalog_checked": true,
+        "restore_tested": false
+      },
+      "last_attempt": {
+        "run": "20261203T081800Z_508851bd",
+        "started_at_utc": "2026-12-03T08:18:00.289667+00:00",
+        "completed_at_utc": "2026-12-03T08:18:01.271945+00:00",
+        "result": "success"
+      },
+      "removed_runs": [],
+      "checked_at_utc": "2026-12-03T08:18:42.627958+00:00",
+      "snapshot_age_seconds": 42.171337,
+      "local_snapshot_fresh": true,
+      "stale_threshold_seconds": 300,
+      "external_copy_automated": false,
+      "keep_successful": 30,
+      "interval_seconds": 120
+    },
+    "successful_runs": [
+      {
+        "owner": "payment-lab-scheduled-backup-v1",
+        "run": "20261203T081600Z_df19eae2",
+        "started_at_utc": "2026-12-03T08:16:00.289651+00:00",
+        "completed_at_utc": "2026-12-03T08:16:01.310896+00:00",
+        "snapshot_observed_at": "2026-12-03T08:16:00.463682+00:00",
+        "bytes": 1409505,
+        "sha256": "419c3c660fd415766261033f98dc707dfac3b02ce781ecd9f455812667e024c3",
+        "snapshot_checks_passed": true,
+        "catalog_checked": true,
+        "restore_tested": false
+      },
+      {
+        "owner": "payment-lab-scheduled-backup-v1",
+        "run": "20261203T081800Z_508851bd",
+        "started_at_utc": "2026-12-03T08:18:00.289667+00:00",
+        "completed_at_utc": "2026-12-03T08:18:01.263989+00:00",
+        "snapshot_observed_at": "2026-12-03T08:18:00.456608+00:00",
+        "bytes": 1409505,
+        "sha256": "e1b2e116758a34fba86069aa860da6dc948173af9293fc2544f46d1280f14d60",
+        "snapshot_checks_passed": true,
+        "catalog_checked": true,
+        "restore_tested": false
+      }
+    ],
+    "journal": [
+      {
+        "message": {
+          "event": "backup_success",
+          "owner": "payment-lab-scheduled-backup-v1",
+          "run": "20261203T081600Z_df19eae2",
+          "started_at_utc": "2026-12-03T08:16:00.289651+00:00",
+          "completed_at_utc": "2026-12-03T08:16:01.310896+00:00",
+          "snapshot_observed_at": "2026-12-03T08:16:00.463682+00:00",
+          "bytes": 1409505,
+          "sha256": "419c3c660fd415766261033f98dc707dfac3b02ce781ecd9f455812667e024c3",
+          "snapshot_checks_passed": true,
+          "catalog_checked": true,
+          "restore_tested": false,
+          "rotated_count": 0
+        },
+        "invocation_id": "2531f224aab743f6b06d5a8968aafe8a",
+        "journal_realtime_us": "1796285761317763"
+      },
+      {
+        "message": {
+          "event": "backup_success",
+          "owner": "payment-lab-scheduled-backup-v1",
+          "run": "20261203T081800Z_508851bd",
+          "started_at_utc": "2026-12-03T08:18:00.289667+00:00",
+          "completed_at_utc": "2026-12-03T08:18:01.263989+00:00",
+          "snapshot_observed_at": "2026-12-03T08:18:00.456608+00:00",
+          "bytes": 1409505,
+          "sha256": "e1b2e116758a34fba86069aa860da6dc948173af9293fc2544f46d1280f14d60",
+          "snapshot_checks_passed": true,
+          "catalog_checked": true,
+          "restore_tested": false,
+          "rotated_count": 0
+        },
+        "invocation_id": "25ce4762355f4206adbe0a46eb5188b0",
+        "journal_realtime_us": "1796285881272438"
+      }
+    ],
+    "timer_enabled": "enabled",
+    "timer_active": "active",
+    "timer_properties": "TimersCalendar={ OnCalendar=*-*-* *:00/2:00 UTC ; next_elapse=Thu 2026-12-03 08:20:00 UTC }\nNextElapseUSecRealtime=Thu 2026-12-03 08:20:00 UTC\nLastTriggerUSec=Thu 2026-12-03 08:18:00 UTC",
+    "service_properties": "Result=success\nExecMainStatus=0\nTriggeredBy=payment-lab-backup.timer"
+  },
+  "completed_at_utc": "2026-12-03T08:18:42.620035+00:00",
+  "limits": [
+    "Short observation window; no sustained-load cadence or reboot recovery test",
+    "Local schedule shares the DB root disk; Mac off-host copy is point-in-time and not automatically refreshed",
+    "Processing/unfinished snapshots are refused; monitor last-success age and service failures"
+  ]
+}

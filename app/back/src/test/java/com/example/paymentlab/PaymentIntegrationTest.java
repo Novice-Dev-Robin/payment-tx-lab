@@ -288,6 +288,50 @@ class PaymentIntegrationTest {
                 .extracting(e->((ApiException)e).error.code()).isEqualTo("INVARIANT_VIOLATION");
         assertThat(repo.count("SELECT count(*) FROM payments")).isEqualTo(1);
     }
+    void dashboardMatchesIndependentValidation() {
+        var dashboard=queries.dashboard();
+        var reference=queries.validation();
+        assertThat(dashboard.wallets()).isEqualTo(repo.wallets());
+        assertThat(dashboard.validation()).usingRecursiveComparison().ignoringFields("checkedAt","violations").isEqualTo(reference);
+        assertThat(dashboard.validation().violations()).containsExactlyInAnyOrderElementsOf(reference.violations());
+        assertThat(dashboard.validation().checkedAt()).isEqualTo(dashboard.observedAt());
+        for (var status:PaymentStatus.values())
+            assertThat(dashboard.paymentCounts().get(status)).isEqualTo(repo.count("SELECT count(*) FROM payments WHERE status=?",status.name()));
+        for (var outcome:Outcome.values())
+            assertThat(dashboard.attemptCounts().byOutcome().get(outcome)).isEqualTo(repo.count("SELECT count(*) FROM payment_attempts WHERE outcome=?",outcome.name()));
+        assertThat(dashboard.attemptCounts().total()).isEqualTo(repo.count("SELECT count(*) FROM payment_attempts"));
+        assertThat(dashboard.attemptCounts().reconciliations()).isEqualTo(repo.count("SELECT count(*) FROM payment_attempts WHERE kind='RECONCILE'"));
+        assertThat(dashboard.attemptCounts().paymentRequests()).isEqualTo(dashboard.attemptCounts().total()-dashboard.attemptCounts().reconciliations());
+    }
+    @Test void aggregatedDashboardMatchesLedgerForEmptyMixedAndPendingResults() {
+        dashboardMatchesIndependentValidation();
+        for (int i=0;i<50;i++) pay("dashboard-normal-"+i,1,FaultMode.NONE);
+        pay("dashboard-rollback-0001",10,FaultMode.AFTER_BUYER_DEBIT);
+        pay("dashboard-rejected-0001",100000,FaultMode.NONE);
+        pay("dashboard-normal-0",1,FaultMode.NONE);
+        var result=pay("dashboard-reconcile-0001",1,FaultMode.NONE);
+        service.reconcile(result.body().payment().id(),UUID.randomUUID());
+        service.register("dashboard-pending-0001",request(1,FaultMode.NONE),UUID.randomUUID());
+        dashboardMatchesIndependentValidation();
+        assertThat(queries.dashboard().validation().pendingPayments()).isEqualTo(1);
+    }
+    @Test void aggregatedDashboardDetectsBalanceAndPaymentCorruptionWithoutCaching() {
+        var payment=pay("dashboard-corruption-0001",100,FaultMode.NONE).body().payment();
+        dashboardMatchesIndependentValidation();
+        repo.jdbc().update("UPDATE wallets SET balance=balance+1 WHERE id=?",buyer);
+        repo.jdbc().update("UPDATE payments SET amount=amount+1 WHERE id=?",payment.id());
+        dashboardMatchesIndependentValidation();
+        assertThat(queries.dashboard().validation().violations()).extracting(Violation::code)
+            .contains("WALLET_LEDGER_MISMATCH","TOTAL_BALANCE_MISMATCH","PAYMENT_TRANSFER_MISMATCH");
+    }
+    @Test void aggregatedDashboardDetectsMissingResultAndRoleMismatch() {
+        pay("dashboard-missing-0001",100,FaultMode.NONE);
+        repo.jdbc().update("DELETE FROM payment_attempts");
+        repo.jdbc().update("UPDATE wallets SET role='MERCHANT' WHERE id=?",buyer);
+        dashboardMatchesIndependentValidation();
+        assertThat(queries.dashboard().validation().violations()).extracting(Violation::code)
+            .contains("RESULT_RECORD_MISSING","WALLET_ROLE_MISMATCH");
+    }
     record Node(Process process,int port) implements AutoCloseable {
         public void close() {
             process.destroy();

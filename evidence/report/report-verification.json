@@ -1,0 +1,29 @@
+{
+  "verified_at_utc": "2026-12-03T09:52:05.061284+00:00",
+  "all_passed": true,
+  "pages": 18,
+  "body_sections": 15,
+  "appendix_pages": 2,
+  "cover_pages": 1,
+  "markdown_text_units": 371,
+  "missing_text_units": 0,
+  "diagram_label_lines": 45,
+  "independent_extractors": [
+    "PyMuPDF",
+    "pypdf"
+  ],
+  "text_bounds_passed": true,
+  "report_links_checked": 54,
+  "source_metric_cross_checks": true,
+  "source_sha256": "4be2dbb2dc2913ed814a23720f9fd6672c6e84564bd230fd5e99bf11ffe031a8",
+  "pdf_sha256": "117f1979ae6a60f4ea24598f59c77e014d943befb77f54a19fe2e42b51f8013f",
+  "figure_sha256": {
+    "docs/diagrams/architecture.svg": "0e1d714d33c344b4f591f5b0cce42d182a35d4f26842acf9e1284937179fb6b5",
+    "docs/diagrams/transaction.svg": "8a09f332dfb00b16c3431c98fd3753a5fdc9768463bccfd311efe41891a3e5a4",
+    "docs/diagrams/deployment.svg": "bf923321dd7d633c00b31cb071ca5a7d7453bf2310c19908ba112c886afe133e",
+    "docs/diagrams/response.svg": "ae89fb7dbf8bcbf43ca1da9286d91ff4ddcef5081a1a9ba5454bd1f7ec9b3da8",
+    "evidence/functional/cloud-dashboard-1440-20261202T160633Z.png": "bc1c8514bc1561c470220b77120672e56f8862c6c06f649045cbeb6bce304df2",
+    "evidence/functional/cloud-rollback-flow-20261202T152716Z.png": "10ff46f4649f6dd37e1d0905631f6f777007bf5f1d199dbc8fe929a49ee319ba"
+  },
+  "visual_review": "Recorded separately after inspection of every rendered page"
+}

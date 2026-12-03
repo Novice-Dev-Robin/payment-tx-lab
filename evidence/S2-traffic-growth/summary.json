@@ -1,0 +1,1189 @@
+{
+  "generated_at_utc": "2026-12-03T05:48:34.275287+00:00",
+  "profiles": {
+    "before_5": {
+      "requests": 1801,
+      "success": 1801,
+      "system_errors": 0,
+      "payments": 181,
+      "payments_confirmed": 181,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 1620,
+          "p50_ms": 50.0,
+          "p95_ms": 204.0999999999999,
+          "p99_ms": 780.389999999999,
+          "max_ms": 6016
+        },
+        "POST": {
+          "count": 181,
+          "p50_ms": 95.0,
+          "p95_ms": 201.0,
+          "p99_ms": 1212.199999999999,
+          "max_ms": 7498
+        }
+      },
+      "app_distribution": {
+        "app-01": 898,
+        "app-02": 903
+      },
+      "actual_rps": 5.002777777777778,
+      "committed_payment_tps": 0.5027777777777778,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 38.0,
+          "p95_ms": 44.0,
+          "p99_ms": 50.0,
+          "max_ms": 151.0
+        },
+        "POST": {
+          "p50_ms": 84.0,
+          "p95_ms": 91.0,
+          "p99_ms": 96.99999999999994,
+          "max_ms": 114.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 0.49,
+          "cpu_percent_median": 0.32,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 16.78,
+          "cpu_percent_median": 2.665,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 4.89,
+          "cpu_percent_median": 1.975,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 120,
+          "collection_errors": 120,
+          "cpu_percent_peak": 11.89,
+          "cpu_percent_median": 2.76,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        }
+      }
+    },
+    "before_50": {
+      "requests": 18002,
+      "success": 18002,
+      "system_errors": 0,
+      "payments": 1802,
+      "payments_confirmed": 1802,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 16200,
+          "p50_ms": 54.0,
+          "p95_ms": 135.0,
+          "p99_ms": 452.0,
+          "max_ms": 2293
+        },
+        "POST": {
+          "count": 1802,
+          "p50_ms": 85.0,
+          "p95_ms": 169.0,
+          "p99_ms": 417.96000000000004,
+          "max_ms": 951
+        }
+      },
+      "app_distribution": {
+        "app-01": 9006,
+        "app-02": 8996
+      },
+      "actual_rps": 50.00555555555555,
+      "committed_payment_tps": 5.0055555555555555,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 39.0,
+          "p95_ms": 48.0,
+          "p99_ms": 59.0,
+          "max_ms": 707.0
+        },
+        "POST": {
+          "p50_ms": 73.0,
+          "p95_ms": 80.0,
+          "p99_ms": 90.99000000000001,
+          "max_ms": 385.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 2.69,
+          "cpu_percent_median": 2.26,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 49.48,
+          "cpu_percent_median": 23.755,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 91.45,
+          "cpu_percent_median": 24.5,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 66.11,
+          "cpu_percent_median": 46.83,
+          "db_connections_peak": 21,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    },
+    "after_5": {
+      "requests": 1802,
+      "success": 1802,
+      "system_errors": 0,
+      "payments": 182,
+      "payments_confirmed": 182,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 1620,
+          "p50_ms": 39.0,
+          "p95_ms": 74.09999999999991,
+          "p99_ms": 224.6199999999999,
+          "max_ms": 536
+        },
+        "POST": {
+          "count": 182,
+          "p50_ms": 104.0,
+          "p95_ms": 136.89999999999998,
+          "p99_ms": 292.9,
+          "max_ms": 736
+        }
+      },
+      "app_distribution": {
+        "app-01": 897,
+        "app-02": 905
+      },
+      "actual_rps": 5.0055555555555555,
+      "committed_payment_tps": 0.5055555555555555,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 28.0,
+          "p95_ms": 33.0,
+          "p99_ms": 38.0,
+          "max_ms": 69.0
+        },
+        "POST": {
+          "p50_ms": 94.0,
+          "p95_ms": 111.0,
+          "p99_ms": 126.46999999999997,
+          "max_ms": 190.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 0.48,
+          "cpu_percent_median": 0.33,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 13.46,
+          "cpu_percent_median": 2.14,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 11.59,
+          "cpu_percent_median": 2.385,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 14.68,
+          "cpu_percent_median": 6.33,
+          "db_connections_peak": 22,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    },
+    "after_50": {
+      "requests": 18002,
+      "success": 18002,
+      "system_errors": 0,
+      "payments": 1802,
+      "payments_confirmed": 1802,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 16200,
+          "p50_ms": 40.0,
+          "p95_ms": 110.0,
+          "p99_ms": 210.0,
+          "max_ms": 700
+        },
+        "POST": {
+          "count": 1802,
+          "p50_ms": 90.0,
+          "p95_ms": 166.79999999999927,
+          "p99_ms": 268.99,
+          "max_ms": 560
+        }
+      },
+      "app_distribution": {
+        "app-02": 8997,
+        "app-01": 9005
+      },
+      "actual_rps": 50.00555555555555,
+      "committed_payment_tps": 5.0055555555555555,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 28.0,
+          "p95_ms": 38.0,
+          "p99_ms": 51.0,
+          "max_ms": 314.0
+        },
+        "POST": {
+          "p50_ms": 81.0,
+          "p95_ms": 88.0,
+          "p99_ms": 97.99000000000001,
+          "max_ms": 296.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 2.5,
+          "cpu_percent_median": 2.03,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 35.11,
+          "cpu_percent_median": 6.4350000000000005,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 36.25,
+          "cpu_percent_median": 6.955,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 120,
+          "collection_errors": 0,
+          "cpu_percent_peak": 117.39,
+          "cpu_percent_median": 82.755,
+          "db_connections_peak": 21,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    }
+  },
+  "trials": [
+    {
+      "requests": 900,
+      "success": 900,
+      "system_errors": 0,
+      "payments": 90,
+      "payments_confirmed": 90,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 810,
+          "p50_ms": 49.0,
+          "p95_ms": 103.54999999999995,
+          "p99_ms": 187.8299999999996,
+          "max_ms": 452
+        },
+        "POST": {
+          "count": 90,
+          "p50_ms": 94.0,
+          "p95_ms": 110.64999999999999,
+          "p99_ms": 189.98,
+          "max_ms": 206
+        }
+      },
+      "app_distribution": {
+        "app-01": 448,
+        "app-02": 452
+      },
+      "run_id": "s2_20261203T043731Z_before_5_1",
+      "phase": "before",
+      "rate": 5,
+      "actual_rps": 5.0,
+      "committed_payment_tps": 0.5,
+      "dropped_iterations": 0,
+      "k6_exit_code": 0,
+      "all_k6_thresholds_passed": true,
+      "source_rows_before": {
+        "wallets": 2,
+        "payments": 347,
+        "transfers": 324,
+        "payment_attempts": 370,
+        "flyway_schema_history": 1
+      },
+      "source_rows_after": {
+        "wallets": 2,
+        "payments": 453,
+        "transfers": 430,
+        "payment_attempts": 476,
+        "flyway_schema_history": 1
+      },
+      "nginx_matched_normal_requests": 1051,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 39.0,
+          "p95_ms": 44.549999999999955,
+          "p99_ms": 50.0,
+          "max_ms": 78.0
+        },
+        "POST": {
+          "p50_ms": 84.5,
+          "p95_ms": 92.0,
+          "p99_ms": 95.66,
+          "max_ms": 101.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 0.42,
+          "cpu_percent_median": 0.32,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 16.78,
+          "cpu_percent_median": 2.99,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 4.89,
+          "cpu_percent_median": 1.95,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 60,
+          "collection_errors": 60,
+          "cpu_percent_peak": 10.42,
+          "cpu_percent_median": 2.675,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        }
+      }
+    },
+    {
+      "requests": 901,
+      "success": 901,
+      "system_errors": 0,
+      "payments": 91,
+      "payments_confirmed": 91,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 810,
+          "p50_ms": 54.0,
+          "p95_ms": 348.0999999999999,
+          "p99_ms": 1342.449999999997,
+          "max_ms": 6016
+        },
+        "POST": {
+          "count": 91,
+          "p50_ms": 97.0,
+          "p95_ms": 288.5,
+          "p99_ms": 1902.6999999999648,
+          "max_ms": 7498
+        }
+      },
+      "app_distribution": {
+        "app-01": 450,
+        "app-02": 451
+      },
+      "run_id": "s2_20261203T043731Z_before_5_2",
+      "phase": "before",
+      "rate": 5,
+      "actual_rps": 5.0055555555555555,
+      "committed_payment_tps": 0.5055555555555555,
+      "dropped_iterations": 0,
+      "k6_exit_code": 0,
+      "all_k6_thresholds_passed": true,
+      "source_rows_before": {
+        "wallets": 2,
+        "payments": 453,
+        "transfers": 430,
+        "payment_attempts": 476,
+        "flyway_schema_history": 1
+      },
+      "source_rows_after": {
+        "wallets": 2,
+        "payments": 560,
+        "transfers": 537,
+        "payment_attempts": 583,
+        "flyway_schema_history": 1
+      },
+      "nginx_matched_normal_requests": 1052,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 38.0,
+          "p95_ms": 43.0,
+          "p99_ms": 49.729999999999905,
+          "max_ms": 151.0
+        },
+        "POST": {
+          "p50_ms": 82.0,
+          "p95_ms": 91.0,
+          "p99_ms": 97.7999999999999,
+          "max_ms": 114.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 0.49,
+          "cpu_percent_median": 0.335,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 9.13,
+          "cpu_percent_median": 2.4000000000000004,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 3.22,
+          "cpu_percent_median": 2.045,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 60,
+          "collection_errors": 60,
+          "cpu_percent_peak": 11.89,
+          "cpu_percent_median": 2.815,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        }
+      }
+    },
+    {
+      "requests": 9001,
+      "success": 9001,
+      "system_errors": 0,
+      "payments": 901,
+      "payments_confirmed": 901,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 8100,
+          "p50_ms": 48.0,
+          "p95_ms": 160.0,
+          "p99_ms": 482.03000000000065,
+          "max_ms": 2293
+        },
+        "POST": {
+          "count": 901,
+          "p50_ms": 83.0,
+          "p95_ms": 191.0,
+          "p99_ms": 489.0,
+          "max_ms": 951
+        }
+      },
+      "app_distribution": {
+        "app-01": 4507,
+        "app-02": 4494
+      },
+      "run_id": "s2_20261203T044551Z_before_50_1",
+      "phase": "before",
+      "rate": 50,
+      "actual_rps": 50.00555555555555,
+      "committed_payment_tps": 5.0055555555555555,
+      "dropped_iterations": 0,
+      "k6_exit_code": 0,
+      "all_k6_thresholds_passed": true,
+      "source_rows_before": {
+        "wallets": 2,
+        "payments": 560,
+        "transfers": 537,
+        "payment_attempts": 583,
+        "flyway_schema_history": 1
+      },
+      "source_rows_after": {
+        "wallets": 2,
+        "payments": 1611,
+        "transfers": 1588,
+        "payment_attempts": 1634,
+        "flyway_schema_history": 1
+      },
+      "nginx_matched_normal_requests": 10501,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 35.0,
+          "p95_ms": 42.0,
+          "p99_ms": 49.0,
+          "max_ms": 707.0
+        },
+        "POST": {
+          "p50_ms": 72.0,
+          "p95_ms": 80.0,
+          "p99_ms": 96.0,
+          "max_ms": 385.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 2.68,
+          "cpu_percent_median": 2.2649999999999997,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 49.48,
+          "cpu_percent_median": 18.425,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 91.45,
+          "cpu_percent_median": 20.425,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 52.32,
+          "cpu_percent_median": 36.06,
+          "db_connections_peak": 21,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    },
+    {
+      "requests": 9001,
+      "success": 9001,
+      "system_errors": 0,
+      "payments": 901,
+      "payments_confirmed": 901,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 8100,
+          "p50_ms": 56.0,
+          "p95_ms": 85.0,
+          "p99_ms": 160.02000000000044,
+          "max_ms": 530
+        },
+        "POST": {
+          "count": 901,
+          "p50_ms": 86.0,
+          "p95_ms": 113.0,
+          "p99_ms": 161.0,
+          "max_ms": 513
+        }
+      },
+      "app_distribution": {
+        "app-02": 4502,
+        "app-01": 4499
+      },
+      "run_id": "s2_20261203T044551Z_before_50_2",
+      "phase": "before",
+      "rate": 50,
+      "actual_rps": 50.00555555555555,
+      "committed_payment_tps": 5.0055555555555555,
+      "dropped_iterations": 0,
+      "k6_exit_code": 0,
+      "all_k6_thresholds_passed": true,
+      "source_rows_before": {
+        "wallets": 2,
+        "payments": 1611,
+        "transfers": 1588,
+        "payment_attempts": 1634,
+        "flyway_schema_history": 1
+      },
+      "source_rows_after": {
+        "wallets": 2,
+        "payments": 2662,
+        "transfers": 2639,
+        "payment_attempts": 2685,
+        "flyway_schema_history": 1
+      },
+      "nginx_matched_normal_requests": 10501,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 42.0,
+          "p95_ms": 50.0,
+          "p99_ms": 71.01000000000022,
+          "max_ms": 234.0
+        },
+        "POST": {
+          "p50_ms": 74.0,
+          "p95_ms": 81.0,
+          "p99_ms": 88.0,
+          "max_ms": 229.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 2.69,
+          "cpu_percent_median": 2.26,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 44.72,
+          "cpu_percent_median": 26.564999999999998,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 77.66,
+          "cpu_percent_median": 27.625,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 66.11,
+          "cpu_percent_median": 54.0,
+          "db_connections_peak": 21,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    },
+    {
+      "requests": 901,
+      "success": 901,
+      "system_errors": 0,
+      "payments": 91,
+      "payments_confirmed": 91,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 810,
+          "p50_ms": 39.5,
+          "p95_ms": 68.54999999999995,
+          "p99_ms": 317.3099999999987,
+          "max_ms": 536
+        },
+        "POST": {
+          "count": 91,
+          "p50_ms": 106.0,
+          "p95_ms": 140.0,
+          "p99_ms": 335.4999999999975,
+          "max_ms": 736
+        }
+      },
+      "app_distribution": {
+        "app-01": 450,
+        "app-02": 451
+      },
+      "run_id": "s2_20261203T050037Z_after_5_1",
+      "phase": "after",
+      "rate": 5,
+      "actual_rps": 5.0055555555555555,
+      "committed_payment_tps": 0.5055555555555555,
+      "dropped_iterations": 0,
+      "k6_exit_code": 0,
+      "all_k6_thresholds_passed": true,
+      "source_rows_before": {
+        "wallets": 2,
+        "payments": 2662,
+        "transfers": 2639,
+        "payment_attempts": 2685,
+        "flyway_schema_history": 1
+      },
+      "source_rows_after": {
+        "wallets": 2,
+        "payments": 2768,
+        "transfers": 2745,
+        "payment_attempts": 2791,
+        "flyway_schema_history": 1
+      },
+      "nginx_matched_normal_requests": 1051,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 29.0,
+          "p95_ms": 35.0,
+          "p99_ms": 40.0,
+          "max_ms": 69.0
+        },
+        "POST": {
+          "p50_ms": 97.0,
+          "p95_ms": 112.0,
+          "p99_ms": 122.59999999999991,
+          "max_ms": 137.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 0.48,
+          "cpu_percent_median": 0.32,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 13.46,
+          "cpu_percent_median": 3.0949999999999998,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 7.62,
+          "cpu_percent_median": 2.85,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 14.51,
+          "cpu_percent_median": 6.24,
+          "db_connections_peak": 21,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    },
+    {
+      "requests": 901,
+      "success": 901,
+      "system_errors": 0,
+      "payments": 91,
+      "payments_confirmed": 91,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 810,
+          "p50_ms": 39.0,
+          "p95_ms": 78.54999999999995,
+          "p99_ms": 179.0,
+          "max_ms": 369
+        },
+        "POST": {
+          "count": 91,
+          "p50_ms": 101.0,
+          "p95_ms": 123.5,
+          "p99_ms": 215.49999999999946,
+          "max_ms": 301
+        }
+      },
+      "app_distribution": {
+        "app-02": 454,
+        "app-01": 447
+      },
+      "run_id": "s2_20261203T050037Z_after_5_2",
+      "phase": "after",
+      "rate": 5,
+      "actual_rps": 5.0055555555555555,
+      "committed_payment_tps": 0.5055555555555555,
+      "dropped_iterations": 0,
+      "k6_exit_code": 0,
+      "all_k6_thresholds_passed": true,
+      "source_rows_before": {
+        "wallets": 2,
+        "payments": 2768,
+        "transfers": 2745,
+        "payment_attempts": 2791,
+        "flyway_schema_history": 1
+      },
+      "source_rows_after": {
+        "wallets": 2,
+        "payments": 2875,
+        "transfers": 2852,
+        "payment_attempts": 2898,
+        "flyway_schema_history": 1
+      },
+      "nginx_matched_normal_requests": 1052,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 27.0,
+          "p95_ms": 31.0,
+          "p99_ms": 34.0,
+          "max_ms": 45.0
+        },
+        "POST": {
+          "p50_ms": 91.0,
+          "p95_ms": 102.5,
+          "p99_ms": 130.59999999999962,
+          "max_ms": 190.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 0.42,
+          "cpu_percent_median": 0.33,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 6.85,
+          "cpu_percent_median": 1.795,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 11.59,
+          "cpu_percent_median": 1.915,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 14.68,
+          "cpu_percent_median": 6.485,
+          "db_connections_peak": 22,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    },
+    {
+      "requests": 9001,
+      "success": 9001,
+      "system_errors": 0,
+      "payments": 901,
+      "payments_confirmed": 901,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 8100,
+          "p50_ms": 37.0,
+          "p95_ms": 61.0,
+          "p99_ms": 82.0,
+          "max_ms": 293
+        },
+        "POST": {
+          "count": 901,
+          "p50_ms": 89.0,
+          "p95_ms": 113.0,
+          "p99_ms": 135.0,
+          "max_ms": 301
+        }
+      },
+      "app_distribution": {
+        "app-02": 4502,
+        "app-01": 4499
+      },
+      "run_id": "s2_20261203T053930Z_after_50_1",
+      "phase": "after",
+      "rate": 50,
+      "actual_rps": 50.00555555555555,
+      "committed_payment_tps": 5.0055555555555555,
+      "dropped_iterations": 0,
+      "k6_exit_code": 0,
+      "all_k6_thresholds_passed": true,
+      "source_rows_before": {
+        "wallets": 2,
+        "payments": 3130,
+        "transfers": 3107,
+        "payment_attempts": 3153,
+        "flyway_schema_history": 1
+      },
+      "source_rows_after": {
+        "wallets": 2,
+        "payments": 4182,
+        "transfers": 4159,
+        "payment_attempts": 4205,
+        "flyway_schema_history": 1
+      },
+      "nginx_matched_normal_requests": 10502,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 26.0,
+          "p95_ms": 32.0,
+          "p99_ms": 45.01000000000022,
+          "max_ms": 69.0
+        },
+        "POST": {
+          "p50_ms": 80.0,
+          "p95_ms": 86.0,
+          "p99_ms": 96.0,
+          "max_ms": 114.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 2.5,
+          "cpu_percent_median": 2.005,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 35.11,
+          "cpu_percent_median": 7.72,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 27.71,
+          "cpu_percent_median": 7.635,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 98.29,
+          "cpu_percent_median": 73.92,
+          "db_connections_peak": 21,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    },
+    {
+      "requests": 9001,
+      "success": 9001,
+      "system_errors": 0,
+      "payments": 901,
+      "payments_confirmed": 901,
+      "unconfirmed": 0,
+      "intentional_fault_injection": 0,
+      "business_rejections": 0,
+      "latency": {
+        "GET": {
+          "count": 8100,
+          "p50_ms": 43.0,
+          "p95_ms": 148.0,
+          "p99_ms": 268.0,
+          "max_ms": 700
+        },
+        "POST": {
+          "count": 901,
+          "p50_ms": 91.0,
+          "p95_ms": 206.0,
+          "p99_ms": 322.0,
+          "max_ms": 560
+        }
+      },
+      "app_distribution": {
+        "app-01": 4506,
+        "app-02": 4495
+      },
+      "run_id": "s2_20261203T053930Z_after_50_2",
+      "phase": "after",
+      "rate": 50,
+      "actual_rps": 50.00555555555555,
+      "committed_payment_tps": 5.0055555555555555,
+      "dropped_iterations": 0,
+      "k6_exit_code": 0,
+      "all_k6_thresholds_passed": true,
+      "source_rows_before": {
+        "wallets": 2,
+        "payments": 4182,
+        "transfers": 4159,
+        "payment_attempts": 4205,
+        "flyway_schema_history": 1
+      },
+      "source_rows_after": {
+        "wallets": 2,
+        "payments": 5234,
+        "transfers": 5211,
+        "payment_attempts": 5257,
+        "flyway_schema_history": 1
+      },
+      "nginx_matched_normal_requests": 10502,
+      "nginx_latency": {
+        "GET": {
+          "p50_ms": 31.0,
+          "p95_ms": 42.0,
+          "p99_ms": 71.03000000000065,
+          "max_ms": 314.0
+        },
+        "POST": {
+          "p50_ms": 81.0,
+          "p95_ms": 89.0,
+          "p99_ms": 113.0,
+          "max_ms": 296.0
+        }
+      },
+      "resources": {
+        "web-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 2.31,
+          "cpu_percent_median": 2.0549999999999997,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 27.44,
+          "cpu_percent_median": 5.835,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "app-02": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 36.25,
+          "cpu_percent_median": 6.535,
+          "db_connections_peak": null,
+          "db_lock_waiters_peak": null
+        },
+        "db-01": {
+          "samples": 60,
+          "collection_errors": 0,
+          "cpu_percent_peak": 117.39,
+          "cpu_percent_median": 99.19,
+          "db_connections_peak": 21,
+          "db_lock_waiters_peak": 0
+        }
+      }
+    }
+  ],
+  "all_cross_checks_passed": true,
+  "total_measured": {
+    "requests": 39607,
+    "success": 39607,
+    "system_errors": 0,
+    "payments": 3967,
+    "payments_confirmed": 3967,
+    "unconfirmed": 0,
+    "intentional_fault_injection": 0,
+    "business_rejections": 0,
+    "latency": {
+      "GET": {
+        "count": 35640,
+        "p50_ms": 47.0,
+        "p95_ms": 130.0,
+        "p99_ms": 379.0,
+        "max_ms": 6016
+      },
+      "POST": {
+        "count": 3967,
+        "p50_ms": 89.0,
+        "p95_ms": 172.0,
+        "p99_ms": 334.7000000000007,
+        "max_ms": 7498
+      }
+    },
+    "app_distribution": {
+      "app-01": 19806,
+      "app-02": 19801
+    }
+  },
+  "total_warmup_requests": 6605,
+  "total_all_payments": 4632,
+  "total_all_http_requests": 46212,
+  "interrupted_trial_separately_preserved": {
+    "run_id": "s2_20261203T050833Z_after_50_1",
+    "status": "ABORTED",
+    "full_180_second_measurement": false,
+    "dropped_iterations": 1946,
+    "measured_k6_success": {
+      "fails": 407,
+      "rate": 0.7171646977067407,
+      "passes": 1032
+    },
+    "measured_k6_payment_confirmation": {
+      "rate": 0.7803030303030303,
+      "passes": 103,
+      "fails": 29
+    },
+    "confirmed_in_database": 255,
+    "late_lookup_confirmed": 1,
+    "late_lookup_not_registered": 28
+  },
+  "analysis_script_sha256": "7c3a887bad4e836049ac386ac734fae96d230a864d9efb8fe167b346a237f5f9"
+}

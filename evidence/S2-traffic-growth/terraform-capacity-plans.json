@@ -1,0 +1,44 @@
+{
+  "verified_at_utc": "2026-12-03T06:50:09Z",
+  "configuration_change": "App service offering is now an input variable; default remains measured Small",
+  "default_offering": "Small",
+  "allowed_offerings_verified_by_data_sources": [
+    "Small",
+    "Medium"
+  ],
+  "default_plan": {
+    "receipt": "../terraform/plan-20261203T065009Z.txt",
+    "no_changes": true,
+    "exit_code": 0
+  },
+  "medium_plan_only": {
+    "receipt": "../terraform/plan-s2-app-scale-20261203T065009Z.txt",
+    "add": 0,
+    "change": 2,
+    "destroy": 0,
+    "actions": {
+      "app-01": "update",
+      "app-02": "update"
+    },
+    "in_place_in_plan": true,
+    "exit_code": 0,
+    "applied": false,
+    "capacity_if_applied_not_measured": {
+      "cpu_cores": 7,
+      "memory_gib": 14,
+      "root_disk_gib": 80
+    }
+  },
+  "fmt_receipt": "../terraform/fmt-20261203T065007Z.txt",
+  "validate_receipt": "../terraform/validate-20261203T065008Z.txt",
+  "tflint_receipt": "../security/tflint-s2.json",
+  "fmt_passed": true,
+  "validate_passed": true,
+  "tflint_issues": 0,
+  "tflint_errors": 0,
+  "terraform_apply_or_destroy_executed": false,
+  "runtime_vm_capacity_unchanged": true,
+  "scale_effect_benchmarked": false,
+  "adopted_response": "Retain Small based on measured app CPU and passed 50 RPS SLO; reduce dashboard query overhead first",
+  "binary_plans_machine_verified": true
+}

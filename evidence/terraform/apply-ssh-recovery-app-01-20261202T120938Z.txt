@@ -1,0 +1,33 @@
+UTC: 20261202T120938Z
+Action: approved sequential SSH recovery, app-01
+Plan SHA-256: fd35311d2cf1de99ea0b73bdebd3ed9823759a0be48945f8b792ad55cf6febe5
+Resource IDs/IPs and keys redacted.
+
+cloudstack_instance.lab["app-01"]: Destroying... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-01"]: Still destroying... [id=[RESOURCE_ID], 00m10s elapsed]
+cloudstack_instance.lab["app-01"]: Destruction complete after 10s
+cloudstack_instance.lab["app-01"]: Creating...
+cloudstack_instance.lab["app-01"]: Still creating... [00m10s elapsed]
+cloudstack_instance.lab["app-01"]: Still creating... [00m20s elapsed]
+cloudstack_instance.lab["app-01"]: Creation complete after 22s [id=[RESOURCE_ID]]
+
+Warning: Applied changes may be incomplete
+
+The plan was created with the -target option in effect, so some changes
+requested in the configuration may have been ignored and the output values
+may not be fully updated. Run the following command to verify that no other
+changes are pending:
+    terraform plan
+
+Note that the -target option is not suitable for routine use, and is provided
+only for exceptional situations such as recovering from errors or mistakes,
+or when Terraform specifically suggests to use it as part of an error
+message.
+
+Apply complete! Resources: 1 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+instances = <sensitive>
+
+Exit code: 0

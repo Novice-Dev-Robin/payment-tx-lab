@@ -1,0 +1,199 @@
+{
+  "checked_at_utc": "2026-12-02T12:50:39.106187+00:00",
+  "image": "nginx:stable-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+  "purpose": "Temporary Docker host-network IPv4 TCP firewall verification, not application tests",
+  "containers": {
+    "web-01": {
+      "network_mode": "host",
+      "port_bindings": {},
+      "running": true,
+      "image_id": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+      "loopback_token_verified": true,
+      "loopback_after_tests_verified": true
+    },
+    "app-01": {
+      "network_mode": "host",
+      "port_bindings": {},
+      "running": true,
+      "image_id": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+      "loopback_token_verified": true,
+      "loopback_after_tests_verified": true
+    },
+    "app-02": {
+      "network_mode": "host",
+      "port_bindings": {},
+      "running": true,
+      "image_id": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+      "loopback_token_verified": true,
+      "loopback_after_tests_verified": true
+    },
+    "db-01": {
+      "network_mode": "host",
+      "port_bindings": {},
+      "running": true,
+      "image_id": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3",
+      "loopback_token_verified": true,
+      "loopback_after_tests_verified": true
+    }
+  },
+  "checks": [
+    {
+      "source": "management",
+      "target": "web-01",
+      "port": 80,
+      "expected": "allow",
+      "connected": true,
+      "token_matched": true,
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "web-01",
+      "target": "app-01",
+      "port": 8080,
+      "expected": "allow",
+      "connected": true,
+      "token_matched": true,
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "web-01",
+      "target": "app-02",
+      "port": 8080,
+      "expected": "allow",
+      "connected": true,
+      "token_matched": true,
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "app-01",
+      "target": "db-01",
+      "port": 5432,
+      "expected": "allow",
+      "connected": true,
+      "token_matched": true,
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "app-02",
+      "target": "db-01",
+      "port": 5432,
+      "expected": "allow",
+      "connected": true,
+      "token_matched": true,
+      "error": null,
+      "passed": true
+    },
+    {
+      "source": "management",
+      "target": "app-01",
+      "port": 8080,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "management",
+      "target": "app-02",
+      "port": 8080,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "management",
+      "target": "db-01",
+      "port": 5432,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "web-01",
+      "target": "db-01",
+      "port": 5432,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "app-01",
+      "target": "app-02",
+      "port": 8080,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "db-01",
+      "target": "app-01",
+      "port": 8080,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "app-01",
+      "target": "web-01",
+      "port": 80,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "db-01",
+      "target": "web-01",
+      "port": 80,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "web-01",
+      "target": "app-01",
+      "port": 22,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    },
+    {
+      "source": "app-01",
+      "target": "db-01",
+      "port": 22,
+      "expected": "deny",
+      "connected": false,
+      "token_matched": false,
+      "error": "TimeoutError",
+      "passed": true
+    }
+  ],
+  "temporary_containers_removed": {
+    "web-01": true,
+    "app-01": true,
+    "app-02": true,
+    "db-01": true
+  },
+  "error": null,
+  "all_passed": true
+}

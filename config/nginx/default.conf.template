@@ -1,5 +1,6 @@
 # Render only APP_UPSTREAM_*; preserve all Nginx $variables.
 log_format payment_lab escape=json '{"at":"$time_iso8601","requestId":"$upstream_http_x_request_id",'
+    '"probeId":"$http_x_lab_probe_id","upstreamConnectSeconds":"$upstream_connect_time",'
     '"method":"$request_method","path":"$uri","status":$status,'
     '"seconds":"$request_time","upstream":"$upstream_addr",'
     '"upstreamStatus":"$upstream_status","upstreamSeconds":"$upstream_response_time",'
@@ -31,7 +32,8 @@ server {
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $remote_addr;
         proxy_set_header X-Forwarded-Proto $scheme;
-        proxy_connect_timeout 2s;
+        # S1 observed 2-second tails on a stopped VM; keep failover bounded.
+        proxy_connect_timeout 1s;
         proxy_send_timeout 12s;
         proxy_read_timeout 12s;
         # Do not add non_idempotent. POST is not replayed after being sent upstream.

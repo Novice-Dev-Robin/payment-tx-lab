@@ -1,8 +1,9 @@
 #!/bin/sh
 set -eu
 # This hook runs only on a newly initialized, isolated PostgreSQL volume.
-psql --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --set=ON_ERROR_STOP=1 \
-  --set=app_password="$APP_DB_PASSWORD" --set=migrator_password="$MIGRATOR_DB_PASSWORD" <<'SQL'
+psql -X --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" --set=ON_ERROR_STOP=1 <<'SQL'
+\getenv app_password APP_DB_PASSWORD
+\getenv migrator_password MIGRATOR_DB_PASSWORD
 SELECT format('CREATE ROLE payment_lab_migrator LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD %L', :'migrator_password') \gexec
 SELECT format('CREATE ROLE payment_lab_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD %L', :'app_password') \gexec
 ALTER DATABASE payment_lab_test OWNER TO payment_lab_migrator;

@@ -1,0 +1,88 @@
+{
+  "checked_at_utc": "2026-12-03T04:32:25.091611+00:00",
+  "k6_version": "k6 v1.8.3 (commit/58bbfd8e48, go1.26.11, darwin/arm64)",
+  "k6_archive_sha256": "ca33d6435a410f7c90e77bd345b2e71bb46fdbf1c1dfefcc3ab9c27ee62ad3da",
+  "k6_download_url": "https://github.com/grafana/k6/releases/download/v1.8.3/k6-v1.8.3-macos-arm64.zip",
+  "official_checksum_verified": true,
+  "containers": {
+    "web-01": {
+      "running": true,
+      "health": null,
+      "image": "sha256:55e94cc9da6fa42bd461062551631d7828f9b0d84a6eae9274754996bbc8036c",
+      "memory_limit_bytes": 268435456
+    },
+    "app-01": {
+      "running": true,
+      "health": null,
+      "image": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+      "memory_limit_bytes": 1468006400
+    },
+    "app-02": {
+      "running": true,
+      "health": null,
+      "image": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+      "memory_limit_bytes": 1468006400
+    },
+    "db-01": {
+      "running": true,
+      "health": "healthy",
+      "image": "sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382",
+      "memory_limit_bytes": 3221225472
+    }
+  },
+  "wallets": [
+    {
+      "id": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+      "role": "BUYER",
+      "label": "\uad6c\ub9e4\uc790",
+      "initialBalance": 100000,
+      "balance": 85598,
+      "createdAt": "2026-12-02T15:41:43.745861Z"
+    },
+    {
+      "id": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+      "role": "MERCHANT",
+      "label": "\uac00\ub9f9\uc810",
+      "initialBalance": 0,
+      "balance": 14402,
+      "createdAt": "2026-12-02T15:41:43.745954Z"
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "initialTotal": 100000,
+    "currentTotal": 100000,
+    "walletChecks": [
+      {
+        "walletId": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+        "initialBalance": 100000,
+        "incoming": 0,
+        "outgoing": 14402,
+        "expectedBalance": 85598,
+        "actualBalance": 85598,
+        "difference": 0
+      },
+      {
+        "walletId": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+        "initialBalance": 0,
+        "incoming": 14402,
+        "outgoing": 0,
+        "expectedBalance": 14402,
+        "actualBalance": 14402,
+        "difference": 0
+      }
+    ],
+    "violations": [],
+    "pendingPayments": 0,
+    "unfinishedAttempts": 0,
+    "checkedAt": "2026-12-03T04:32:24.850962Z",
+    "source": "DATABASE"
+  },
+  "payment_counts": {
+    "PROCESSING": 0,
+    "SUCCEEDED": 324,
+    "REJECTED": 1,
+    "ROLLED_BACK": 22,
+    "FAILED": 0
+  }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="285" viewBox="0 0 700 285">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#52718c"/></marker></defs>
+<rect width="100%" height="100%" fill="#f5f8fb"/>
+<polyline points="124,122 160,122" fill="none" stroke="#52718c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="295,112 318,112 318,58 340,58" fill="none" stroke="#52718c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="295,138 318,138 318,190 340,190" fill="none" stroke="#52718c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="495,58 520,58 520,110 544,110" fill="none" stroke="#52718c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<polyline points="495,190 520,190 520,140 544,140" fill="none" stroke="#52718c" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="12" y="87" width="112" height="70" rx="8" fill="#ffffff" stroke="#b6c8d6"/>
+<text x="68.0" y="117.5" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">브라우저</text>
+<text x="68.0" y="134.5" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">React 실행</text>
+<rect x="160" y="87" width="135" height="70" rx="8" fill="#fff1e9" stroke="#b6c8d6"/>
+<text x="227.5" y="117.5" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">web-01 · Nginx</text>
+<text x="227.5" y="134.5" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">1vCPU / 2GiB</text>
+<rect x="340" y="25" width="155" height="65" rx="8" fill="#ffffff" stroke="#b6c8d6"/>
+<text x="417.5" y="53.0" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">app-01 · 동일 이미지</text>
+<text x="417.5" y="70.0" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">1vCPU / 2GiB</text>
+<rect x="340" y="158" width="155" height="65" rx="8" fill="#ffffff" stroke="#b6c8d6"/>
+<text x="417.5" y="186.0" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">app-02 · 동일 이미지</text>
+<text x="417.5" y="203.0" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">1vCPU / 2GiB</text>
+<rect x="544" y="87" width="145" height="70" rx="8" fill="#ffffff" stroke="#b6c8d6"/>
+<text x="616.5" y="117.5" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">db-01 · PostgreSQL</text>
+<text x="616.5" y="134.5" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">2vCPU / 4GiB</text>
+<rect x="60" y="235" width="580" height="36" rx="8" fill="#ffffff" stroke="#b6c8d6"/>
+<text x="350.0" y="257.0" text-anchor="middle" font-family="NanumGothic, sans-serif" font-size="12" fill="#17324d">관리 Mac + VPN → API/Terraform · SSH 배포 · UFW 출발지 제한</text>
+</svg>
