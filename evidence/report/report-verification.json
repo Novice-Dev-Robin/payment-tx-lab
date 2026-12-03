@@ -1,11 +1,12 @@
 {
-  "verified_at_utc": "2026-12-03T09:52:05.061284+00:00",
+  "verified_at_utc": "2026-12-03T15:39:16.544812+00:00",
   "all_passed": true,
   "pages": 18,
   "body_sections": 15,
+  "body_pages": 15,
   "appendix_pages": 2,
   "cover_pages": 1,
-  "markdown_text_units": 371,
+  "markdown_text_units": 390,
   "missing_text_units": 0,
   "diagram_label_lines": 45,
   "independent_extractors": [
@@ -13,10 +14,10 @@
     "pypdf"
   ],
   "text_bounds_passed": true,
-  "report_links_checked": 54,
+  "report_links_checked": 52,
   "source_metric_cross_checks": true,
-  "source_sha256": "4be2dbb2dc2913ed814a23720f9fd6672c6e84564bd230fd5e99bf11ffe031a8",
-  "pdf_sha256": "117f1979ae6a60f4ea24598f59c77e014d943befb77f54a19fe2e42b51f8013f",
+  "source_sha256": "209561b9eb41d6cb1ad556a22502ac96270b7641cc3228355b463d5e99cc6c11",
+  "pdf_sha256": "6a416c9d06a8af8916a96d4192b4f68c457db20ebe767d410bff13ac5622bcb6",
   "figure_sha256": {
     "docs/diagrams/architecture.svg": "0e1d714d33c344b4f591f5b0cce42d182a35d4f26842acf9e1284937179fb6b5",
     "docs/diagrams/transaction.svg": "8a09f332dfb00b16c3431c98fd3753a5fdc9768463bccfd311efe41891a3e5a4",

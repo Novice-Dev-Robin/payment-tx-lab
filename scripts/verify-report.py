@@ -32,6 +32,7 @@ def verify():
     for kind,value in blocks:
         if kind == 'heading': expected.append(value[1])
         elif kind == 'paragraph': expected.append(report.plain(value))
+        elif kind == 'list-item': expected.append(report.plain(value[1]))
         elif kind == 'table': expected.extend(report.plain(cell) for row in value for cell in row)
         elif kind == 'code': expected.extend(value)
         elif kind == 'image':
@@ -44,7 +45,14 @@ def verify():
     assert all(norm(unit) in norm(independent_text) for unit in expected), 'Independent extractor mismatch'
     assert all(norm(line) in norm(text) for line in diagram_lines), 'Diagram label missing'
     assert '\ufffd' not in text and '\ufffd' not in independent_text
-    assert len(pdf)==18 and len(reader.pages)==18
+    assert len(pdf)>0 and len(pdf)==len(reader.pages)
+    headings=[value[1] for kind,value in blocks if kind=='heading' and value[0]==2]
+    body_sections=[value for value in headings if re.match(r'\d+\. ',value)]
+    assert [int(re.match(r'\d+',value)[0]) for value in body_sections]==list(range(1,16))
+    first_body=next(i for i,page in enumerate(pdf) if norm(body_sections[0]) in norm(page.get_text()))
+    appendix_headings=[value for value in headings if value.startswith('부록 ')]
+    appendix_start=next(i for i,page in enumerate(pdf) if norm(appendix_headings[0]) in norm(page.get_text()))
+    assert len(appendix_headings)==2 and first_body>0 and appendix_start>first_body
     for page in pdf:
         for block in page.get_text('dict')['blocks']:
             if block['type']!=0: continue
@@ -60,8 +68,9 @@ def verify():
     assert sum(v['payments_confirmed'] for v in s2['profiles'].values())==3967
     rebuild=json.loads((ROOT/'evidence/terraform/rebuild-complete-20261203T075350Z.json').read_text())
     assert round(rebuild['metrics']['controlled_write_unavailability_seconds'],3)==1469.826
-    for value in ['39,607/39,607','3,967/3,967','549.471','1469.826','137.97','1,032/1,439']:
-        assert value in source and value in text, 'Required result missing'
+    for value in ['39,607/39,607','3,967/3,967','549.471','1469.826','1,032/1,439']:
+        assert norm(value) in norm(source) and norm(value) in norm(text), 'Required result missing'
+    assert './COST.md' not in source and '../evidence/cost/estimates.json' not in source
     links=0
     for target in re.findall(r'\]\(([^)]+)\)',source):
         if target.startswith(('http','#')):continue
@@ -69,7 +78,8 @@ def verify():
         links+=1
     output=ROOT/'evidence/report';output.mkdir(exist_ok=True)
     result=dict(verified_at_utc=datetime.now(timezone.utc).isoformat(),all_passed=True,pages=len(pdf),
-                body_sections=15,appendix_pages=2,cover_pages=1,markdown_text_units=len(expected),
+                body_sections=len(body_sections),body_pages=appendix_start-first_body,
+                appendix_pages=len(pdf)-appendix_start,cover_pages=first_body,markdown_text_units=len(expected),
                 missing_text_units=0,diagram_label_lines=len(diagram_lines),
                 independent_extractors=['PyMuPDF','pypdf'],text_bounds_passed=True,
                 report_links_checked=links,source_metric_cross_checks=True,
