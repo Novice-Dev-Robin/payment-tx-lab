@@ -1,0 +1,17 @@
+{
+  "checked_at_utc": "2026-12-02T11:50:55.810700+00:00",
+  "new_web_state": "Running",
+  "old_web_state": "Destroyed",
+  "other_three_vm_ids_unchanged": true,
+  "new_web_root_disk_GiB": [
+    20
+  ],
+  "old_web_root_volume_count": 1,
+  "remaining_quota": {
+    "vmavailable": "7",
+    "cpuavailable": "3",
+    "memoryavailable": "6144",
+    "primarystorageavailable": "20",
+    "volumeavailable": "5"
+  }
+}

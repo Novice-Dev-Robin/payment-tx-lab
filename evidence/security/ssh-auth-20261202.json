@@ -1,0 +1,20 @@
+{
+  "checked_date": "2026-12-02",
+  "target_role": "web-01",
+  "authenticated": false,
+  "client_passwordauthentication": true,
+  "client_kbdinteractiveauthentication": true,
+  "server_authentications_that_can_continue": ["publickey"],
+  "password_only_probe": "Permission denied (publickey)",
+  "template": {
+    "name": "Ubuntu_24.04",
+    "passwordenabled": false,
+    "sshkeyenabled": false
+  },
+  "interpretation": "The SSH server offered only publickey authentication for ubuntu. Template API flags describe CloudStack password/key features and do not alone prove guest sshd configuration.",
+  "terraform_bootstrap": "Only hostname and manage_etc_hosts were configured; no SSH authorized key was provisioned by this Terraform configuration.",
+  "other_new_vms_authenticated": false,
+  "guest_configuration_changed": false,
+  "vm_recreated": false,
+  "next_step": "Check whether the cloud web console permits an ubuntu login before choosing an in-place repair or reviewing a replacement plan."
+}

@@ -1,0 +1,450 @@
+[
+  {
+    "elapsed_s": 0.0005194589975872077,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.42%",
+        "MemUsage": "2.641MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "1.70%",
+        "MemUsage": "173.4MiB / 1.367GiB",
+        "MemPerc": "12.38%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.50%",
+        "MemUsage": "79.25MiB / 3GiB",
+        "MemPerc": "2.58%",
+        "PIDs": "29"
+      }
+    },
+    "db_activity": {
+      "connections": 21,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 9.59350566699868,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.43%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "5.46%",
+        "MemUsage": "173.4MiB / 1.367GiB",
+        "MemPerc": "12.39%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.17%",
+        "MemUsage": "79.33MiB / 3GiB",
+        "MemPerc": "2.58%",
+        "PIDs": "29"
+      }
+    },
+    "db_activity": {
+      "connections": 21,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 19.18329258399899,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.46%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "2.08%",
+        "MemUsage": "173.5MiB / 1.367GiB",
+        "MemPerc": "12.39%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.55%",
+        "MemUsage": "79.11MiB / 3GiB",
+        "MemPerc": "2.58%",
+        "PIDs": "29"
+      }
+    },
+    "db_activity": {
+      "connections": 21,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 28.760355499995057,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.45%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "2.21%",
+        "MemUsage": "173.5MiB / 1.367GiB",
+        "MemPerc": "12.40%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "4.25%",
+        "MemUsage": "62.09MiB / 3GiB",
+        "MemPerc": "2.02%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 38.7583274169956,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.46%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "3.80%",
+        "MemUsage": "173.6MiB / 1.367GiB",
+        "MemPerc": "12.40%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.17%",
+        "MemUsage": "62.3MiB / 3GiB",
+        "MemPerc": "2.03%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 48.655536916994606,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.41%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "2.95%",
+        "MemUsage": "173.7MiB / 1.367GiB",
+        "MemPerc": "12.41%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.09%",
+        "MemUsage": "60.54MiB / 3GiB",
+        "MemPerc": "1.97%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 58.66586170899973,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.42%",
+        "MemUsage": "2.641MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "2.95%",
+        "MemUsage": "173.7MiB / 1.367GiB",
+        "MemPerc": "12.41%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.33%",
+        "MemUsage": "60.61MiB / 3GiB",
+        "MemPerc": "1.97%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 68.2525276249944,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.43%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "3.39%",
+        "MemUsage": "173.8MiB / 1.367GiB",
+        "MemPerc": "12.41%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "9.73%",
+        "MemUsage": "60.68MiB / 3GiB",
+        "MemPerc": "1.98%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 77.82297033399664,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.40%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "3.25%",
+        "MemUsage": "173.8MiB / 1.367GiB",
+        "MemPerc": "12.41%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "9.70%",
+        "MemUsage": "60.68MiB / 3GiB",
+        "MemPerc": "1.98%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 87.425625166994,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.41%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "4.13%",
+        "MemUsage": "173.8MiB / 1.367GiB",
+        "MemPerc": "12.42%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.20%",
+        "MemUsage": "60.86MiB / 3GiB",
+        "MemPerc": "1.98%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 96.99625095899682,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.47%",
+        "MemUsage": "2.637MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "3.03%",
+        "MemUsage": "175.2MiB / 1.367GiB",
+        "MemPerc": "12.51%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "3.15%",
+        "MemUsage": "60.69MiB / 3GiB",
+        "MemPerc": "1.98%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 106.89529929199489,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.45%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "4.67%",
+        "MemUsage": "175.2MiB / 1.367GiB",
+        "MemPerc": "12.51%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.19%",
+        "MemUsage": "60.72MiB / 3GiB",
+        "MemPerc": "1.98%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 116.79470512499392,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.41%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "3.42%",
+        "MemUsage": "175.3MiB / 1.367GiB",
+        "MemPerc": "12.52%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.64%",
+        "MemUsage": "61.41MiB / 3GiB",
+        "MemPerc": "2.00%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 126.7163558339962,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.42%",
+        "MemUsage": "2.637MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "3.01%",
+        "MemUsage": "175.3MiB / 1.367GiB",
+        "MemPerc": "12.52%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.44%",
+        "MemUsage": "61.48MiB / 3GiB",
+        "MemPerc": "2.00%",
+        "PIDs": "19"
+      }
+    },
+    "db_activity": {
+      "connections": 11,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 136.2934086669993,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.38%",
+        "MemUsage": "2.633MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "3.83%",
+        "MemUsage": "175.3MiB / 1.367GiB",
+        "MemPerc": "12.52%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "8.62%",
+        "MemUsage": "77.61MiB / 3GiB",
+        "MemPerc": "2.53%",
+        "PIDs": "29"
+      }
+    },
+    "db_activity": {
+      "connections": 21,
+      "active": 1,
+      "lock_waits": 0
+    }
+  },
+  {
+    "elapsed_s": 145.8354823749978,
+    "containers": {
+      "web-01": {
+        "CPUPerc": "0.37%",
+        "MemUsage": "2.641MiB / 256MiB",
+        "MemPerc": "1.03%",
+        "PIDs": "2"
+      },
+      "app-02": {
+        "CPUPerc": "1.96%",
+        "MemUsage": "175.3MiB / 1.367GiB",
+        "MemPerc": "12.52%",
+        "PIDs": "32"
+      },
+      "db-01": {
+        "CPUPerc": "2.24%",
+        "MemUsage": "79.22MiB / 3GiB",
+        "MemPerc": "2.58%",
+        "PIDs": "29"
+      }
+    },
+    "db_activity": {
+      "connections": 21,
+      "active": 1,
+      "lock_waits": 0
+    }
+  }
+]

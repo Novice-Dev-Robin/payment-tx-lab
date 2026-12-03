@@ -1,0 +1,11 @@
+# Rendered only on a NEW DB VM. First matching rule wins.
+# Administrator: OS postgres over the local Unix socket only.
+local all postgres peer
+local all all reject
+host payment_lab_test payment_lab_migrator 127.0.0.1/32 scram-sha-256
+host payment_lab_test payment_lab_app 127.0.0.1/32 scram-sha-256
+host payment_lab_test payment_lab_migrator ${APP01_IP}/32 scram-sha-256
+host payment_lab_test payment_lab_app ${APP01_IP}/32 scram-sha-256
+host payment_lab_test payment_lab_app ${APP02_IP}/32 scram-sha-256
+host all all 0.0.0.0/0 reject
+host all all ::/0 reject

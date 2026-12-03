@@ -1,0 +1,19 @@
+UTC: 20261203T073036Z
+Approved scope: four task VMs only; preserve shared network and other five VMs.
+
+cloudstack_instance.lab["web-01"]: Destroying... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["db-01"]: Destroying... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-01"]: Destroying... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-02"]: Destroying... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-01"]: Still destroying... [id=[RESOURCE_ID], 00m10s elapsed]
+cloudstack_instance.lab["web-01"]: Still destroying... [id=[RESOURCE_ID], 00m10s elapsed]
+cloudstack_instance.lab["db-01"]: Still destroying... [id=[RESOURCE_ID], 00m10s elapsed]
+cloudstack_instance.lab["app-02"]: Still destroying... [id=[RESOURCE_ID], 00m10s elapsed]
+cloudstack_instance.lab["web-01"]: Destruction complete after 11s
+cloudstack_instance.lab["db-01"]: Destruction complete after 11s
+cloudstack_instance.lab["app-02"]: Destruction complete after 11s
+cloudstack_instance.lab["app-01"]: Destruction complete after 11s
+
+Apply complete! Resources: 0 added, 0 changed, 4 destroyed.
+
+Exit code: 0

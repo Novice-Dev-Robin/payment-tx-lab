@@ -1,0 +1,2115 @@
+{
+  "checked_at_utc": "2026-12-03T09:59:27.930916+00:00",
+  "all_passed": true,
+  "staging_relative_path": ".tools/report/staging/20261203T095831759004Z",
+  "gitleaks_version": "8.30.1",
+  "local_git_commits": 174,
+  "reachable_git_blobs_checked": 600,
+  "history": {
+    "exit_code": 1,
+    "raw_findings": 1170,
+    "reviewed_synthetic_payment_key_findings": 1170,
+    "reviewed_fields": {
+      "request_key": 1107,
+      "key": 63
+    },
+    "unclassified_findings": 0,
+    "actual_credentials_detected": 0,
+    "default_rules_retained": true,
+    "broad_path_allowlist_added": false
+  },
+  "public_stage": {
+    "exit_code": 1,
+    "raw_findings": 1171,
+    "reviewed_synthetic_payment_key_findings": 1171,
+    "reviewed_fields": {
+      "key": 63,
+      "request_key": 1108
+    },
+    "unclassified_findings": 0,
+    "actual_credentials_detected": 0,
+    "default_rules_retained": true,
+    "broad_path_allowlist_added": false
+  },
+  "pdf_ocr_gzip_text": {
+    "exit_code": 0,
+    "raw_findings": 0,
+    "reviewed_synthetic_payment_key_findings": 0,
+    "reviewed_fields": {},
+    "unclassified_findings": 0,
+    "actual_credentials_detected": 0,
+    "default_rules_retained": true,
+    "broad_path_allowlist_added": false
+  },
+  "known_secret_or_current_infrastructure_identifier_matches": 0,
+  "public_gzip_files_decoded": 9,
+  "capture_images_ocr_checked": 9,
+  "public_files_excluding_this_receipt": 412,
+  "payload": [
+    {
+      "path": ".gitignore",
+      "sha256": "6947d8138cb17574a878b43f45ac4e0070703f409f0dd09177ebc9bbef00565c",
+      "mode": 420
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "41dd7e8a79f9caeac9dad9bca5382b439167e576ff8a9adb1451769e60ecaf2b",
+      "mode": 420
+    },
+    {
+      "path": "README.md",
+      "sha256": "9cf8ab00482044704accf5c304d30428759066c257e636d5ed70cd33afeb24c8",
+      "mode": 420
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "sha256": "59b191ec1e5c153dd14943b67aad5360c72d5436669d8bc0bf124551c756e0ea",
+      "mode": 420
+    },
+    {
+      "path": "ai-log.md",
+      "sha256": "a0a169a9d4dde000097dd6a094c28302ddf69a2e2677dcc512490f728c30d1a0",
+      "mode": 420
+    },
+    {
+      "path": "app/back/.dockerignore",
+      "sha256": "014ce20406d74d24110c7802fc70086ab81f1f802aaa2e935a0c9bf082e56adb",
+      "mode": 420
+    },
+    {
+      "path": "app/back/.env.example",
+      "sha256": "014e0ff579cc8c8bc290d07ce053902c7b300b12d3f2e697561642304a9b1885",
+      "mode": 420
+    },
+    {
+      "path": "app/back/.gitignore",
+      "sha256": "74f941e7639c7af7f37ff9632f446b8ae6c874a7cfcbfa4885c92860ebe972d7",
+      "mode": 420
+    },
+    {
+      "path": "app/back/Dockerfile",
+      "sha256": "513b9ee5b5e092630bfb35a42c533269c2f5de8d9aaa5805a9d780bcea42b5bf",
+      "mode": 420
+    },
+    {
+      "path": "app/back/README.md",
+      "sha256": "67130878fdd4499f7ddfd49549ce0e0e0b340badad1aa8d5c2ef58f15aeacaaf",
+      "mode": 420
+    },
+    {
+      "path": "app/back/SHARED_CHANGES.md",
+      "sha256": "327adde7e59db4b16792f5f8897773a268f3073700913c98e4c06c440d9102e6",
+      "mode": 420
+    },
+    {
+      "path": "app/back/VERIFICATION.md",
+      "sha256": "86df916f436158b629b09e219c61116953ab1972e00370648daffad0ad99e4ff",
+      "mode": 420
+    },
+    {
+      "path": "app/back/build.gradle",
+      "sha256": "fdfe67ceeb091b3bc55de9a900023e8216d7b0631a347d9342b170361e4f6b71",
+      "mode": 420
+    },
+    {
+      "path": "app/back/gradle/gradle-daemon-jvm.properties",
+      "sha256": "a7965d64728fe0e7861861508b0d8e8976ef7494acebec7eded954dfd95c0d43",
+      "mode": 420
+    },
+    {
+      "path": "app/back/gradle/wrapper/gradle-wrapper.jar",
+      "sha256": "7d3a4ac4de1c32b59bc6a4eb8ecb8e612ccd0cf1ae1e99f66902da64df296172",
+      "mode": 420
+    },
+    {
+      "path": "app/back/gradle/wrapper/gradle-wrapper.properties",
+      "sha256": "05fcb55a155233ee632da57149d1ba3cd39a001701ae00e0c20782fbaf6c378b",
+      "mode": 420
+    },
+    {
+      "path": "app/back/gradle.lockfile",
+      "sha256": "3f3bf0184a0ed62d1e815d10689f61afbce4d757ef0c7838bd8dba79458ea4a2",
+      "mode": 420
+    },
+    {
+      "path": "app/back/gradlew",
+      "sha256": "b187b4c52e749f5760afdd6fadc31b2a98ad35fb249bf0dff03b72650f320409",
+      "mode": 493
+    },
+    {
+      "path": "app/back/gradlew.bat",
+      "sha256": "1d297e00bd21de3ace22b4d7f2de1f9dfa858883d66bbf7c1ccbecccec8f4f3b",
+      "mode": 420
+    },
+    {
+      "path": "app/back/scripts/grant-local-db.sql",
+      "sha256": "d5eb16bfee9f89e5f32cdf4340ccc33b5a170b5faf6d760d841c682340fcff3f",
+      "mode": 420
+    },
+    {
+      "path": "app/back/scripts/run-local.sh",
+      "sha256": "c6604de7692fdb56a427371dd9a15ca96608c403c92eb7f5bfb026c558316b0b",
+      "mode": 420
+    },
+    {
+      "path": "app/back/scripts/setup-local-db.py",
+      "sha256": "954dc0902c89f7e671e1f2761ddb2f2a3b77bc0504787551962bbaf3440c1b17",
+      "mode": 420
+    },
+    {
+      "path": "app/back/scripts/test-postgres.sh",
+      "sha256": "1b82c5205e923fca73f800acd969f083d67dbffc9168c8891ddaa064e62f1092",
+      "mode": 420
+    },
+    {
+      "path": "app/back/settings.gradle",
+      "sha256": "e134b8d32fc9aae9f52fe80aff9915421a2896214c40f3f931d4d9d131e521a5",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/AdminGuard.java",
+      "sha256": "49d2bfbcfa7f1568916d00854cb3fdf9d6b1af6ba912fc965b70e04ca533458a",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/ApiAdvice.java",
+      "sha256": "cb68258b84855e5b9b6391d7c90ef3981d8e6a54a1bf30307f15dcb400b888dd",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/ApiException.java",
+      "sha256": "8b3b7d137cf686a2312f1e73ca7d59edd803dcf12bfcc23dcc74c181363c3f20",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/DashboardQuery.java",
+      "sha256": "80a0a05b2aa9ad98c9a2fc2fb8f251af13fb69026a84c95515d4ea14aa217bc5",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/LabProperties.java",
+      "sha256": "8f234efb8624a186d7faac871bca91e03e4994cdb1aaae79989bcf512856b699",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/Models.java",
+      "sha256": "50960815c2e90551330fc30a70ea4c767e3324d360f78e5313335a79e5411626",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/PaymentController.java",
+      "sha256": "e0b55d261d61d29458a6955e68d2dd69943af5439593a84ccf6469ae1b3d094b",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/PaymentLabApplication.java",
+      "sha256": "33bf72e1e2023ea257297beabdb7f5aa18b20a6cd8ee190291c11f4c5b95f129",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/PaymentRepository.java",
+      "sha256": "23a6ea0d90680961a380eed1595dac56a05a04429c097bf74dcbb6ba20413672",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/PaymentService.java",
+      "sha256": "93fb2150f1ea999fa4ede8149d6e7bb245c2cb2e5f2de340f29a6f4cc7aff6a1",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/QueryService.java",
+      "sha256": "4012e2d9597903a5b1af6587985572caaf784ab331aa99870732d03f4e7f10d4",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/RequestContextFilter.java",
+      "sha256": "b222387c8c48e3cbc3640b4a350f3acb245b4b55d85d185b6eeb4049b0753c0f",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/java/com/example/paymentlab/Transactions.java",
+      "sha256": "20fc3040174228b24f385804da100927c1bd7dd398a8fe98b9ec4dee8afeae4b",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/resources/application.yml",
+      "sha256": "bd47b93956207e8468a4066e0d067ba9040f1a5642ef83ec0b1d4bea650ee47e",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/main/resources/db/migration/V1__init_schema.sql",
+      "sha256": "d97666847a7149247325e093a11c38ebd251bddbbda079e0b2e8a7635b2a6767",
+      "mode": 420
+    },
+    {
+      "path": "app/back/src/test/java/com/example/paymentlab/PaymentIntegrationTest.java",
+      "sha256": "f5d15b74fd16315f959471047fc4b93f652e49fcb4fe93b528427a8ce07895f3",
+      "mode": 420
+    },
+    {
+      "path": "app/front/.env.example",
+      "sha256": "291da5e703dce1b18efef0c3daf2dd5c90d27673c39b6cc7864042dda0da9113",
+      "mode": 420
+    },
+    {
+      "path": "app/front/.gitignore",
+      "sha256": "1a911d17eda80e82d75d44194e9cbc5d77398fe47f831c5f0b469a6a113c94ea",
+      "mode": 420
+    },
+    {
+      "path": "app/front/DEPENDENCIES.md",
+      "sha256": "e4e27ef5b73e687dbcf235e833c348f65add1e2af9ae4081a880f0600158954b",
+      "mode": 420
+    },
+    {
+      "path": "app/front/Dockerfile",
+      "sha256": "d6aabb08d9c34ad397f375947d76b2b624cdbcfdd76f5b90a40c179d77f48885",
+      "mode": 420
+    },
+    {
+      "path": "app/front/README.md",
+      "sha256": "a5c33d737b766c135c616c645352daef12736fe54fa03d0d1d12b1ea74f21d09",
+      "mode": 420
+    },
+    {
+      "path": "app/front/index.html",
+      "sha256": "f24e05254b817b2f487bb1f2ad5d731b26eb3b6a4252f9d810ca98a8b349fb30",
+      "mode": 420
+    },
+    {
+      "path": "app/front/package-lock.json",
+      "sha256": "12ff3e82772d4c5ae8a31d545a10533fbfc76e97df193c49c7379438c0632993",
+      "mode": 420
+    },
+    {
+      "path": "app/front/package.json",
+      "sha256": "d2660448d443932310d037774e7a60f1460446f336b385ed7a09f719c7ce6c20",
+      "mode": 420
+    },
+    {
+      "path": "app/front/public/favicon.svg",
+      "sha256": "2bada0109a9a811243c856aa9b35f9d2bcb65a61bb1a6a57d40a3be813d11a30",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/App.tsx",
+      "sha256": "9814b1d9e7c7c307fcfc75546d744aa3da6eb123b1c08786d683a99acfa8c01d",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/api/client.ts",
+      "sha256": "889060b814d5af77203b532b1107378f91a1328279573951230a0e018b56b7fa",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/api/contract.ts",
+      "sha256": "ff5278d73074aaf88f96aff3d05cff4f829a4e7b83dca0061931fb9b554aeeb6",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/api/payments.ts",
+      "sha256": "41dff4278ba3261ccdde4d48a4ba90af77e451311b4c291b0b2c1a2add29eb44",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/api/results.ts",
+      "sha256": "2d82c11cd80ff600db5bcfb62e63a409647be965be8edad126e8391d388e5705",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/AttemptTimeline.tsx",
+      "sha256": "92704abf7024e9aaa94aa34aa6fe6e159177656251eb677b46af414a423b0d4a",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/BalanceComparison.tsx",
+      "sha256": "74c2a436835c58a532a5630e40054d9288f050b5989cfe9a7f0e335b32134dfc",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/BatchExperiment.tsx",
+      "sha256": "d60587682ba857d4ea6d207d34c7ba62f60d835c8bfc93c4c64eb49aba8d87f7",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/CopyField.tsx",
+      "sha256": "066c0a2b6f04f7108d95985ddfb1290a69c7dad7d588f1eb620823914ebafa6b",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/DataValidation.tsx",
+      "sha256": "b6736d3f38e85fa3bd35627606fec306ae6117ba6aa203bd181cf95ad715f38d",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/ExperimentPanel.tsx",
+      "sha256": "43fdb111a216070b17cb12d9aadc9c07f357aea6ecaadee6afc5c181e90e1713",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/Icon.tsx",
+      "sha256": "89f2f8271328ba2568421d2587108db64ea0cebd613f48c84136714a073a425c",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/PaymentDetail.tsx",
+      "sha256": "8997d92f5be8bb6386894f4d41636202f426b0ec8326614759bb92fb6ce5642f",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/PaymentMetrics.tsx",
+      "sha256": "15e6e6f469992fd919bbb2ad0eaf5cb527954408ef79036c8da6f0e0ee0ceb1d",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/PaymentTable.tsx",
+      "sha256": "0f2161ddcd7cd33e8ba644c84f1be6300095fd70f79f47e982e6380a80a5adc8",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/ResetDialog.tsx",
+      "sha256": "576185ff076024302b8d849778b51fc79e6f3f067e203b4de7ebf6303136af04",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/SelectedPayment.tsx",
+      "sha256": "722509621c1af34e78449a319b1ef8b49c2e3d287d52e39bd410d08bddc06855",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/StatusBadge.tsx",
+      "sha256": "ac519f0ac8eb2903c7b9a82db30f71edff0ec373bc2fc74a4c283c7973ce696a",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/components/WalletSummary.tsx",
+      "sha256": "2cf9a6e4388446fcaf0c9d2f49ea0eb6d5f7f5bcce51f17007dbe4de32878acd",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/data/sample.ts",
+      "sha256": "f2ef13b143546340d17335a778c3d249b5a7d977d84f4799d1b5eaedc2c844a2",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/lib/batch.ts",
+      "sha256": "6c238aa2370a628885983052085369ac0e1104c48396a3e076dfbd8e2d904b79",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/lib/flow.ts",
+      "sha256": "8a9e930f6044770b0ff4d843f0b54114fa5f28945130df926df80585b10f336c",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/lib/format.ts",
+      "sha256": "b871bc827bb293d85e2bb6127d5cac2ea50fe0dc9e769f8d674fb7194df06869",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/lib/pending.ts",
+      "sha256": "7a9396ec787b10715063e4837890ec35e698a344bd1e0e99c8feb24f221700e8",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/lib/search.ts",
+      "sha256": "74f484ca5bdbef8de1aaece3ca560b9e0ca32dd7f5140c248fab217499c0f972",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/lib/uuid.ts",
+      "sha256": "12b6269d3132bf71fc892e968ed3326637125f53303c54583f86d662a9282951",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/main.tsx",
+      "sha256": "98dca229ee60b3151ac01e219c7456bd09de46b9d36ab5cad8992e178a6b73f0",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/styles/global.css",
+      "sha256": "96e55d7ee393b33499127fcfbeef0379211d2af88af1e68aa61ca4e9da240c9b",
+      "mode": 420
+    },
+    {
+      "path": "app/front/src/types/payment.ts",
+      "sha256": "528f28ed64e5ae87a058cde086027593c05fc9d447864221cbc5bc15aa2ceb79",
+      "mode": 420
+    },
+    {
+      "path": "app/front/tests/contract.test.ts",
+      "sha256": "aa38163d1ac8857b1014ecc495ad251dbe186df7b86941c50cf9fe37ef9d8689",
+      "mode": 420
+    },
+    {
+      "path": "app/front/tests/flow-batch.test.ts",
+      "sha256": "6648df66af2bbfa427736f5672fd14913f06f727bebe9029678a81a175c9c07f",
+      "mode": 420
+    },
+    {
+      "path": "app/front/tests/search.test.ts",
+      "sha256": "fdcc63e5b2e4757806cd6c53c438d480d492bdb1d7eb0293552840ebf654f6db",
+      "mode": 420
+    },
+    {
+      "path": "app/front/tests/uuid.test.ts",
+      "sha256": "feb0362efe7ea047568ceaf41865fbcea6210ba75b7a57caab244e8741ab21d9",
+      "mode": 420
+    },
+    {
+      "path": "app/front/tsconfig.json",
+      "sha256": "419b3bb11335ccb95541bdbe466f7deebdbd896820dfa411165ff25922a1b66e",
+      "mode": 420
+    },
+    {
+      "path": "app/front/tsconfig.node.json",
+      "sha256": "e7194084f76368488100c0f9cc5c04f26e3037e3d1047975c77078d662a429dd",
+      "mode": 420
+    },
+    {
+      "path": "app/front/vite.config.ts",
+      "sha256": "7d37adeae563050669d5468124e58676238590ef89e1da71876509cef59b36ee",
+      "mode": 420
+    },
+    {
+      "path": "config/app.env.example",
+      "sha256": "380d46a01a0686cb9f79ba294052955f478f429666edd71cc00409f07b491b99",
+      "mode": 420
+    },
+    {
+      "path": "config/compose.local.yml",
+      "sha256": "be5c6e28996e86c080261c0344bac1a7a505b586c39419e59955b966c2f3e92b",
+      "mode": 420
+    },
+    {
+      "path": "config/db.env.example",
+      "sha256": "386fccccfdec740ee1d860f3168b94c1032bddc1a25c738a893b3e776f0bd323",
+      "mode": 420
+    },
+    {
+      "path": "config/local.env.example",
+      "sha256": "037f9aecb07112a8a7a29a95c172aa0d4019635eecde7dfc29937024cc8a6e58",
+      "mode": 420
+    },
+    {
+      "path": "config/migration.env.example",
+      "sha256": "6ac565e6932580efb4364a9f9bf72b20ddc17f4895e2321c221441c5a79f765f",
+      "mode": 420
+    },
+    {
+      "path": "config/nginx/default.conf.template",
+      "sha256": "bd11056526a50e2104570ef0e79c603e8be4c0b076747edffad851b5ff228492",
+      "mode": 420
+    },
+    {
+      "path": "config/postgres/entrypoint.sh",
+      "sha256": "a466ff21fdf4b6786073912cdb74fa00d922bfb2e1a3ad31d97a74a3f5de2a9a",
+      "mode": 420
+    },
+    {
+      "path": "config/postgres/grant-runtime.sh",
+      "sha256": "b9f9c5e0b8fbc5b725d6575769ef4c22c77ace477b3972128a6509ca3cf8be95",
+      "mode": 420
+    },
+    {
+      "path": "config/postgres/init-roles.sh",
+      "sha256": "de2b85b23e63bffce688c088639acfaa40a560dfbadd8147233ff3c154b4f4bf",
+      "mode": 420
+    },
+    {
+      "path": "config/postgres/pg_hba.conf.template",
+      "sha256": "b531df83bb828544f128082973edee5f6b650124fe9e3c862336046b01c16f6c",
+      "mode": 420
+    },
+    {
+      "path": "config/systemd/payment-lab-backup.service.template",
+      "sha256": "29dc7df8e37342ba90da1d11b26de4abca42736a1c6c941dbc816341d0057c9e",
+      "mode": 420
+    },
+    {
+      "path": "config/systemd/payment-lab-backup.timer",
+      "sha256": "d81fa3a219b3f8075eeac90f71ddb029965af9a1631be57db18a657a0af9cc29",
+      "mode": 420
+    },
+    {
+      "path": "config/web.env.example",
+      "sha256": "6f9054f4a90944edf2ebe0d00dc01f5f9de02471c2af1b8d1f3e4b52cfc8afa6",
+      "mode": 420
+    },
+    {
+      "path": "docs/API.md",
+      "sha256": "945b4954404bc2cb47a0042366541e70ebfc258ddf665f7b15e1f87f600bbe7c",
+      "mode": 420
+    },
+    {
+      "path": "docs/COST.md",
+      "sha256": "c7ef8ba4ae441d75a92f7ea381b31730d2b9cce52926823053eef7610acbe36a",
+      "mode": 420
+    },
+    {
+      "path": "docs/DB-BACKUP-RESTORE.md",
+      "sha256": "0321c032471ab3a871a2e824209059006b431b040d7bdbac69e82eece37e9db0",
+      "mode": 420
+    },
+    {
+      "path": "docs/DEPLOYMENT.md",
+      "sha256": "90c0b771602ae332a64fc9eb484bf7218c12f988a5ffe6b6283bf1ac2b0cee8d",
+      "mode": 420
+    },
+    {
+      "path": "docs/DESIGN.md",
+      "sha256": "c4e18db0f9dcafc25f84f3969186ee19db4f0b2eecda1ed209e24739f45dbaf3",
+      "mode": 420
+    },
+    {
+      "path": "docs/INFRA-REBUILD.md",
+      "sha256": "3a3b8e3d9b0d40c70cf4745fea7ce61e17d5cb5e196a2ddf61e6d675ad8d706b",
+      "mode": 420
+    },
+    {
+      "path": "docs/PLAN.md",
+      "sha256": "aa3d34864cbc5bc973b759f5b2efcd828b692fe0138e7d2c81969b00adec9c0c",
+      "mode": 420
+    },
+    {
+      "path": "docs/REPORT.md",
+      "sha256": "4be2dbb2dc2913ed814a23720f9fd6672c6e84564bd230fd5e99bf11ffe031a8",
+      "mode": 420
+    },
+    {
+      "path": "docs/REPORT.pdf",
+      "sha256": "117f1979ae6a60f4ea24598f59c77e014d943befb77f54a19fe2e42b51f8013f",
+      "mode": 420
+    },
+    {
+      "path": "docs/SCHEDULED-BACKUP.md",
+      "sha256": "18ebb39c38a44b99d6691417ab4f600abdc9d77ebde6324be2e3a33e19e70ae1",
+      "mode": 420
+    },
+    {
+      "path": "docs/SERVER-SETUP-LOG.md",
+      "sha256": "1ef5cdbf77a130f75e36118374473918aa4f2402d2fbe82ac34806f00c2e369f",
+      "mode": 420
+    },
+    {
+      "path": "docs/SPEC.md",
+      "sha256": "cb7293f99b00efe755daaa2ee5035cb2f268d9d373fe779e814708f5da374814",
+      "mode": 420
+    },
+    {
+      "path": "docs/SUBMISSION.md",
+      "sha256": "61bd8c43ff49d03df442564c63df8de97638bcba50f7cf76b7fd672113814e34",
+      "mode": 420
+    },
+    {
+      "path": "docs/UI-VERIFICATION.md",
+      "sha256": "1b740132070cd727ecfdb56a92caccd58434b20ea4ca586add2a8c0d8e8ed95e",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/NanumGothic-OFL.txt",
+      "sha256": "eeacf16032901d0ed0456876ec77b8f0fda6b3fecec7d972f8543eb602e6c30f",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/architecture.json",
+      "sha256": "00f3fc8e39c6c2835b8a63910f102c241134f5aa36af613302f2008ebd8c0622",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/architecture.svg",
+      "sha256": "0e1d714d33c344b4f591f5b0cce42d182a35d4f26842acf9e1284937179fb6b5",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/deployment.json",
+      "sha256": "f0c941e8723f08fdd3bc7c92161d04136b3463d583af4b44cb852690fea0a4f0",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/deployment.svg",
+      "sha256": "bf923321dd7d633c00b31cb071ca5a7d7453bf2310c19908ba112c886afe133e",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/response.json",
+      "sha256": "5bdea77fd7f4437352cadffb5c3c7a0392ad0593ade54efff53265ce1d178ee8",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/response.svg",
+      "sha256": "ae89fb7dbf8bcbf43ca1da9286d91ff4ddcef5081a1a9ba5454bd1f7ec9b3da8",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/transaction.json",
+      "sha256": "dfa2d330e3b1cadbf678111cf4a7f10a1a6c3793da53fb52ebe5513f3ef5bfcb",
+      "mode": 420
+    },
+    {
+      "path": "docs/diagrams/transaction.svg",
+      "sha256": "8a09f332dfb00b16c3431c98fd3753a5fdc9768463bccfd311efe41891a3e5a4",
+      "mode": 420
+    },
+    {
+      "path": "docs/report-tool-dependencies.json",
+      "sha256": "9d8237f8a59e53a56ae0acde613741d86ea3353fede81a5e1c6d243d157f53a2",
+      "mode": 420
+    },
+    {
+      "path": "docs/report-tool-sources.json",
+      "sha256": "e146835685cb3eeaef5a101e3a766397b7cf4a2dde2e80a01d8671a12262b082",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S1-app-failure/after-1-20261202T180604Z-events.json",
+      "sha256": "32d336b8b54ed8343ba63044a1000d3e2fbf43c5fe7677ebfcdddc2189f2d603",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-1-20261202T180604Z-http.json",
+      "sha256": "d77fa7a885cb87c77e3df9c40f178d3b7ec58789825a04770840d8da900301ba",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-1-20261202T180604Z-nginx.json",
+      "sha256": "99d96f5b5b925c9de4ed76ed04348fa0c6f03032e1856090778fd56bff8183b3",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-1-20261202T180604Z-probes.json",
+      "sha256": "0e6c3de52e4bc14d00f1b5fa4653ac440c075afcb7948990a559ceb0c1c6e4ee",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-1-20261202T180604Z-resources.json",
+      "sha256": "ae735b7abd20d5fc2c8a46be06195f7ef20b9c7cc9e14c9c4551ec78c271aa26",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-2-20261202T180604Z-events.json",
+      "sha256": "e0b96be0bdb9908b170fb919460a2948d8fed10f02d54b47696785e82fd00ad3",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-2-20261202T180604Z-http.json",
+      "sha256": "32e7555ce75f0c036222545255ec1c77bac2e4ef754cb571d9170ff3cc0251ee",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-2-20261202T180604Z-nginx.json",
+      "sha256": "26361196ad25cd8bc8df2bcb50c228410e52cd276af6096769849c3f5d1dbf22",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-2-20261202T180604Z-probes.json",
+      "sha256": "35110605a3e72b1134f537d27d22b22970ec29017b37d937957dc24f18b82b50",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-2-20261202T180604Z-resources.json",
+      "sha256": "aae5e1a302e1c033c11fe3554bc3eee5bbff6e721f07cd3eb64f08745bc1c5ce",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/after-20261202T180604Z.json",
+      "sha256": "da382d6e66c87be3e1a1facaa73ebb0dbd8bda0270adc20cb450a4d259408e68",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-1-20261202T175901Z-events.json",
+      "sha256": "5f94fe7a4b1da5cc885cfa64db8f1b0a33f72f83b86956071882b871ab930a65",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-1-20261202T175901Z-http.json",
+      "sha256": "4f8068035af1a1d127b340557d529e3c55a927e6cf3da333a728ddea7f87f271",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-1-20261202T175901Z-nginx.json",
+      "sha256": "762a79ab4f238d4f58657d4c977d8b5863aac20970cf7693e962b2083d1d8fac",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-1-20261202T175901Z-probes.json",
+      "sha256": "9acb198f40547da8ba10cb07a46c81f104e6c83abe9c42c5bdcd07f1b8dc0484",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-1-20261202T175901Z-resources.json",
+      "sha256": "455e5b96862cfc6d8c8403ec8b410a11c6675b50679ee22c0f12cef0f1ebdb2c",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-2-20261202T175901Z-events.json",
+      "sha256": "c11262134fe37820bb7b7f3846f59dcf79038b0904587e507f29dd835d56e46e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-2-20261202T175901Z-http.json",
+      "sha256": "1751888ce9fba1222145f69912917e6d1cda3486793214e8876e4105df988ebe",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-2-20261202T175901Z-nginx.json",
+      "sha256": "1157e344f685c8df5cb4663e611b01b5373688d32416cfad6904990c22149612",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-2-20261202T175901Z-probes.json",
+      "sha256": "308d580e560c7f457e782082715b4cc8ab680c13b33194717461572192f930ce",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-2-20261202T175901Z-resources.json",
+      "sha256": "368b8b70d9d9b249cd0c881ce3388a1d6dc54b63c0a806afa2fe5d643ed79aba",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/before-20261202T175901Z.json",
+      "sha256": "0aeba8e0a60835e058291ff7bd3ac29ec07363561006cd3b14e77972a5e8128b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/final-audit.json",
+      "sha256": "738f2f5adff84a9fe6ebed2b93f26b3960eebdc903852bd722f945bb0113f9be",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/nginx-change-20261202T180552Z.json",
+      "sha256": "49857f1cbce2cde605828de22ae443d2645e4ecd770dc4cab77c97aa6182548b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S1-app-failure/summary.json",
+      "sha256": "c8b3856fe30c7d1d61f9373668c9be5ad8ad1d79b7ef3dcd90538eaed8f02a3b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-1-20261203T050037Z-http.json",
+      "sha256": "a78b2640b35673c5371d2095241a35e18190ba10f017c98ba29e67637cf66661",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-1-20261203T050037Z-k6-metrics.ndjson.gz",
+      "sha256": "402983d9f2b74ad261c3315568627d75029d00ca1e94881c75ce6cb2652670ad",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-1-20261203T050037Z-k6-summary.json",
+      "sha256": "5f65fd62ccbe6fa502cd92136b1cd440848b905123ee1e568ea906efb90ef721",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-1-20261203T050037Z-nginx.json",
+      "sha256": "1fee320cb2ec40d287679eff3d0e380c60460f971a675bb92a3f89dd5970cce1",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-1-20261203T050037Z-resources.json",
+      "sha256": "b32dca46b2fa3e2ca054202b07e74a970ec7422f8ee74346076bcf8d057df602",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-1-20261203T050037Z-safety-probes.json",
+      "sha256": "6c8aa77a6310849b76470eeefb885e90a9140c93df50ad57ede9c5c6e3ab81ac",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-2-20261203T050037Z-http.json",
+      "sha256": "46969847e7ce92deed6b01b300714e119d33ec626c090b4850f0805769cb0a4d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-2-20261203T050037Z-k6-metrics.ndjson.gz",
+      "sha256": "8a2a758704ee182bf91be24b34eeea6a5b8ae495fe05127682ffb34d0480861c",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-2-20261203T050037Z-k6-summary.json",
+      "sha256": "bb84b8fc4922ee0618650662050b2921ef02464745d0ab67abe55e3efa31ad14",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-2-20261203T050037Z-nginx.json",
+      "sha256": "ac1301dad114f6d842c6b48df58b91d07644028a30f6da87e11212bcc2f79a3a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-2-20261203T050037Z-resources.json",
+      "sha256": "87b1b86170986e8b6a9b86dff7712428446bafda999848251d55e5d3dc223dea",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-2-20261203T050037Z-safety-probes.json",
+      "sha256": "64d6610ab694087bff8d89dd44abb524dca6e67a4db01c7a7e4d9f473129cf49",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-5-20261203T050037Z.json",
+      "sha256": "bcee9e19111be17821ccb3f16fb0475fbe3c79ee1a246c5f382d536714023cc6",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-1-20261203T053930Z-http.json",
+      "sha256": "d89fd03653f3b670e245483d3110d155df26289848e3f18f123506b3b415f953",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-1-20261203T053930Z-k6-metrics.ndjson.gz",
+      "sha256": "33be55c281511497bb29f684abbb43161ecef970a959ad4623a11ec69d5905ea",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-1-20261203T053930Z-k6-summary.json",
+      "sha256": "438d4fff0746a6fc28e4262e7d505089efe5416f15464cf9ce24cad72f673430",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-1-20261203T053930Z-nginx.json",
+      "sha256": "95a5f4d4cc1e0a0310a45f891b838f13b3c1c3628f615398935889ea52b3583d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-1-20261203T053930Z-resources.json",
+      "sha256": "a58a9e0a3e4a0af7c61705f9d2d80816710178b9f20d61ee5b218842a2baf7db",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-1-20261203T053930Z-safety-probes.json",
+      "sha256": "8a3d7cb6c283596954faa2ac1308f37d84c823b12b2ea94ec0e66b70dee4ecfc",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-2-20261203T053930Z-http.json",
+      "sha256": "9a33aca127d1be7765bc3c02d7b1df86105c31d5e66ed4213a3c215aac8fcc50",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-2-20261203T053930Z-k6-metrics.ndjson.gz",
+      "sha256": "9261d009606349954e2ea4ec4b34ae81028059b9f57de5f27e1f156fde0eb389",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-2-20261203T053930Z-k6-summary.json",
+      "sha256": "a8d88a96d75b859af0e6f13ebaf563d0252fa86479ebd397fc3739525fd4fb82",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-2-20261203T053930Z-nginx.json",
+      "sha256": "889aecd5ae8d368c1192f73f5e1cdd6900838ef2f19035ac148547ce0e35dc3c",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-2-20261203T053930Z-resources.json",
+      "sha256": "41481cfa75bdc83de97e35fc8f37e107fe7511e27df71a58e7b53934dd67ab2d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-2-20261203T053930Z-safety-probes.json",
+      "sha256": "d19ac2f92a7d33e8a964e13b5a00e155072784c7d65fde79009c7dc7c418187a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-50-20261203T053930Z.json",
+      "sha256": "a964c4b75a3f66e232d5dd6fa26f28a135d4e2c8eaa44799739e0400a20e27e5",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/after-query-diagnostics.json",
+      "sha256": "14c82d5d6f671a8731b078c1eb5d92392df9d7292a773dac371d270bf4171908",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/app-rollout-20261203T045915Z.json",
+      "sha256": "f683b965b827acde66e2acbaf364d8e0d4fa21684e70bb144876b7953d23b93c",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/backend-verification.json",
+      "sha256": "89d230374f3de66b308a8131776acfa54e3616b92299974f1a31879ce831b6b8",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-1-20261203T043731Z-http.json",
+      "sha256": "dfac78f5bb7aa02cb77c69c991923722a9f78f7eb4633c13a50572a60d23bbe0",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-1-20261203T043731Z-k6-metrics.ndjson.gz",
+      "sha256": "8ddfe88c6c41a7cf7b94d8c32982c7c1cd9aa9fa03ccdf9c79d8779facd1112d",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-1-20261203T043731Z-k6-summary.json",
+      "sha256": "af3df739439222ee822c0ed2a60030fe86cc4d0f1dd517393316a18797c7e3b7",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-1-20261203T043731Z-nginx.json",
+      "sha256": "42606c13167846b70a1c67cd8246a5ceccd8e88d7faddb6b0938eabc88aa5d4e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-1-20261203T043731Z-resources.json",
+      "sha256": "5a3354c63201d46f9c5aca69d66a1173f9bae9582434f364f101d61e4b88c700",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-1-20261203T043731Z-safety-probes.json",
+      "sha256": "e0f0418c187cb6a419aa4cd81162a5ebe82a05c3f029d9a8284cc12f33be6972",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-2-20261203T043731Z-http.json",
+      "sha256": "46c741b87cdeb34d07233fdb3e36e6bddce262475c8d81c699090733f6138943",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-2-20261203T043731Z-k6-metrics.ndjson.gz",
+      "sha256": "44fc82efa1980705d9e5b3881e9a6c07d0b21f72429fb2db6e9f8c19c2a9f35e",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-2-20261203T043731Z-k6-summary.json",
+      "sha256": "ad97495128d1f276051ea0095bbbd8b849fb2ec720fd96cbfbfdd48f755fc46e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-2-20261203T043731Z-nginx.json",
+      "sha256": "30569b3043530d6fc526a4d70f2cd1d0f038abaac693cf909886419a56c303f3",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-2-20261203T043731Z-resources.json",
+      "sha256": "cceb57be1cfdbb67dd5209b9e7080e913692211c29c86785affa6b27566c78fd",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-2-20261203T043731Z-safety-probes.json",
+      "sha256": "ea00b067399f504323f4304050bb2c6a86f947e993a6e9bc068b3fd11acf2494",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-5-20261203T043731Z.json",
+      "sha256": "2bd4f7a5f862270da2debf914cb654c59f0d5d3940390beb1a01c19af4e5066f",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-1-20261203T044551Z-http.json",
+      "sha256": "a3cbfb356db6946fe254d70989d6f94a6845f4183e5a1a00850f86f9097dafd5",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-1-20261203T044551Z-k6-metrics.ndjson.gz",
+      "sha256": "df3a07b511f6b88204d976e8f9ffaef2b08fca06839ab82d1b3280587c79a77d",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-1-20261203T044551Z-k6-summary.json",
+      "sha256": "d37b7652bf7516f657d6a4dc19e7e2b1f47c20eb669e84762ddac34b6131d63f",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-1-20261203T044551Z-nginx.json",
+      "sha256": "fc32dbf1d7723a2c028292a55f58aa55c19427226acaec52d6aa82723daebc3f",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-1-20261203T044551Z-resources.json",
+      "sha256": "b2f6bde96437ff71251548074a3301e614955505376b175bad4559cab42d9269",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-1-20261203T044551Z-safety-probes.json",
+      "sha256": "b460388c7358ea088097f882bbf946ecafbb777a3c283c919cc5a2db40108e3a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-2-20261203T044551Z-http.json",
+      "sha256": "5d5b564aa620824302d65f1349a6b10a26e2e97b3309d62077363508fab18910",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-2-20261203T044551Z-k6-metrics.ndjson.gz",
+      "sha256": "cc5e32a1b9c2d6a43112ee8d24d0494f28457636e55f6c3d758a47108b236390",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-2-20261203T044551Z-k6-summary.json",
+      "sha256": "ed0a20db46674b7495c90cf0e1da1986aa43988791f4ed256f081def2210b54a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-2-20261203T044551Z-nginx.json",
+      "sha256": "4d649afa9adf1195761943b6204471bca77d0b7474f0db1fa5c0676455ad436f",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-2-20261203T044551Z-resources.json",
+      "sha256": "793fb3cab0d60fb607865dd2af2351bedb236794382c135880d33c2978595d19",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-2-20261203T044551Z-safety-probes.json",
+      "sha256": "09b434b55d1c610651520a36f50fb8b6bf9c5392e8cdd7edf40b53ccb1ecc501",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-50-20261203T044551Z.json",
+      "sha256": "d010a4378e989a1bd189b6b4c2b85462bb260c580871151b88b61b796da6717a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/before-query-diagnostics.json",
+      "sha256": "6090f9a3e5e35b9583242e80d0327f6ba9ba394d2d972830f67924a03b8bdf85",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/capacity-verification.json",
+      "sha256": "c4f180d309f3c4441518e014f8dd0f98f46c684a743faa3a66b21dedf2e45017",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/driver-observations.ndjson",
+      "sha256": "3db034a6913bd44322f2e99fb0a4d28f7c84d43c4aee0487259d0f0a7f9b4ecc",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/final-audit.json",
+      "sha256": "f8305eae426b7e791e535ee43013c1e050b55f51464aae7e6c9f86021779ebda",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/instrumentation-error.json",
+      "sha256": "02ea22c9b7bb292d2f24997ae03b9c1f4b0644c16a72968aeaef941b6fd50511",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/interrupted-20261203T050833Z-http.json",
+      "sha256": "6980ee61ee3442921d352a7649aea018ef2cbbf275800ad1be2b768e5ad13945",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/interrupted-20261203T050833Z-k6-log.txt",
+      "sha256": "fd75314ed9e3c609cc9888b0df70368d145f41dda8ba715144164905fbc06833",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/interrupted-20261203T050833Z-k6-metrics.ndjson.gz",
+      "sha256": "951363edb2fe4f35b278eacdf2991b58c16332fff77956cf408909679bfe5247",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/interrupted-20261203T050833Z-k6-summary.json",
+      "sha256": "a9deb2ec83811e650e0b10bff0eb2549c0815e82c8b4bc53508e130ff7d00d22",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/interrupted-20261203T050833Z-late-key-lookups.json",
+      "sha256": "731f2419181b57b126fe4bd430eef0e393917949bec1e632806a210b36ba5e27",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/interrupted-20261203T050833Z-nginx.json",
+      "sha256": "d0efe005bb150e59ed403b7525dd5f9f60448b5aa3267a76cbbd81a8a0a35fd2",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/interrupted-20261203T050833Z-profile.json",
+      "sha256": "96fed3fc35fed01bb20758ec3d370928ecbe30648f21c32f3ed936c24c83b578",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/interruption.json",
+      "sha256": "b52d39b8b804c0b22ca89c9f0fbaef77a884fb94a2199a9127650a48cab2fbf6",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/metrics-archives.json",
+      "sha256": "cd0fbfb6bfdae713dcfbd02b37921643fca15c388990759d4150b82eee45ed1b",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/preflight.json",
+      "sha256": "f8ea83145b4710d5f29602125504435545060712563604a43a29906637f1b594",
+      "mode": 384
+    },
+    {
+      "path": "evidence/S2-traffic-growth/summary.json",
+      "sha256": "d58a322c75fed5a8e350722ecf321f5a01b83bcdb54f617c3b136b81e60e4a84",
+      "mode": 420
+    },
+    {
+      "path": "evidence/S2-traffic-growth/terraform-capacity-plans.json",
+      "sha256": "4b7d03622c26782d8d487d11041de33b604424f54c95cffa8137bb71e441549a",
+      "mode": 420
+    },
+    {
+      "path": "evidence/backup-restore/drill-20261202T173435Z-failed-20261202T174341Z.json",
+      "sha256": "1aaffd023d29665a5bc23b52ac089bd55608bed1c2a8defd520b320c3053a14c",
+      "mode": 384
+    },
+    {
+      "path": "evidence/backup-restore/drill-20261202T173435Z.json",
+      "sha256": "a61a0a1070691503104bcf271088f71c0b617a06d85066fceb23bd38d3a68fd5",
+      "mode": 384
+    },
+    {
+      "path": "evidence/backup-restore/final-audit-20261202T173435Z.json",
+      "sha256": "601fba87934ec46ad573b7469e6c4d6d6331bffa9472cf9da8bb1bd381703989",
+      "mode": 384
+    },
+    {
+      "path": "evidence/backup-restore/scheduled-final-audit-20261203T082344Z.json",
+      "sha256": "57baec9cd3503019bcbd5bec4813f1e6e34277c6dd607a55e69eba12ef78ff3b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/backup-restore/scheduled-install-20261203T081419Z.json",
+      "sha256": "96b48de04a153b6cfeb119b3fb917de27eb34699bc27b34c8a4e21cebcafed69",
+      "mode": 384
+    },
+    {
+      "path": "evidence/backup-restore/scheduled-verification-20261203T081629Z.json",
+      "sha256": "ec981943c127a333e3e68b4e9831ef8db376553a764733c5a8a3f2717c20eaa1",
+      "mode": 384
+    },
+    {
+      "path": "evidence/cost/aws-prices.json",
+      "sha256": "44ee0d779c2f8b4ed962a2d2d04d50b56543053ecf065309686535384aeb25e4",
+      "mode": 420
+    },
+    {
+      "path": "evidence/cost/estimates.json",
+      "sha256": "b6329b7b2ed5fdfeeaf54c83fc0511df0f939f48529e58645a066faf85fea704",
+      "mode": 420
+    },
+    {
+      "path": "evidence/cost/solid-resources.json",
+      "sha256": "05422dd1d992d19c30f9530ef12c8e099f2bf9656b240b199ef2d42977d2ceb1",
+      "mode": 384
+    },
+    {
+      "path": "evidence/cost/verification.json",
+      "sha256": "8887e7129d4b9879627d1dcde0c4cdedbb1a6c9e5512ca0a11c6b2c42843920c",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/app-deployment-20261202T151006Z.json",
+      "sha256": "c50c92e15fdc2e03d508095500ef176eb68fb2cbb81c45e3a1aa7f6db74b090b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/functional/app-startup-app-01-20261202T150726Z.txt",
+      "sha256": "64a523ad3e10a7d52ae88ee2e069a0d1361d49700caf9fc10e2fe9325df4678e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/functional/app-startup-app-02-20261202T150726Z.txt",
+      "sha256": "57384307376279a676a7d58fd2ac49fb50d04f3939eefc9ce61caf48b4d6f34e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/functional/cloud-browser-20261202T152716Z.json",
+      "sha256": "8abbf7891a62d16d705498be0975eb9c993f0fa05c711ea1a6883b4f18038079",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-browser-20261202T160633Z.json",
+      "sha256": "22207d2270f7d53400daba62c4e43e5e1fbac95954caae80a6e6e492a3d2011a",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-browser-failed-20261202T160559Z.json",
+      "sha256": "d44dfdddbb313f2b4f997886343aeb9a734246a76a3a242b56b86593d627137c",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-dashboard-1280-20261202T152716Z.png",
+      "sha256": "a93fc22ed4a8a04254e745696f7a2826b0d818b2e8b35f41d75d5c8663ae6f8a",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-dashboard-1280-20261202T160633Z.png",
+      "sha256": "148b2fd93dd1f15c30843c10efa091a3c47777306c88e649a329ba08f3f4ddc4",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-dashboard-1440-20261202T152716Z.png",
+      "sha256": "caac91636b486116eb396872580f7f7bd1343b057677b099a900a90aa6198200",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-dashboard-1440-20261202T160633Z.png",
+      "sha256": "bc1c8514bc1561c470220b77120672e56f8862c6c06f649045cbeb6bce304df2",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-dashboard-390-20261202T152716Z.png",
+      "sha256": "0ce3f1109deb21d54edc4f199be1974d416be10c96387f1d3f91ed3985b3ff42",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-dashboard-390-20261202T160633Z.png",
+      "sha256": "2f50b904448ed357f1f6dee093b9625cf31dac2c512d56bfa87b39fb72042765",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-entry-proxy-1440-20261202T160633Z.png",
+      "sha256": "2892fbf5f2357ef17b9f75596e6482debb2a811e02407c21e479a87317d67390",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-entry-proxy-390-20261202T160633Z.png",
+      "sha256": "4d035c9daad317f182f120ef267df39be415355df0812951e66ddf927f509368",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-rollback-flow-20261202T152716Z.png",
+      "sha256": "10ff46f4649f6dd37e1d0905631f6f777007bf5f1d199dbc8fe929a49ee319ba",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/cloud-web-verification-20261202T152915Z.json",
+      "sha256": "6414307a277c7f2aef50f0c525a455299e81b56f15bed63d076d85bd18b0ed0d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/functional/docker-smoke-20261202.json",
+      "sha256": "a25d3e7d60dab371ee1ca47250fc47c88ca0617d707a7c8f1e712a6edfb8726d",
+      "mode": 420
+    },
+    {
+      "path": "evidence/functional/entry-proxy-deployment-20261202T160549Z.json",
+      "sha256": "ec4e29af3eb4a27061d20b8db80e52d331f19e9cd8d8dc7ad11b426115313995",
+      "mode": 384
+    },
+    {
+      "path": "evidence/functional/entry-proxy-verification-20261202T160633Z.json",
+      "sha256": "9eb48893f4b84a28f6676e83eddb7a06f18f7991912a7049c3b9eb1c0765209a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/functional/frontend-uuid-fix-20261202T153002Z.json",
+      "sha256": "4bd72508288a27321c93fa9210c32cd11f62dff96efda336d558b54e76c0ae30",
+      "mode": 420
+    },
+    {
+      "path": "evidence/report/package-permission-fix.json",
+      "sha256": "5949d780920d27cb994a38c4bb90fcd1495f8b865140801b0bb5f1c1f53e75d8",
+      "mode": 420
+    },
+    {
+      "path": "evidence/report/report-verification.json",
+      "sha256": "f236b25139f9b6eb5a9f82fd20aa9df9e343546178da4fa95f0f622b4f6555ae",
+      "mode": 420
+    },
+    {
+      "path": "evidence/report/visual-review.json",
+      "sha256": "9b0f4438d737a9249946a970f435f3ad559230e594087f397c4c9a27d8555057",
+      "mode": 420
+    },
+    {
+      "path": "evidence/security/db-migration-20261202T145328Z.txt",
+      "sha256": "d2b7071f8ea908672234b31f355c41e9b8c387250ada129f47431baa841f416b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/security/db-setup-20261202T145529Z.json",
+      "sha256": "672be5ea09323b2b57b0dd8ba6c4e65ea61a5fcd199eebe487bd7cb2dfbbd2bf",
+      "mode": 384
+    },
+    {
+      "path": "evidence/security/ssh-auth-20261202.json",
+      "sha256": "656c95f34b19ac2004621586f85292effcf08d13244b5ff7a1eca9d924645682",
+      "mode": 420
+    },
+    {
+      "path": "evidence/security/ssh-recovery-app-01-20261202T120938Z.json",
+      "sha256": "a06545137fa2f122297101007d3d95d92ba8696b263b12e7f8db5fb4592c0248",
+      "mode": 384
+    },
+    {
+      "path": "evidence/security/ssh-recovery-app-02-20261202T121303Z.json",
+      "sha256": "202f5d85143e930b6c52c86f66ac71f295cb3f5ef73d17d1dd411fa00d0de861",
+      "mode": 384
+    },
+    {
+      "path": "evidence/security/ssh-recovery-db-01-20261202T121529Z.json",
+      "sha256": "6414bae94dfb4862eca5897feb63a3628ec5a435ab21e5adfb787b5a59fdefeb",
+      "mode": 384
+    },
+    {
+      "path": "evidence/security/tflint-20261202.json",
+      "sha256": "d9a28b5ff72ccd5349e0162577f4d50cb4d7ced51b512ee8943ae7c056429caf",
+      "mode": 420
+    },
+    {
+      "path": "evidence/security/tflint-rebuild.json",
+      "sha256": "eb0c9cd9ebc8cea0750088a7780d57e38d0340be03492abf96fd262edc821b6a",
+      "mode": 420
+    },
+    {
+      "path": "evidence/security/tflint-s1.json",
+      "sha256": "eb0c9cd9ebc8cea0750088a7780d57e38d0340be03492abf96fd262edc821b6a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/security/tflint-s2.json",
+      "sha256": "753a3cba000cf25cb710a3dead0f0d3a666c0b47c643c0b7a90cfc0aba8e823a",
+      "mode": 420
+    },
+    {
+      "path": "evidence/security/tflint-ssh-recovery-20261202T122356Z.json",
+      "sha256": "ea5d71276c4dbbd24b9d0f25351aec3f819e067628ea07523ed1b6b2a037d7c8",
+      "mode": 420
+    },
+    {
+      "path": "evidence/security/tflint-ssh-recovery-20261202T122530Z.json",
+      "sha256": "7c3e0d51047de183fb44a24a24aea6637a66d2574f34e374a3f61144291ea98f",
+      "mode": 420
+    },
+    {
+      "path": "evidence/security/vm-network-20261202T124954Z.json",
+      "sha256": "dee55da88cc5cedf2f7029841f944765d0b89d94c50afe6b3f497f3e5561e071",
+      "mode": 420
+    },
+    {
+      "path": "evidence/security/vm-setup-20261202T125102Z.json",
+      "sha256": "6c97ca16b4efe15fc7ed87adb448df5b31bd1c8e7ac17545b45d26644d1c4565",
+      "mode": 384
+    },
+    {
+      "path": "evidence/security/web-ssh-recovery-20261202T114914Z.json",
+      "sha256": "33663bc6f231d377318823898674055f832cfcab0c1a2abd4e400bc7e00ef0f4",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/all-vms-ssh-recovery-20261202T121849Z.json",
+      "sha256": "145433f398f579e5a55cecb5a5af845d18ba288b063a372781676053015ec19d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/apply-20261202T111132Z.txt",
+      "sha256": "fdbb458e37bbff9869ed381517f7c0b60829009d27e62b3f21edc08d78b51457",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/apply-ssh-recovery-app-01-20261202T120938Z.txt",
+      "sha256": "1d80e91628c428e6e60ce35bbb4b2f7b62dfecb59068eabf1d653899e0f1067e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/apply-ssh-recovery-app-02-20261202T121303Z.txt",
+      "sha256": "7a1e17b22ecb79f86083a9d971defd2c121b5a9cf1dbb3e1554346b819876388",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/apply-ssh-recovery-db-01-20261202T121529Z.txt",
+      "sha256": "bf0d0ddf17fc785f3926302eebb9faa081813c405dba8771592fd9fee445fdfc",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/apply-web-ssh-create-20261202T114624Z.txt",
+      "sha256": "b0eb483d4552f9b0b83e3ecc902dc071d9b79b987221286eed31b92f4742cb6a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/apply-web-ssh-recovery-20261202T114303Z.txt",
+      "sha256": "5e07084d1050f5358b533637558a8fd3bcdc6afb5548ecf55f81312ac2f99b54",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/cleanup-retired-app-01-20261202T121102Z.json",
+      "sha256": "0f3c5a3887dc9d1e7e29d73a5e86601d8cf6c9912bbb2dddf36974196f0d6e69",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/cleanup-retired-app-01-20261202T121147Z.json",
+      "sha256": "767c99e8e7ac926e56b4ae5a283832a970c87e2f25e6f80cb3db47f8ac6afe11",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/cleanup-retired-app-02-20261202T121425Z.json",
+      "sha256": "3202cbbf61a65612051679241ce6c83768267ea1737a18f1c2565c220a793392",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/cleanup-retired-db-01-20261202T121700Z.json",
+      "sha256": "c0de61ec60a19d4848b4983b6a55466803587b7dba05a342204daf462dce95d1",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/cleanup-retired-web-01-20261202T120654Z.json",
+      "sha256": "ba0d8cfea16a58881e5ffc60cc376f2d687adfc11066210600eb19ac7883c73f",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/fmt-20261202T074726Z.txt",
+      "sha256": "c0fd27d0d0c141b8fae0506593571b65f6e9021e15b81ec6b9cb3408d988da9b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/fmt-20261202T110147Z.txt",
+      "sha256": "e04aabaf8f2e73b2fb27db86417314871fdfc3be8761a43857a3698fcb2d289d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/fmt-20261202T180054Z.txt",
+      "sha256": "b640156afbf9619b5f3cf1bc94ae70a3157d1ad5863e17d6bbf9ba632e617431",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/fmt-20261203T065007Z.txt",
+      "sha256": "af4cba6973b2b2c65cabb52c44a6f27422ba4bd03067bd4340f4759395d03c4f",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/fmt-20261203T073858Z.txt",
+      "sha256": "594cef6de63dd948f225a998822b63bab5983a90342b36fc10c7cefe29a1ca20",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-20261202T074727Z.txt",
+      "sha256": "3e6ef8448bd59710e3f19854f6c4cb445aae8b2f6a70aca9cafb22544bdb6a74",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-20261202T110112Z.txt",
+      "sha256": "95c50d39138fcf695d3e0badf02d9ac142303bf8b1d2157f5a5ad72f4ed7d059",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-20261202T115052Z.txt",
+      "sha256": "224a39981d3f0ee9a78a1763c1713410509d5e0656134750eb9355470cca0d48",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-20261202T121801Z.txt",
+      "sha256": "d3e684cfcb2b2afdafd70710da9e9171de17c218eee18c1704835c6ebc4fbb9d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-20261202T181220Z.txt",
+      "sha256": "0de2ede904a935f1d8eca5651608486758c55766594d29f4fae06f452bd3c387",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-20261203T065009Z.txt",
+      "sha256": "5d72818222fe4f5a5d5697a3fa86d6017467a44999d58a3b7cea5bccafb2e408",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-20261203T072201Z.txt",
+      "sha256": "b27046e557443421636034151e128ed638ab87db695b361dc68d3c922978a065",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-20261203T074151Z.txt",
+      "sha256": "84563443d856ce7b1ec16e6a3f29c8b239f02d12f3fe4a3b482a47de1f8f1185",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-destroy-guard-20261202T180844Z.txt",
+      "sha256": "a07355fb9646d6b02ef4acb784c8f054724ee22ca36fa51fb0b8059145ad02d2",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-s2-app-scale-20261203T065009Z.txt",
+      "sha256": "054a3cfc10707d290846eb43ab49e61961c87137b1c29fedceae05cb4abe0afd",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-ssh-recovery-app-01-20261202T120921Z.txt",
+      "sha256": "c386c93e5a829848abb31a590d023a1c25a138bc3d47b2d673d68ab2dec6add1",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-ssh-recovery-app-02-20261202T121244Z.txt",
+      "sha256": "cd8b7c4fff0bc3100597db618fab4dba4bd50e508dc88e98172b8bc42c00b062",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-ssh-recovery-db-01-20261202T121516Z.txt",
+      "sha256": "6188e327cbd067d85b680f82ce5ca9118b7c6e54112a97585f08fbdaab11788c",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-web-ssh-recovery-20261202T113719Z.txt",
+      "sha256": "ddc4ec8473e159b7e45e1ab94bc08028f20c9f6be647c0a815bedc39d095ed5b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/plan-web-ssh-recovery-20261202T114502Z.txt",
+      "sha256": "4d271bde65cbd481764b8c27218b47b3564a922be563b13aa41a5a01d6800c13",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/post-apply-plan-20261202T111329Z.txt",
+      "sha256": "146eb58aa42cd47d24bbf92bb02a42fb09b0f75ab8883cc2a696dcdf6b4a4fff",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-apply-create-20261203T073557Z.txt",
+      "sha256": "600f12202e9a686203854538661e15c64da910e8f8fe49acb60bda210d38a753",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-apply-destroy-20261203T073036Z.txt",
+      "sha256": "b56501f58933e0be51790986f96ae9afe25c07993806085ef469c2342412895a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-cleanup-app-01-20261203T073258Z.json",
+      "sha256": "aabfea70fbb06c20394829e6476ee5a78f7fd3ae4cf2e0fec316f75797c12db4",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-cleanup-app-02-20261203T073303Z.json",
+      "sha256": "c7a2e2305c2240063bf9151c52701cbbb4a874674633a0ead47a8301646d2458",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-cleanup-db-01-20261203T072109Z.json",
+      "sha256": "bd97972d03bab9bae0ce46e7663d45d36da9415b916004a0ebdaf2bc2c558175",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-cleanup-db-01-20261203T073306Z.json",
+      "sha256": "1968b92c6dd82376f98206606178449e2a8f09f994f76348004e570b8f88f6c2",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-cleanup-web-01-20261203T073255Z.json",
+      "sha256": "6aa00dbe002becf51fff01970d2baa5dac027580067fa10e12c29a448e26a8c5",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-complete-20261203T075350Z.json",
+      "sha256": "d863fbed4e53cd88631f96e6c6f7d33f3034e4a4aec7760891d51bc7a23dcce1",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-apps-all-20261203T074603Z.json",
+      "sha256": "6d72b42bd21e20a227aa9fc30a7ca4e202423d9a8f81f44e5a656b01c509d478",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-apps-all-20261203T074801Z.json",
+      "sha256": "7650380982bf3e2fc20dba5b1a5ffb47eeceb66eba97956e99da2c14aa7ce619",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-db-all-20261203T074322Z.json",
+      "sha256": "5e8b47bd3c69b3d1b61df3cb86afd4fb8d2690b98f2b48c4a8cce060d091ea08",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-prepare-app-01-20261203T074004Z.json",
+      "sha256": "19df5e91dc573c6fb9ce2dc71a28f9ffdaff0b86160489a7b855ff9a91c4be94",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-prepare-app-02-20261203T074058Z.json",
+      "sha256": "6a061372f6fb27b176f6be6c6a2483c1a13449cba17b222c636a3f12c8e1179c",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-prepare-db-01-20261203T074150Z.json",
+      "sha256": "b84c843dae65909551f5f010be0b91e951f94a21ed15e62c6f5ba23c250f18a0",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-prepare-web-01-20261203T073915Z.json",
+      "sha256": "f25a148456eda900306c9978e5c57d80e3b172ce0dc441e0b4312e17c1698a13",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-restore-all-20261203T074412Z.json",
+      "sha256": "26c8c23c953eedd6723994d62f25913b36de1ee4625782856b0eed1eb112b899",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-deploy-web-all-20261203T075153Z.json",
+      "sha256": "0eb9aedb0eac193501d94843e6dc28b12103b11b692b1a58163cca5a674e3db5",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-final-audit-20261203T072453Z.json",
+      "sha256": "30f536cc3682cc700fe401e87ae16962141a1d313525ac8932ff6b7116e3d275",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-plan-create-20261203T073456Z.txt",
+      "sha256": "68a59cbda24cf8148ad83a770bfc95f071dbc35160830bfac9a0b95b1c0fac1e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-plan-destroy-20261203T073001Z.txt",
+      "sha256": "f6c3d501de5d396074429a43e3140c96289e2fc55cd2cbc8dcdb14a788093783",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-preparation-20261203T070629Z.json",
+      "sha256": "3c3f0c4ce4745301b270b318f9d251c3a3dab679b8adec90ebb121f821ab53a4",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-preparation-20261203T070652Z.json",
+      "sha256": "ce56c7fbd2aff36f295c0a73952951fc1fdcb300c10f16d7db92448a7f7f7a16",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-preparation-20261203T070737Z.json",
+      "sha256": "82cdd524e86f7981bd489095e8ff35db0cd1ab8308b4e6cace00a50d02dc2494",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-preparation-20261203T072911Z.json",
+      "sha256": "353512904671724c6a0ac8b3cb73347020efa46048ca3b4ba3e58af13f43e5f6",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-primary-rehearsal-20261203T071439Z.json",
+      "sha256": "024d71952d38ebe80c8dd50f4a041cdf2301e1bdae0a31dd1eccf82248c527e4",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-progress-20261203T072905Z-freeze-backup.json",
+      "sha256": "ce87cd39ac71ff49d190c617dde8f65a64c88f5c3d542739175beefeb6d35c72",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-progress-20261203T073001Z-plan-destroy.json",
+      "sha256": "2f343efd9c3ca8917c3f38bdeb803bc5d0821bbd1d712fbb6e1d27e26cf4e06b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-progress-20261203T073036Z-apply-destroy.json",
+      "sha256": "b2dd3482ca023bb030911b20cfcbc15640c84bf136fb13f054102a1e9c6ae125",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-progress-20261203T073456Z-plan-create.json",
+      "sha256": "d21e1fbf8e685250f82c8b53e3c7683d720d4c15a8dc9740de17cfd6e885d516",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-progress-20261203T073557Z-apply-create.json",
+      "sha256": "201d392ca7baf99a8620b0e45497ec29437f6d1f7218e78bc1f3dd4a054516d2",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-progress-20261203T073835Z-ssh.json",
+      "sha256": "d2b2a0a9637c140f83d78e3462e0105c598dadc90ed882ab153ed1d358b4e89a",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-review-20261203T071248Z.json",
+      "sha256": "e003d3e0cb9aadcb4c141dc5be8b3f930f455edf2d459738d6405b1ef7eb73dd",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-review-create-20261203T071248Z.txt",
+      "sha256": "6d768f9bd6dc68a85d679517319c4ad54e51dc138d6ba73ef4546c49a3b8104b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-review-destroy-20261203T071248Z.txt",
+      "sha256": "8fbdc4bbd95117784af8bd0b38e165ba6f059c04fd95f5359f85c0384f51809b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/rebuild-service-verification-20261203T075314Z.json",
+      "sha256": "f22c8b103ec4902f13115e7cdc3210c79a10c203d6ae4c63e423799647844b68",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/validate-20261202T074726Z.txt",
+      "sha256": "e5f889f01ae67050702b4302fdbe84bb21f6039cac6f4b3d9592c8bdda7afa4e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/validate-20261202T110148Z.txt",
+      "sha256": "445932b5de6d3f80818358e5d8aaba3efe90a35e54a3cd57e0dc00ed0391b31d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/validate-20261202T113715Z.txt",
+      "sha256": "da27aef89e8456b87558f4e3e5698551c6a26d10d7f6ffffcd65e57f2efec429",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/validate-20261202T114709Z.txt",
+      "sha256": "285a871fb7adbabe1575a40217d6a82f4b4c71cbf8eba4e016da85662d622b92",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/validate-20261202T120918Z.txt",
+      "sha256": "d35d46d840448d9814b95181b39fa19ea04cf834d5b08186e965915a078a28f6",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/validate-20261202T180055Z.txt",
+      "sha256": "097450a13946c808b35842cef551bb0c854687e7edf4f602b27dd40dca9b518d",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/validate-20261203T065008Z.txt",
+      "sha256": "7c3382b5979769a806c0c8f59d15fccb085e96611bd9c91a6972eb47b7342d2e",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/validate-20261203T074150Z.txt",
+      "sha256": "13b3515ad7a6bf0b854f7ddacab211b07f8b47c73fb5b1b3f509858c16f635c6",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/vm-verification-20261202T111329Z.json",
+      "sha256": "97e0fdf3a01c603adc4820f9271269163a00aa45efcf51baa47c8c96b24e040b",
+      "mode": 384
+    },
+    {
+      "path": "evidence/terraform/web-recovery-status-20261202T115055Z.json",
+      "sha256": "edaedf48e80ff7d0c88e4238e57d04d573265638ae8e47f16f7bc98172f26ca0",
+      "mode": 420
+    },
+    {
+      "path": "scenarios/S1-app-failure/README.md",
+      "sha256": "39a2919100c9a431e2faa8f0c68a8fc878e11715df134da5bf35d4358419d5ac",
+      "mode": 420
+    },
+    {
+      "path": "scenarios/S2-traffic-growth/README.md",
+      "sha256": "710911ed28151a6b6535502792110f12d70188dc3f366bda5bbd3ec9fe5d1e44",
+      "mode": 420
+    },
+    {
+      "path": "scripts/audit-submission.py",
+      "sha256": "07b761b01660ae2a4e76ac965839e81a28f90a6727d53ad681070949edc56ab9",
+      "mode": 420
+    },
+    {
+      "path": "scripts/backup-db.sh",
+      "sha256": "747499ff5dd7b3995673564b3080840f60d7e01aa41c5c193085eb3ee91705b3",
+      "mode": 420
+    },
+    {
+      "path": "scripts/build.sh",
+      "sha256": "10aba10b218b2bacadc8b1fc62136222234213c61e981022fe50d319ab991929",
+      "mode": 420
+    },
+    {
+      "path": "scripts/cleanup-rebuild-vm.py",
+      "sha256": "bd7e6cafc057a9065be33133270b3852ebfeab8053cc2d2e7a7422824717a2b7",
+      "mode": 420
+    },
+    {
+      "path": "scripts/cleanup-retired-vm.py",
+      "sha256": "f402dc937d18722abd56086fe4fd31c658c88b2579fe3c503c9c91ce8c339b2b",
+      "mode": 420
+    },
+    {
+      "path": "scripts/cloudstack-power.py",
+      "sha256": "41e6e4bcaa34bf1ecb601b9698ead26453ff5e0a11e5d52c4e204b9b18f4d9a6",
+      "mode": 420
+    },
+    {
+      "path": "scripts/compose-smoke.py",
+      "sha256": "fe6753e1e8467972276499c8b885ea7600b6f53f21fe5c859edd69ddfbd7c9f3",
+      "mode": 420
+    },
+    {
+      "path": "scripts/db-recovery.py",
+      "sha256": "66b0201a91be85d51e7cf66b539fe3edb4e81fadf4d6f41b26ca50da01a8998c",
+      "mode": 420
+    },
+    {
+      "path": "scripts/deploy-app.sh",
+      "sha256": "3f8d48ed2d65dafd7c96a5cd138b7f8adebab7c9c095a1d304bd47cee6e16b33",
+      "mode": 420
+    },
+    {
+      "path": "scripts/deploy-web.sh",
+      "sha256": "58e0814f2f2a2829b591e3da98fada52a1a3e9e2c05d991e289e421df32a68f8",
+      "mode": 420
+    },
+    {
+      "path": "scripts/estimate-cost.py",
+      "sha256": "51e4c77ca91803fee90f21e5961163d414252cb46aabf816d7f5c83551df2842",
+      "mode": 420
+    },
+    {
+      "path": "scripts/install-backup-schedule.py",
+      "sha256": "40b68f476df28a8a55adb88881d6b32b9d43660dd21164036c2a27ff530aff20",
+      "mode": 420
+    },
+    {
+      "path": "scripts/install-k6.py",
+      "sha256": "992ad94873a930dfb6039e4b8d0fd5a4523a8342ed7c29039fb72c26b79630de",
+      "mode": 420
+    },
+    {
+      "path": "scripts/ocr-evidence.swift",
+      "sha256": "20174c3999e4a001a3c1595497a802d8eca8eb3cbac0b2c3ab31ab0424e2dab9",
+      "mode": 420
+    },
+    {
+      "path": "scripts/package-submission.py",
+      "sha256": "01f1b3421164b547bc09d64058104d3e32d3d54c4137aa3794d9523c13b8f520",
+      "mode": 420
+    },
+    {
+      "path": "scripts/plan-rebuild.py",
+      "sha256": "e8327e4cdbb3cc535445523199b40d41c789518afe366f585119626fbbf0c636",
+      "mode": 420
+    },
+    {
+      "path": "scripts/prepare-rebuild.py",
+      "sha256": "a3c147c3be9f01fff6c5b195423e4812f44f784b873a1048a4401056ee057f0f",
+      "mode": 420
+    },
+    {
+      "path": "scripts/prepare-report-assets.py",
+      "sha256": "9e8b55cbc92e83415a0a89a21a06a8aedaf0f8cd00f138543d7f1093ad95ec20",
+      "mode": 420
+    },
+    {
+      "path": "scripts/prepare-vm.sh",
+      "sha256": "eb9bab612f1d32803946ecaaf02904121a608263dbc1d48dc73d3ca5e736c3f9",
+      "mode": 420
+    },
+    {
+      "path": "scripts/rebuild-audit.py",
+      "sha256": "a4c4988a12f7ad9b1cf2cf687b0d35479e84a6e9dc804e6aedc1a8d5ed9c5243",
+      "mode": 420
+    },
+    {
+      "path": "scripts/rebuild-deploy.py",
+      "sha256": "bc7f1f233a6dfafdf5d4eb3890f699d96b76b4ee8c0fad074ca103ca98d5a23e",
+      "mode": 420
+    },
+    {
+      "path": "scripts/rebuild-lab.py",
+      "sha256": "044e2fa292838d1c00bbdcdcc5daf2a56ee51af60d4b716ba57dc80d7b3744ba",
+      "mode": 420
+    },
+    {
+      "path": "scripts/render-report.py",
+      "sha256": "039d6d138c2e9c3f68d74d0b935460ead72a9404b3c57e89f0fe0e352ff083ac",
+      "mode": 420
+    },
+    {
+      "path": "scripts/requirements-report.txt",
+      "sha256": "7f67990f11626fe9e28615ed1865df92ecfcca76b7a333d9f5a94de7dfcf3e61",
+      "mode": 420
+    },
+    {
+      "path": "scripts/restore-db.sh",
+      "sha256": "61f5fc1f486ddae6eca1b5e9389ca3d6377ee21658235777e3092d41650d23e4",
+      "mode": 420
+    },
+    {
+      "path": "scripts/restore-empty-db.py",
+      "sha256": "5a1025125f58052bd4fa26c0c402e529139577f3874a6d46466c8509e021f70c",
+      "mode": 420
+    },
+    {
+      "path": "scripts/rollout-app.py",
+      "sha256": "d94e172a12d0af1f15777700d9f1cf8f79b7443902b0bab80dabc98637c1f882",
+      "mode": 420
+    },
+    {
+      "path": "scripts/scheduled-backup.py",
+      "sha256": "f341af24a537332c8274c317223fa36003bb08c41bb1d7d7c2ba72a036507a5f",
+      "mode": 420
+    },
+    {
+      "path": "scripts/setup-db.sh",
+      "sha256": "e7b605d4557bbfcc0ad65ae36af27713b5872dbce8c2ae9d1642621385d3ff00",
+      "mode": 420
+    },
+    {
+      "path": "scripts/ssh-vm.py",
+      "sha256": "62f52637b9e28b04d5d28dbbff275eecbf17444bf8cf9538ce78e2c115315926",
+      "mode": 420
+    },
+    {
+      "path": "scripts/terraform-readonly.py",
+      "sha256": "128403754619b516df7f368e34502d91e0638463276f2221c1a96d246e0e09a6",
+      "mode": 420
+    },
+    {
+      "path": "scripts/verify-report.py",
+      "sha256": "89b1114e8cca52b369f8074641232ecfa36d6808ad8287b0a40d42eee63fe1e7",
+      "mode": 420
+    },
+    {
+      "path": "terraform/.terraform.lock.hcl",
+      "sha256": "a87e1cba511ece0cc0c242d4b04b8eae963d202292ab8f81e80c5c86090304c3",
+      "mode": 420
+    },
+    {
+      "path": "terraform/.tflint.hcl",
+      "sha256": "47c7d922abb5f4d1704e291c92964491dc74dae658b9278245a5341aad954b8a",
+      "mode": 420
+    },
+    {
+      "path": "terraform/README.md",
+      "sha256": "1b751e24ea18ceb267077b2e1fef1343860963a44a873a05fcb6126a888d386a",
+      "mode": 420
+    },
+    {
+      "path": "terraform/instances.tf",
+      "sha256": "cb01012098fa39a2bf314809b2bff41b98c37672d5ab757eda3ff951cdc54a07",
+      "mode": 420
+    },
+    {
+      "path": "terraform/main.tf",
+      "sha256": "3622d8df182126279c41c405cca59cbece7c4d498551d3d0a4e4dbcc975fd89e",
+      "mode": 420
+    },
+    {
+      "path": "terraform/outputs.tf",
+      "sha256": "d25b331f1bbdf92ce74910173ad5925e01a589dde4514c5e1f9d5216c0a13170",
+      "mode": 420
+    },
+    {
+      "path": "terraform/providers.tf",
+      "sha256": "ebf41cb162423be54cefe0c219e7d0ac40eaf1ff76340344a63cf1d340b7bdf5",
+      "mode": 420
+    },
+    {
+      "path": "terraform/terraform.tfvars.example",
+      "sha256": "ccbb5de4fbcee99e64c1f859f08ec40ef83f45f46efafe17d2fe7c62f9998565",
+      "mode": 420
+    },
+    {
+      "path": "terraform/variables.tf",
+      "sha256": "0acf4ccd4c012c814258023d5206785be0338d3986ac4f8735e04cc7c290536e",
+      "mode": 420
+    },
+    {
+      "path": "terraform/versions.tf",
+      "sha256": "e18f697512aa999db1766fef2f2f446041d8bf978f84c548adb576ec7c451753",
+      "mode": 420
+    },
+    {
+      "path": "tests/README.md",
+      "sha256": "114c1de4b9f27d861450ff0903431a0555eb53799fe43f41b27d0e625e9d458a",
+      "mode": 420
+    },
+    {
+      "path": "tests/backup-restore.py",
+      "sha256": "cbdbbee509b35f2961785e59397727350b23db72f5220624516c5eb4e48c2e85",
+      "mode": 420
+    },
+    {
+      "path": "tests/cloud-browser.mjs",
+      "sha256": "ca66516c6dc45bfbc877f12fe20923f93f4d9df3a9eb468a97995f9d73cf6975",
+      "mode": 420
+    },
+    {
+      "path": "tests/db-configuration.sql",
+      "sha256": "8beba460fd3e2a7349b427a4b69548f6fa6981afc7f6f97f6f16f0a43f9ec04b",
+      "mode": 420
+    },
+    {
+      "path": "tests/db-runtime-permissions.sql",
+      "sha256": "a31a75f7a2227d96227b0c286df48891fec0e690c27aecfe0c2645515b137b51",
+      "mode": 420
+    },
+    {
+      "path": "tests/k6/mixed.js",
+      "sha256": "8912a26a52464bebb5ed0977194bf297af89b7ea82e2d3500170222e313701f5",
+      "mode": 420
+    },
+    {
+      "path": "tests/rebuild-verify.py",
+      "sha256": "389c1c5808c6d2c5957316d352dbbae523a4063dc33c460e305826a9209bb2a1",
+      "mode": 420
+    },
+    {
+      "path": "tests/s1-app-failure.py",
+      "sha256": "e1c919cd0401f33cfdc1369dea5fee89435d5f9cdcbe655a2f2e4d2f213f3980",
+      "mode": 420
+    },
+    {
+      "path": "tests/s2-analyze.py",
+      "sha256": "7c3a887bad4e836049ac386ac734fae96d230a864d9efb8fe167b346a237f5f9",
+      "mode": 420
+    },
+    {
+      "path": "tests/s2-driver-monitor.py",
+      "sha256": "5a3a2a0f41f1ec574715b6f96e062bc9a38c40e54d19a926f42e1db3d5a159c2",
+      "mode": 420
+    },
+    {
+      "path": "tests/s2-load.py",
+      "sha256": "1063252cc904a6f817ec7905be6a4d325eb1bafb3d65edda802b007ab2ce41f1",
+      "mode": 420
+    },
+    {
+      "path": "tests/s2-monitor.py",
+      "sha256": "1308d4064ec92c2b3fc82116d97b24d38d4ab1d60e0ba9d5195f3b228d745cca",
+      "mode": 420
+    },
+    {
+      "path": "tests/s2-pack.py",
+      "sha256": "2c85ff0777f6cd0b4abe1ce9fb0c3660298281c7abd3cb5bece81c239a80b261",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_cost_model.py",
+      "sha256": "30309a3b36d6eff142b710ee2a00e9f166349de248aa8e4cd50ef8d50ff78226",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_db_recovery_safety.py",
+      "sha256": "73d361f3352c4dce93551a28640a175424bd8fc2c08372e443c4830b20fa88ed",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_rebuild_safety.py",
+      "sha256": "6813f484e03a761e58325df7c9f546c4bc721818ab895405b6ad5be200d6aa50",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_retired_vm_cleanup.py",
+      "sha256": "eea8035248c624ee0eba6d1d2d9c8b41a50975dd73d6afb666f33337d3398aa6",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_s1_safety.py",
+      "sha256": "c133ca35383e4fb006d402e5b338feb697e5afc301e976d9a32dc1387096182c",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_s2_evidence.py",
+      "sha256": "7056f73627f9ef25b3c07230455d90e52dbc46d7debdd417da5868b4a895d5eb",
+      "mode": 420
+    },
+    {
+      "path": "tests/test_scheduled_backup.py",
+      "sha256": "0938e64d9cfc4bbd70ef873754efc2471f16f23fb44859fd5cf4e9440595e984",
+      "mode": 420
+    },
+    {
+      "path": "tests/verify-backup-schedule.py",
+      "sha256": "3f84e75a1b009d487be502cf8b48624aa7a477a1fbc35333d315b3b83c701bc8",
+      "mode": 420
+    },
+    {
+      "path": "tests/verify-vm-network.py",
+      "sha256": "ab1f07989759291c1697d3e5430dd4415cf324a7346365001bc1902bbe605f12",
+      "mode": 420
+    }
+  ],
+  "limitations": [
+    "Only local Git refs; remote unavailable/unfetched refs not audited",
+    "OCR and detector rules do not prove absence of every possible secret",
+    "Known credentials checked by exact byte matching, not leaked into evidence"
+  ]
+}

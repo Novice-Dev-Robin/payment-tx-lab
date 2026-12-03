@@ -1,4 +1,5 @@
 import type { HttpObservation } from '../types/payment.ts'
+import { createUuid } from '../lib/uuid.ts'
 
 export class RequestError extends Error {
   readonly status: number | null
@@ -22,7 +23,7 @@ const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/i
 // 반환 DTO는 유지하며 선택적 콜백으로 이 HTTP 요청의 관측만 연결한다.
 export async function requestJson<T>(path: string, decode: (value: unknown) => T, options: RequestInit = {}, acceptErrorEnvelope = false, observe?: (value: HttpObservation) => void): Promise<T> {
   const started = performance.now()
-  const observation: HttpObservation = { clientRequestId: crypto.randomUUID(), requestId: null, server: null, method: options.method ?? 'GET', receivedAt: null, status: null, durationMs: 0 }
+  const observation: HttpObservation = { clientRequestId: createUuid(), requestId: null, server: null, entryProxy: null, method: options.method ?? 'GET', receivedAt: null, status: null, durationMs: 0 }
   try {
     let response: Response
     try {
@@ -38,6 +39,7 @@ export async function requestJson<T>(path: string, decode: (value: unknown) => T
     observation.status = response.status
     observation.receivedAt = new Date().toISOString()
     observation.server = logicalInstance(response.headers.get('X-App-Instance'))
+    observation.entryProxy = response.headers.get('X-Lab-Entry-Proxy') === 'nginx' ? 'nginx' : null
     const headerId = response.headers.get('X-Request-Id')
     observation.requestId = headerId && uuid.test(headerId) ? headerId : null
     if (!response.ok && !acceptErrorEnvelope) throw new RequestError(`요청을 확인하지 못했습니다. HTTP ${response.status}`, response.status, observation)

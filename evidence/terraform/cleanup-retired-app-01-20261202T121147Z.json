@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-02T12:11:40.839357+00:00",
+  "role": "app-01",
+  "execute_requested": true,
+  "old_id_not_managed": true,
+  "replacement_id_different": true,
+  "old_vm_states_before": [
+    "Destroyed"
+  ],
+  "old_root_volumes_before": 1,
+  "replacement_health_check": "passed",
+  "old_vm_states_after": [],
+  "old_root_volumes_after": 0,
+  "result": "expunged; original VM and attached ROOT volume no longer listed",
+  "remaining_quota": {
+    "vmavailable": "7",
+    "cpuavailable": "3",
+    "memoryavailable": "8192",
+    "primarystorageavailable": "40",
+    "volumeavailable": "6"
+  }
+}

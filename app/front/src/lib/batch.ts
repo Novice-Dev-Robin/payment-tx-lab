@@ -1,4 +1,5 @@
 import type { HttpObservation, PaymentRequest, SubmitResult } from '../types/payment.ts'
+import { createUuid } from './uuid.ts'
 export type BatchKind = 'NORMAL' | 'DUPLICATE' | 'FAIL_AFTER_DEBIT'
 export interface BatchConfig { total: number; concurrency: number; amount: number; kind: BatchKind }
 export interface BatchRow {
@@ -19,9 +20,9 @@ export function validBatch(config: BatchConfig): boolean {
 }
 export function createBatch(config: BatchConfig, buyerWalletId: string, merchantWalletId: string): BatchRun {
   if (!validBatch(config) || !buyerWalletId || !merchantWalletId || buyerWalletId === merchantWalletId) throw new Error('일괄 실험 설정을 확인하세요.')
-  const sharedKey = crypto.randomUUID()
-  return { id: crypto.randomUUID(), config, rows: Array.from({ length: config.total }, () => ({
-    id: crypto.randomUUID(), state: 'queued', request: { requestKey: config.kind === 'DUPLICATE' ? sharedKey : crypto.randomUUID(), buyerWalletId, merchantWalletId, amount: config.amount, experiment: config.kind === 'FAIL_AFTER_DEBIT' ? 'FAIL_AFTER_DEBIT' : 'NORMAL' },
+  const sharedKey = createUuid()
+  return { id: createUuid(), config, rows: Array.from({ length: config.total }, () => ({
+    id: createUuid(), state: 'queued', request: { requestKey: config.kind === 'DUPLICATE' ? sharedKey : createUuid(), buyerWalletId, merchantWalletId, amount: config.amount, experiment: config.kind === 'FAIL_AFTER_DEBIT' ? 'FAIL_AFTER_DEBIT' : 'NORMAL' },
   })) }
 }
 // stop은 다음 작업 획득만 막는다. 이미 발행된 POST를 취소·재시도하지 않는다.

@@ -1,0 +1,116 @@
+{
+  "checked_at_utc": "2026-12-02T12:18:49.549574+00:00",
+  "instances": [
+    {
+      "role": "app-01",
+      "name": "payment-lab-app-01-ssh1",
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_MiB": 2048,
+      "root_disk_GiB": [
+        20
+      ],
+      "template": "Ubuntu_24.04",
+      "ip_matches_terraform": true,
+      "spec_matches_plan": true,
+      "ssh": {
+        "authenticated": true,
+        "hostname": "app-01",
+        "architecture": "x86_64",
+        "sudo_root": true,
+        "cloud_init_exit_code": 0,
+        "cloud_init_done": true,
+        "docker_installed": false,
+        "guest_utc": "2026-12-02T12:18:49.110485+00:00"
+      }
+    },
+    {
+      "role": "app-02",
+      "name": "payment-lab-app-02-ssh1",
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_MiB": 2048,
+      "root_disk_GiB": [
+        20
+      ],
+      "template": "Ubuntu_24.04",
+      "ip_matches_terraform": true,
+      "spec_matches_plan": true,
+      "ssh": {
+        "authenticated": true,
+        "hostname": "app-02",
+        "architecture": "x86_64",
+        "sudo_root": true,
+        "cloud_init_exit_code": 0,
+        "cloud_init_done": true,
+        "docker_installed": false,
+        "guest_utc": "2026-12-02T12:18:49.276891+00:00"
+      }
+    },
+    {
+      "role": "db-01",
+      "name": "payment-lab-db-01-ssh1",
+      "state": "Running",
+      "cpu_cores": 2,
+      "memory_MiB": 4096,
+      "root_disk_GiB": [
+        20
+      ],
+      "template": "Ubuntu_24.04",
+      "ip_matches_terraform": true,
+      "spec_matches_plan": true,
+      "ssh": {
+        "authenticated": true,
+        "hostname": "db-01",
+        "architecture": "x86_64",
+        "sudo_root": true,
+        "cloud_init_exit_code": 0,
+        "cloud_init_done": true,
+        "docker_installed": false,
+        "guest_utc": "2026-12-02T12:18:48.588307+00:00"
+      }
+    },
+    {
+      "role": "web-01",
+      "name": "payment-lab-web-01-ssh1",
+      "state": "Running",
+      "cpu_cores": 1,
+      "memory_MiB": 2048,
+      "root_disk_GiB": [
+        20
+      ],
+      "template": "Ubuntu_24.04",
+      "ip_matches_terraform": true,
+      "spec_matches_plan": true,
+      "ssh": {
+        "authenticated": true,
+        "hostname": "web-01",
+        "architecture": "x86_64",
+        "sudo_root": true,
+        "cloud_init_exit_code": 0,
+        "cloud_init_done": true,
+        "docker_installed": false,
+        "guest_utc": "2026-12-02T12:18:49.562274+00:00"
+      }
+    }
+  ],
+  "original_vms_still_listed": 0,
+  "original_attached_volumes_still_listed": 0,
+  "preexisting_five_vm_ids_and_states_unchanged": true,
+  "management_source_observed_for_all": true,
+  "management_source_same_for_all": true,
+  "allocated_totals": {
+    "cpu_cores": 5,
+    "memory_MiB": 10240,
+    "root_disk_GiB": 80
+  },
+  "remaining_quota": {
+    "vmavailable": "7",
+    "cpuavailable": "3",
+    "memoryavailable": "6144",
+    "primarystorageavailable": "40",
+    "volumeavailable": "6"
+  },
+  "post_recovery_plan_pending_managed_changes": [],
+  "all_checks_passed": true
+}

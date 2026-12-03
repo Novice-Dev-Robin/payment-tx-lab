@@ -1,0 +1,31 @@
+UTC: 20261202T114303Z
+Action: apply reviewed web SSH recovery plan
+Plan SHA-256: f8c00086865310c04db6d4126e8a5aff3e0de89a90a1ca8f695ba07d1e2f6602
+Resource IDs/IPs and keys redacted.
+
+cloudstack_instance.lab["web-01"]: Destroying... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["web-01"]: Still destroying... [id=[RESOURCE_ID], 00m10s elapsed]
+cloudstack_instance.lab["web-01"]: Destruction complete after 10s
+cloudstack_instance.lab["web-01"]: Creating...
+
+Warning: Applied changes may be incomplete
+
+The plan was created with the -target option in effect, so some changes
+requested in the configuration may have been ignored and the output values
+may not be fully updated. Run the following command to verify that no other
+changes are pending:
+    terraform plan
+
+Note that the -target option is not suitable for routine use, and is provided
+only for exceptional situations such as recovering from errors or mistakes,
+or when Terraform specifically suggests to use it as part of an error
+message.
+
+Error: Error creating the new instance payment-lab-web-01: CloudStack API error 431 (CSExceptionErrorCode: 4350): The vm with hostName payment-lab-web-01 already exists in the network domain: cs1dku.kloud.internal; network=Shared Network
+
+  with cloudstack_instance.lab["web-01"],
+  on instances.tf line 1, in resource "cloudstack_instance" "lab":
+   1: resource "cloudstack_instance" "lab" {
+
+
+Exit code: 1

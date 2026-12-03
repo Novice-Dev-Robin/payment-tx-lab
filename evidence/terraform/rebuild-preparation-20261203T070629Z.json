@@ -1,0 +1,11 @@
+{
+  "started_at_utc": "2026-12-03T07:06:29.504645+00:00",
+  "all_passed": false,
+  "vm_mutations_submitted": false,
+  "terraform_apply_executed": false,
+  "source_payments_submitted": false,
+  "timeline": [],
+  "completed_at_utc": "2026-12-03T07:06:29.705947+00:00",
+  "error_type": "HTTPError",
+  "error": "Preparation incomplete; inspect ignored execution log; no automated source reset or infrastructure mutation"
+}

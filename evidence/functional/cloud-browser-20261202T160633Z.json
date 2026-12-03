@@ -1,0 +1,122 @@
+{
+  "checkedAtUtc": "2026-12-02T16:06:37.911Z",
+  "entry": "web-01 via VPN HTTP",
+  "writeScenarios": false,
+  "entryProxyCheck": true,
+  "features": {
+    "secureContext": false,
+    "randomUUID": "undefined",
+    "getRandomValues": "function"
+  },
+  "checks": [
+    "private-IP HTTP without native randomUUID: real API dashboard rendered",
+    "historical selection: GET responses do not imply an observed POST proxy",
+    "one actual replay: Nginx header / final response app shown, help collapsed",
+    "replay preserves wallet balances / payment counts / transfer; one REPLAYED attempt",
+    "compact entry card desktop / mobile without horizontal overflow",
+    "reload clears tab observation; stored payment does not inherit proxy evidence",
+    "actual cloud UI at 1440 / 1280 / 390: no document horizontal overflow",
+    "no browser Runtime exceptions after HTTP fix"
+  ],
+  "batchResults": {},
+  "finalDashboard": {
+    "wallets": [
+      {
+        "id": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+        "role": "BUYER",
+        "label": "구매자",
+        "initialBalance": 100000,
+        "balance": 85900,
+        "createdAt": "2026-12-02T15:41:43.745861Z"
+      },
+      {
+        "id": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+        "role": "MERCHANT",
+        "label": "가맹점",
+        "initialBalance": 0,
+        "balance": 14100,
+        "createdAt": "2026-12-02T15:41:43.745954Z"
+      }
+    ],
+    "paymentCounts": {
+      "PROCESSING": 0,
+      "SUCCEEDED": 22,
+      "REJECTED": 1,
+      "ROLLED_BACK": 2,
+      "FAILED": 0
+    },
+    "attemptCounts": {
+      "total": 48,
+      "paymentRequests": 48,
+      "reconciliations": 0,
+      "byOutcome": {
+        "STARTED": 0,
+        "SUCCEEDED": 22,
+        "REJECTED": 1,
+        "ROLLED_BACK": 2,
+        "FAILED": 0,
+        "REPLAYED": 19,
+        "IN_PROGRESS": 4,
+        "KEY_CONFLICT": 0,
+        "UNCONFIRMED": 0,
+        "RECONCILED": 0
+      }
+    },
+    "validation": {
+      "valid": true,
+      "initialTotal": 100000,
+      "currentTotal": 100000,
+      "walletChecks": [
+        {
+          "walletId": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+          "initialBalance": 100000,
+          "incoming": 0,
+          "outgoing": 14100,
+          "expectedBalance": 85900,
+          "actualBalance": 85900,
+          "difference": 0
+        },
+        {
+          "walletId": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+          "initialBalance": 0,
+          "incoming": 14100,
+          "outgoing": 0,
+          "expectedBalance": 14100,
+          "actualBalance": 14100,
+          "difference": 0
+        }
+      ],
+      "violations": [],
+      "pendingPayments": 0,
+      "unfinishedAttempts": 0,
+      "checkedAt": "2026-12-02T16:06:37.838670Z",
+      "source": "DATABASE"
+    },
+    "observedAt": "2026-12-02T16:06:37.838670Z",
+    "testOperationsEnabled": true
+  },
+  "browserPosts": [
+    {
+      "key": "2d02a915-a862-4f1d-b5aa-6a0b8ff0b443",
+      "body": {
+        "buyerWalletId": "42d9ee03-7c48-4700-a5ee-0b94232a7d45",
+        "merchantWalletId": "9c9bcff5-3bd3-4f0e-9d28-cb4a704e1616",
+        "amount": 100,
+        "faultMode": "NONE"
+      },
+      "status": 200,
+      "server": "app-02",
+      "requestId": "8c950a35-abf4-4c98-bcc2-ca9fca477cfb",
+      "entryProxy": "nginx"
+    }
+  ],
+  "runtimeExceptions": [],
+  "screenshots": [
+    "evidence/functional/cloud-entry-proxy-1440-20261202T160633Z.png",
+    "evidence/functional/cloud-entry-proxy-390-20261202T160633Z.png",
+    "evidence/functional/cloud-dashboard-1440-20261202T160633Z.png",
+    "evidence/functional/cloud-dashboard-1280-20261202T160633Z.png",
+    "evidence/functional/cloud-dashboard-390-20261202T160633Z.png"
+  ],
+  "allPassed": true
+}

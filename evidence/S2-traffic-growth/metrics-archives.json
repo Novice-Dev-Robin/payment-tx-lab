@@ -1,0 +1,66 @@
+[
+  {
+    "file": "after-5-1-20261203T050037Z-k6-metrics.ndjson.gz",
+    "original_sha256": "e7c6d1e5d34b74d7661260cf4609db176cc5f7c451ca4ceb94ef4bd7a3c53e4d",
+    "gzip_sha256": "402983d9f2b74ad261c3315568627d75029d00ca1e94881c75ce6cb2652670ad",
+    "original_bytes": 3168905,
+    "gzip_bytes": 116040,
+    "round_trip_identical": true
+  },
+  {
+    "file": "after-5-2-20261203T050037Z-k6-metrics.ndjson.gz",
+    "original_sha256": "ff70a5498c00adf1e14d1e71839b4f4eea889a875f244f7ad7468b866abef394",
+    "gzip_sha256": "8a2a758704ee182bf91be24b34eeea6a5b8ae495fe05127682ffb34d0480861c",
+    "original_bytes": 3171281,
+    "gzip_bytes": 115362,
+    "round_trip_identical": true
+  },
+  {
+    "file": "after-50-1-20261203T053930Z-k6-metrics.ndjson.gz",
+    "original_sha256": "a64fc09a5895293ba1298a3da0000a1bf7d4942bef719826709b635a6b8df03a",
+    "gzip_sha256": "33be55c281511497bb29f684abbb43161ecef970a959ad4623a11ec69d5905ea",
+    "original_bytes": 31212058,
+    "gzip_bytes": 1082662,
+    "round_trip_identical": true
+  },
+  {
+    "file": "after-50-2-20261203T053930Z-k6-metrics.ndjson.gz",
+    "original_sha256": "aa43d6683723f0c63b6c5f3a0d0d926f57840277ae854307e02252f64c1e4915",
+    "gzip_sha256": "9261d009606349954e2ea4ec4b34ae81028059b9f57de5f27e1f156fde0eb389",
+    "original_bytes": 31216609,
+    "gzip_bytes": 1082674,
+    "round_trip_identical": true
+  },
+  {
+    "file": "before-5-1-20261203T043731Z-k6-metrics.ndjson.gz",
+    "original_sha256": "1fa6b40d791953740986c19b2cd31d24a76587d89026b2529f672cec9e651d28",
+    "gzip_sha256": "8ddfe88c6c41a7cf7b94d8c32982c7c1cd9aa9fa03ccdf9c79d8779facd1112d",
+    "original_bytes": 3167737,
+    "gzip_bytes": 115774,
+    "round_trip_identical": true
+  },
+  {
+    "file": "before-5-2-20261203T043731Z-k6-metrics.ndjson.gz",
+    "original_sha256": "6c8d640c3a939eacc3dcc56a639cd8d3083db99c267704248a819a42ca1166e6",
+    "gzip_sha256": "44fc82efa1980705d9e5b3881e9a6c07d0b21f72429fb2db6e9f8c19c2a9f35e",
+    "original_bytes": 3173816,
+    "gzip_bytes": 116004,
+    "round_trip_identical": true
+  },
+  {
+    "file": "before-50-1-20261203T044551Z-k6-metrics.ndjson.gz",
+    "original_sha256": "9b8e8153132e48e7ad385b5017367a503974c4a24e1f6fb86eb08a51d56f3d11",
+    "gzip_sha256": "df3a07b511f6b88204d976e8f9ffaef2b08fca06839ab82d1b3280587c79a77d",
+    "original_bytes": 31219384,
+    "gzip_bytes": 1092712,
+    "round_trip_identical": true
+  },
+  {
+    "file": "before-50-2-20261203T044551Z-k6-metrics.ndjson.gz",
+    "original_sha256": "1bb9d8340ec99aed80ca4d09596154016e2744200d2e5cbead199a4bed06d3f2",
+    "gzip_sha256": "cc5e32a1b9c2d6a43112ee8d24d0494f28457636e55f6c3d758a47108b236390",
+    "original_bytes": 31209723,
+    "gzip_bytes": 1081747,
+    "round_trip_identical": true
+  }
+]

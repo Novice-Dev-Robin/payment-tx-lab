@@ -1,0 +1,57 @@
+[
+  {
+    "event": "trial_started",
+    "at_utc": "2026-12-02T18:06:11.342821+00:00",
+    "elapsed_s": 0.00047883400111459196
+  },
+  {
+    "event": "progress",
+    "at_utc": "2026-12-02T18:06:41.347445+00:00",
+    "elapsed_s": 30.005315208996763,
+    "scheduled_requests": 150,
+    "received": 150
+  },
+  {
+    "event": "stop_requested",
+    "at_utc": "2026-12-02T18:06:41.454890+00:00",
+    "elapsed_s": 30.11273875000188
+  },
+  {
+    "event": "stop_confirmed",
+    "at_utc": "2026-12-02T18:06:47.232419+00:00",
+    "elapsed_s": 35.89031824999984,
+    "state": "Stopped"
+  },
+  {
+    "event": "progress",
+    "at_utc": "2026-12-02T18:07:11.347613+00:00",
+    "elapsed_s": 60.00567654200131,
+    "scheduled_requests": 300,
+    "received": 300
+  },
+  {
+    "event": "progress",
+    "at_utc": "2026-12-02T18:07:41.347333+00:00",
+    "elapsed_s": 90.00558074999572,
+    "scheduled_requests": 450,
+    "received": 450
+  },
+  {
+    "event": "start_requested",
+    "at_utc": "2026-12-02T18:07:41.482672+00:00",
+    "elapsed_s": 90.14090570899862
+  },
+  {
+    "event": "start_confirmed",
+    "at_utc": "2026-12-02T18:07:58.101904+00:00",
+    "elapsed_s": 106.76026183399517,
+    "state": "Running"
+  },
+  {
+    "event": "progress",
+    "at_utc": "2026-12-02T18:08:11.346915+00:00",
+    "elapsed_s": 120.00535295900045,
+    "scheduled_requests": 600,
+    "received": 600
+  }
+]

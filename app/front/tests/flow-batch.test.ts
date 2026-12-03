@@ -138,12 +138,36 @@ test('새로고침 시 발행 중 요청은 미확정, 미발행은 중단으로
 })
 test('응답 헤더·서버 생성 요청 ID를 연결하며 GET 응답과 POST 관측을 구분한다', async t => {
   const requestId = '00000000-0000-4000-8000-000000000003'
-  t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({ requestId }), { headers: { 'X-Request-Id': requestId, 'X-App-Instance': 'app-02' } }))
+  t.mock.method(globalThis, 'fetch', async () => new Response(JSON.stringify({ requestId }), { headers: { 'X-Request-Id': requestId, 'X-App-Instance': 'app-02', 'X-Lab-Entry-Proxy': 'nginx' } }))
   let observed
   await requestJson('/test', v => v, { method: 'POST' }, true, value => { observed = value })
   assert.equal(observed!.server, 'app-02'); assert.equal(observed!.requestId, requestId); assert.equal(observed!.method, 'POST')
   assert.ok(observed!.receivedAt)
+  assert.equal(observed!.entryProxy, 'nginx')
   assert.equal(logicalInstance('private.internal.example'), null)
+})
+test('프록시 헤더가 없거나 알 수 없는 값이면 Nginx 경유를 추정하지 않는다', async t => {
+  for (const value of [null, 'other-proxy']) {
+    const headers = value ? { 'X-Lab-Entry-Proxy': value } : undefined
+    const mock = t.mock.method(globalThis, 'fetch', async () => new Response('{}', { headers }))
+    let observed
+    await requestJson('/test', v => v, { method: 'POST' }, true, value => { observed = value })
+    assert.equal(observed!.entryProxy, null)
+    mock.mock.restore()
+  }
+})
+test('Nginx 오류 응답의 경유 확인을 앱 서버 응답과 구분한다', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('Bad Gateway', { status: 502, headers: { 'X-Lab-Entry-Proxy': 'nginx' } }))
+  await assert.rejects(requestJson('/test', v => v, { method: 'POST' }), (error: unknown) => error instanceof RequestError
+    && error.observation?.entryProxy === 'nginx' && error.observation.server === null && error.status === 502)
+})
+test('이전 Nginx 응답이 있어도 연결 오류 요청에는 경유 정보를 복사하지 않는다', async t => {
+  const mock = t.mock.method(globalThis, 'fetch', async () => new Response('{}', { headers: { 'X-Lab-Entry-Proxy': 'nginx' } }))
+  await requestJson('/test', v => v)
+  mock.mock.restore()
+  t.mock.method(globalThis, 'fetch', async () => { throw new TypeError('network error') })
+  await assert.rejects(requestJson('/test', v => v, { method: 'POST' }), (error: unknown) => error instanceof RequestError
+    && error.observation?.entryProxy === null && error.observation.receivedAt === null && error.observation.server === null)
 })
 test('응답 계약 오류도 HTTP 수신 관측은 남기며 결제 실패를 만들어내지 않는다', async t => {
   t.mock.method(globalThis, 'fetch', async () => new Response('{}', { status: 200, headers: { 'X-App-Instance': 'app-01' } }))

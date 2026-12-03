@@ -1,0 +1,12 @@
+{
+  "checked_at_utc": "2026-12-03T07:21:09.083812+00:00",
+  "role": "db-01",
+  "execute_requested": false,
+  "active_in_terraform_state": true,
+  "states": [
+    "Running"
+  ],
+  "root_volumes": 1,
+  "off_host_backup_hash_verified": true,
+  "result": "inspection only; no mutation submitted"
+}

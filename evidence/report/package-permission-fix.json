@@ -1,0 +1,9 @@
+{
+  "observed_at_utc": "2026-12-03T09:58:31.668980+00:00",
+  "original_gradlew_mode": "0755",
+  "first_zip_gradlew_mode": "0644",
+  "first_archive_sha256": "22a56a0251822c8bb79506fde65ea3b7b598856bdddfbf6637aa49ef0f1d14c2",
+  "first_archive_preserved_privately": true,
+  "source_files_not_deleted": true,
+  "fix": "Copy original modes and verify staged/source/archive mode equality; final archive verified separately"
+}

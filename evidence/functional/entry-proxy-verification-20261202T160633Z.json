@@ -1,0 +1,22 @@
+{
+  "checked_at_utc": "2026-12-02T16:07:37.700971+00:00",
+  "all_passed": true,
+  "browser_evidence": "cloud-browser-20261202T160633Z.json",
+  "browser_checks": 8,
+  "frontend_tests_passed": 38,
+  "nginx_browser_request_match": true,
+  "nginx_response_instance": "app-02",
+  "sql": {
+    "status_transfer_mismatches": 0,
+    "wallet_ledger_mismatches": 0,
+    "negative_wallets": 0,
+    "attempt": {
+      "outcome": "REPLAYED",
+      "instance": "app-02"
+    }
+  },
+  "preserved_previous_web_container": true,
+  "frontend_only_deployment": true,
+  "full_vm_failure_tested": false,
+  "proxy_internal_telemetry_added": false
+}

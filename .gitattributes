@@ -1,0 +1,6 @@
+# Generated PDF is a binary deliverable, not a line-oriented text file.
+*.pdf binary
+# Preserve captured command output byte-for-byte, including terminal whitespace.
+evidence/**/*.txt -whitespace
+# Keep the upstream font license identical to its verified source.
+docs/diagrams/NanumGothic-OFL.txt -whitespace

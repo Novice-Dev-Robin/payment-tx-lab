@@ -18,6 +18,7 @@ export default function BalanceComparison({ detail, loading, error, sample, data
   const browser = !sample && !loading && !error ? selectedRequest?.observation ?? observations.find(o => !!attempt?.requestId && o.requestId === attempt.requestId && o.method === 'POST') : undefined
   const processingServer = !sample && visibleDetail ? logicalInstance(attempt?.instanceId) : null
   const observedServer = browser?.server ?? null
+  const entryObserved = browser?.entryProxy === 'nginx'
   const servers = [...new Set(['app-01', 'app-02', processingServer, observedServer].filter((s): s is string => !!s))]
   const transfer = visibleDetail?.transfer
   const scope = selectedRequest?.label ?? '선택 결제의 저장된 처리 시도'
@@ -34,7 +35,7 @@ export default function BalanceComparison({ detail, loading, error, sample, data
     <p className="flow-legend">실선 ◉ 선택 시도 관측 · 점선 ○ 설계상 구성·미관측 · ✓ 커밋 확인 · ↶ T2 롤백 · ? 미확정 · ⚠ 불일치</p>
     <div className="request-flow" aria-label="요청부터 DB 결과까지의 계층">
       <div className={`flow-tier ${browser ? 'is-observed' : ''}`}><span className="eyebrow">01 / CLIENT</span><h3>사용자 웹 요청</h3><strong>{browser ? `HTTP ${browser.status ?? '응답 없음'}` : 'HTTP 관측 미연결'}</strong><p>{browser ? `${browser.durationMs} ms · 브라우저 왕복 관측` : '현재 탭에서 연결 가능한 POST 응답 기록 없음'}</p><small>응답 수신: {browser?.receivedAt ? dateTime(browser.receivedAt) : '미관측'}</small><code>브라우저 요청 ID: {browser?.clientRequestId ?? '미관측'}</code><code>서버 요청 ID: {attempt?.requestId ?? browser?.requestId ?? '미관측'}</code></div>
-      <div className={`flow-tier ${browser ? 'path-observed' : ''}`}><span className="eyebrow">02 / ENTRY</span><h3>진입 경로</h3><strong>{import.meta.env.DEV ? 'Vite 개발 프록시' : '진입 프록시 미확인'}</strong><p>{import.meta.env.DEV ? '개발 설정: /api 프록시' : 'Nginx는 배포 설계상 구성 · 실제 경로 미관측'}</p><small>프록시 내부 전달 기록 미수집</small><p>실패한 upstream 접속·재시도 여부는 브라우저 응답으로 알 수 없습니다.</p></div>
+      <div className={`flow-tier entry-tier ${entryObserved ? 'is-observed path-observed' : ''}`}><span className="eyebrow">02 / ENTRY</span><h3>진입 경로</h3><strong>{sample ? '샘플 · 경유 관측 없음' : entryObserved ? '◉ Nginx 경유 확인' : '경유 정보 없음'}</strong><p>{entryObserved ? '선택 HTTP 응답 헤더 기준' : browser?.receivedAt ? '선택 응답에 프록시 식별 헤더 없음' : '현재 탭에서 요청을 실행하면 확인할 수 있습니다.'}</p><div className="entry-destination"><span>최종 응답 앱 서버</span><strong>{observedServer ?? '미관측'}</strong></div><details className="entry-help"><summary>관측 범위</summary>{entryObserved && <p><code>X-Lab-Entry-Proxy: nginx</code></p>}<p>현재 탭의 선택 POST 응답 기준입니다. 과거 기록이나 응답 유실 시 경유 여부를 추정하지 않습니다.</p>{import.meta.env.DEV && !entryObserved && <p>개발 설정은 Vite /api 프록시입니다. 실제 경유 관측과 구분합니다.</p>}<p>실패한 upstream 접속·재시도와 내부 처리 시간은 Nginx 로그 연동이 필요합니다.</p></details></div>
       <div className={`server-tier ${browser || processingServer ? 'path-observed' : ''}`}><span className="eyebrow">03 / APPLICATION</span><h3>앱 서버 계층</h3><div className="app-branches">{servers.map(server => {
         const processed = processingServer === server, responded = observedServer === server
         const last = !sample ? [...observations].reverse().find(o => o.server === server && o.receivedAt) : undefined

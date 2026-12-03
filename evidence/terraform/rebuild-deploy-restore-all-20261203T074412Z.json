@@ -1,0 +1,36 @@
+{
+  "started_at_utc": "2026-12-03T07:44:18.408836+00:00",
+  "completed_at_utc": "2026-12-03T07:44:20.255062+00:00",
+  "all_passed": true,
+  "restore_and_verification_seconds": 1.1357758849999868,
+  "archive_sha256": "e16f36b7d8425d14b3c200d2e5519c76efc54b7e89e4767e8db408b7578eb8b6",
+  "target_was_empty": true,
+  "existing_data_deleted": false,
+  "snapshot_matches": true,
+  "tables": {
+    "wallets": {
+      "md5": "70cebc50cdcac184aab37f16be951f86",
+      "rows": 2
+    },
+    "payments": {
+      "md5": "f570ed5bcc93c0ddfb052ae0e28460a3",
+      "rows": 5234
+    },
+    "transfers": {
+      "md5": "219d76cd68ff2fe6aa812f1d3b140a94",
+      "rows": 5211
+    },
+    "payment_attempts": {
+      "md5": "04040b5a23e0e99b406ac2705853c175",
+      "rows": 5257
+    },
+    "flyway_schema_history": {
+      "md5": "f79da93b2f1cf52ac681d78e71385263",
+      "rows": 1
+    }
+  },
+  "total_balance": 100000,
+  "phase": "restore",
+  "role": null,
+  "phase_complete": true
+}

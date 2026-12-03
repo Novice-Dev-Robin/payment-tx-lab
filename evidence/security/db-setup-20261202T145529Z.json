@@ -1,0 +1,257 @@
+{
+  "checked_at_utc": "2026-12-02T14:56:13.260775+00:00",
+  "image": "postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382",
+  "scope": "DB bootstrap + one-off Flyway + real SQL permissions; no API deployment",
+  "settings": {
+    "fsync": "on",
+    "roles": [
+      {
+        "name": "payment_lab_app",
+        "create_db": false,
+        "superuser": false,
+        "bypass_rls": false,
+        "create_role": false,
+        "replication": false,
+        "password_is_scram": true
+      },
+      {
+        "name": "payment_lab_migrator",
+        "create_db": false,
+        "superuser": false,
+        "bypass_rls": false,
+        "create_role": false,
+        "replication": false,
+        "password_is_scram": true
+      }
+    ],
+    "tables": [
+      {
+        "name": "flyway_schema_history",
+        "owner": "payment_lab_migrator",
+        "delete": false,
+        "insert": false,
+        "select": false,
+        "update": false
+      },
+      {
+        "name": "payment_attempts",
+        "owner": "payment_lab_migrator",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      {
+        "name": "payments",
+        "owner": "payment_lab_migrator",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      {
+        "name": "transfers",
+        "owner": "payment_lab_migrator",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      },
+      {
+        "name": "wallets",
+        "owner": "payment_lab_migrator",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true
+      }
+    ],
+    "wallets": 0,
+    "database": "payment_lab_test",
+    "payments": 0,
+    "timezone": "UTC",
+    "transfers": 0,
+    "database_owner": "payment_lab_migrator",
+    "server_version": "18.4 (Debian 18.4-1.pgdg12+1)",
+    "shared_buffers": "256MB",
+    "max_connections": 40,
+    "full_page_writes": "on",
+    "hba_parse_errors": 0,
+    "payment_attempts": 0,
+    "synchronous_commit": "on",
+    "password_encryption": "scram-sha-256",
+    "runtime_database_temp": false,
+    "runtime_schema_create": false,
+    "migration_success_count": 1,
+    "runtime_database_create": false
+  },
+  "container": {
+    "network_mode": "host",
+    "port_bindings": {},
+    "memory_limit_bytes": 3221225472,
+    "restart_policy": "unless-stopped",
+    "health": "healthy",
+    "image_id": "sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382",
+    "data_mount": [
+      {
+        "type": "volume",
+        "name": "payment-lab-pgdata",
+        "target": "/var/lib/postgresql"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "PostgreSQL 18.4 / schema owner",
+      "passed": true
+    },
+    {
+      "name": "connection / buffer / timezone settings",
+      "passed": true
+    },
+    {
+      "name": "SCRAM roles without elevated privileges",
+      "passed": true
+    },
+    {
+      "name": "HBA parse / durable defaults",
+      "passed": true
+    },
+    {
+      "name": "one Flyway migration / four tables",
+      "passed": true
+    },
+    {
+      "name": "runtime DML only on four tables",
+      "passed": true
+    },
+    {
+      "name": "empty dataset before permission probe",
+      "passed": true
+    },
+    {
+      "name": "app-01 runtime authentication",
+      "passed": true
+    },
+    {
+      "name": "app-01 runtime DML / rollback",
+      "passed": true
+    },
+    {
+      "name": "app-01 denies DDL",
+      "passed": true
+    },
+    {
+      "name": "app-01 denies Flyway history UPDATE",
+      "passed": true
+    },
+    {
+      "name": "app-01 HBA denies network administrator",
+      "passed": true
+    },
+    {
+      "name": "app-02 runtime authentication",
+      "passed": true
+    },
+    {
+      "name": "app-02 runtime DML / rollback",
+      "passed": true
+    },
+    {
+      "name": "app-02 denies DDL",
+      "passed": true
+    },
+    {
+      "name": "app-02 denies Flyway history UPDATE",
+      "passed": true
+    },
+    {
+      "name": "app-02 HBA denies network administrator",
+      "passed": true
+    },
+    {
+      "name": "app-02 HBA denies migrator",
+      "passed": true
+    },
+    {
+      "name": "app-01 wrong password rejected",
+      "passed": true
+    },
+    {
+      "name": "management direct DB TCP denied",
+      "passed": true
+    },
+    {
+      "name": "web direct DB TCP denied",
+      "passed": true
+    },
+    {
+      "name": "permission probes leave no business rows / extra table",
+      "passed": true
+    },
+    {
+      "name": "persistent volume / network / limits / health",
+      "passed": true
+    }
+  ],
+  "bootstrap": {
+    "completed_at_utc": "2026-12-02T14:52:45.861035+00:00",
+    "image": "postgres:18.4-bookworm@sha256:882236b897e39051d2368c5ccc6cda944904723506b2dfc97f2a8f5bc9afa382",
+    "new_volume": "payment-lab-pgdata",
+    "health": "healthy",
+    "files_sha256": {
+      "scripts/setup-db.sh": "e7b605d4557bbfcc0ad65ae36af27713b5872dbce8c2ae9d1642621385d3ff00",
+      "config/postgres/entrypoint.sh": "a466ff21fdf4b6786073912cdb74fa00d922bfb2e1a3ad31d97a74a3f5de2a9a",
+      "config/postgres/init-roles.sh": "de2b85b23e63bffce688c088639acfaa40a560dfbadd8147233ff3c154b4f4bf",
+      "config/postgres/pg_hba.conf.template": "b531df83bb828544f128082973edee5f6b650124fe9e3c862336046b01c16f6c"
+    }
+  },
+  "migration": {
+    "completed_at_utc": "2026-12-02T14:54:18.940738+00:00",
+    "backend_archive_sha256": "ac04df45a0829f5defa6d6efa051cd4fc1b7743ed73f68ae5b9d1274e6999dc2",
+    "backend_image_id": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+    "flyway_exit_code": 0,
+    "runtime_grants_applied": true,
+    "migration_log": "evidence/security/db-migration-20261202T145328Z.txt"
+  },
+  "temporary_credential_files_removed": 6,
+  "error": null,
+  "all_passed": true,
+  "final_vm_state": {
+    "checked_at_utc": "2026-12-02T15:00:22.848516+00:00",
+    "instances": {
+      "db-01": {
+        "containers": [
+          "payment-lab-db"
+        ],
+        "volumes": [
+          "payment-lab-pgdata"
+        ],
+        "secret_files": {
+          "/etc/payment-lab/db.env": {
+            "mode": "0o600",
+            "uid": 0
+          }
+        },
+        "remaining_temporary_credentials": 0
+      },
+      "app-01": {
+        "containers": [],
+        "volumes": [],
+        "secret_files": {
+          "/etc/payment-lab/migration.env": {
+            "mode": "0o600",
+            "uid": 0
+          }
+        },
+        "remaining_temporary_credentials": 0
+      },
+      "app-02": {
+        "containers": [],
+        "volumes": [],
+        "secret_files": {},
+        "remaining_temporary_credentials": 0
+      }
+    }
+  }
+}

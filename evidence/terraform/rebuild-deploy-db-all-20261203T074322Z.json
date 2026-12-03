@@ -1,0 +1,10 @@
+{
+  "healthy": true,
+  "new_volume": true,
+  "roles_initialized": true,
+  "flyway_not_executed": true,
+  "phase": "db",
+  "role": null,
+  "completed_at_utc": "2026-12-03T07:43:48.580084+00:00",
+  "phase_complete": true
+}

@@ -1,0 +1,13 @@
+{
+  "tests": 22,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "junit_xml_sha256": "9192ba40317d54d3f798cde4db57771036d391cdafbcdd41efb9919d6c01fafe",
+  "java_version": null,
+  "postgres_version": "postgres (PostgreSQL) 18.4 (Homebrew)",
+  "isolated_database": true,
+  "production_data_reset": false,
+  "new_comparison_tests": 3,
+  "java21_installation_version_output": "java version \"21.0.11\" 2026-04-21 LTS\nJava(TM) SE Runtime Environment (build 21.0.11+9-LTS-211)\nJava HotSpot(TM) 64-Bit Server VM (build 21.0.11+9-LTS-211, mixed mode, sharing)"
+}

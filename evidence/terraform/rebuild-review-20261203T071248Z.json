@@ -1,0 +1,47 @@
+{
+  "created_at_utc": "20261203T071248Z",
+  "review_only": true,
+  "apply_executed": false,
+  "real_prevent_destroy_unchanged": true,
+  "real_state_sha256": "878f10004daeca8852af252c7a864a17079041a5b676fb3ae167d8e748b77517",
+  "create_generation": "rebuild1",
+  "plans": {
+    "destroy": {
+      "actions": {
+        "cloudstack_instance.lab[\"app-01\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"app-02\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"db-01\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"web-01\"]": [
+          "delete"
+        ]
+      },
+      "receipt": "evidence/terraform/rebuild-review-destroy-20261203T071248Z.txt",
+      "plan_sha256": "9891f5121727c402917b7b68a0c646f8b2d1d510d7a55aca60243c453d96c75e"
+    },
+    "create": {
+      "actions": {
+        "cloudstack_instance.lab[\"app-01\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"app-02\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"db-01\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"web-01\"]": [
+          "create"
+        ]
+      },
+      "receipt": "evidence/terraform/rebuild-review-create-20261203T071248Z.txt",
+      "plan_sha256": "233b08d32809aa90039635abe2ea29c9bd1dbeb9954855811e49e3179b8f4ab0"
+    }
+  },
+  "real_state_unchanged": true
+}

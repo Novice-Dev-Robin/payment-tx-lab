@@ -1,0 +1,419 @@
+{
+  "checked_at_utc": "2026-12-02T15:10:22.697552+00:00",
+  "scope": "Two backend VM deployment, real web-source HTTP GET and DB readiness; no Nginx deployment or payment write test",
+  "artifact": {
+    "completed_at_utc": "2026-12-02T15:08:22.965515+00:00",
+    "instances": {
+      "app-01": {
+        "image_id": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+        "archive_sha256": "ac04df45a0829f5defa6d6efa051cd4fc1b7743ed73f68ae5b9d1274e6999dc2",
+        "deployment_script_sha256": "3f8d48ed2d65dafd7c96a5cd138b7f8adebab7c9c095a1d304bd47cee6e16b33",
+        "startup_log": "evidence/functional/app-startup-app-01-20261202T150726Z.txt"
+      },
+      "app-02": {
+        "image_id": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+        "archive_sha256": "ac04df45a0829f5defa6d6efa051cd4fc1b7743ed73f68ae5b9d1274e6999dc2",
+        "deployment_script_sha256": "3f8d48ed2d65dafd7c96a5cd138b7f8adebab7c9c095a1d304bd47cee6e16b33",
+        "startup_log": "evidence/functional/app-startup-app-02-20261202T150726Z.txt"
+      }
+    }
+  },
+  "instances": {
+    "app-01": {
+      "image_id": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+      "running": true,
+      "restart_count": 0,
+      "memory_limit_bytes": 1468006400,
+      "network_mode": "host",
+      "port_bindings": {},
+      "read_only_rootfs": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "tmpfs": {
+        "/tmp": "rw,nosuid,noexec,size=128m"
+      },
+      "restart_policy": "unless-stopped",
+      "logging": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "10m"
+        }
+      },
+      "runtime_env_root_mode_600": true,
+      "db_user": "payment_lab_app",
+      "migration_enabled": false,
+      "db_pool_size": 10,
+      "instance_id": "app-01",
+      "admin_source": "web-01",
+      "profile": "test",
+      "loopback_reset_http_status": 403
+    },
+    "app-02": {
+      "image_id": "sha256:fe909ce696d6b4600a0a225eedd068ba8bcfd7015e15a1cdf827fb5631c72d44",
+      "running": true,
+      "restart_count": 0,
+      "memory_limit_bytes": 1468006400,
+      "network_mode": "host",
+      "port_bindings": {},
+      "read_only_rootfs": true,
+      "cap_drop": [
+        "ALL"
+      ],
+      "security_opt": [
+        "no-new-privileges"
+      ],
+      "tmpfs": {
+        "/tmp": "rw,nosuid,noexec,size=128m"
+      },
+      "restart_policy": "unless-stopped",
+      "logging": {
+        "Type": "local",
+        "Config": {
+          "max-file": "3",
+          "max-size": "10m"
+        }
+      },
+      "runtime_env_root_mode_600": true,
+      "db_user": "payment_lab_app",
+      "migration_enabled": false,
+      "db_pool_size": 10,
+      "instance_id": "app-02",
+      "admin_source": "web-01",
+      "profile": "test",
+      "loopback_reset_http_status": 403
+    }
+  },
+  "http_observations": {
+    "app-01": {
+      "/health/live": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "6b3fcb5e-0056-4fc4-b47b-412c7c1519a3",
+          "X-App-Instance": "app-01",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "status": "UP"
+        }
+      },
+      "/health/ready": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "910074ef-2116-4d10-bbc2-02727259d9b4",
+          "X-App-Instance": "app-01",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "status": "UP"
+        }
+      },
+      "/dashboard": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "e27edb4d-6870-4970-a13c-f3b21b70c07d",
+          "X-App-Instance": "app-01",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "wallets": [],
+          "paymentCounts": {
+            "PROCESSING": 0,
+            "SUCCEEDED": 0,
+            "REJECTED": 0,
+            "ROLLED_BACK": 0,
+            "FAILED": 0
+          },
+          "attemptCounts": {
+            "total": 0,
+            "paymentRequests": 0,
+            "reconciliations": 0,
+            "byOutcome": {
+              "STARTED": 0,
+              "SUCCEEDED": 0,
+              "REJECTED": 0,
+              "ROLLED_BACK": 0,
+              "FAILED": 0,
+              "REPLAYED": 0,
+              "IN_PROGRESS": 0,
+              "KEY_CONFLICT": 0,
+              "UNCONFIRMED": 0,
+              "RECONCILED": 0
+            }
+          },
+          "validation": {
+            "valid": true,
+            "initialTotal": 0,
+            "currentTotal": 0,
+            "walletChecks": [],
+            "violations": [],
+            "pendingPayments": 0,
+            "unfinishedAttempts": 0,
+            "checkedAt": "2026-12-02T15:10:11.039187Z",
+            "source": "DATABASE"
+          },
+          "observedAt": "2026-12-02T15:10:11.039187Z",
+          "testOperationsEnabled": true
+        }
+      },
+      "/validation": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "7329882d-51f4-4e10-82be-2b2de817f5aa",
+          "X-App-Instance": "app-01",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "valid": true,
+          "initialTotal": 0,
+          "currentTotal": 0,
+          "walletChecks": [],
+          "violations": [],
+          "pendingPayments": 0,
+          "unfinishedAttempts": 0,
+          "checkedAt": "2026-12-02T15:10:11.654440Z",
+          "source": "DATABASE"
+        }
+      }
+    },
+    "app-02": {
+      "/health/live": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "3a82a97e-1452-4279-98db-b64afbd89694",
+          "X-App-Instance": "app-02",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "status": "UP"
+        }
+      },
+      "/health/ready": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "4ab1c285-db47-428f-b9fc-b253afb8a912",
+          "X-App-Instance": "app-02",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "status": "UP"
+        }
+      },
+      "/dashboard": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "d818f098-3904-4eef-b7ff-1153e77ed913",
+          "X-App-Instance": "app-02",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "wallets": [],
+          "paymentCounts": {
+            "PROCESSING": 0,
+            "SUCCEEDED": 0,
+            "REJECTED": 0,
+            "ROLLED_BACK": 0,
+            "FAILED": 0
+          },
+          "attemptCounts": {
+            "total": 0,
+            "paymentRequests": 0,
+            "reconciliations": 0,
+            "byOutcome": {
+              "STARTED": 0,
+              "SUCCEEDED": 0,
+              "REJECTED": 0,
+              "ROLLED_BACK": 0,
+              "FAILED": 0,
+              "REPLAYED": 0,
+              "IN_PROGRESS": 0,
+              "KEY_CONFLICT": 0,
+              "UNCONFIRMED": 0,
+              "RECONCILED": 0
+            }
+          },
+          "validation": {
+            "valid": true,
+            "initialTotal": 0,
+            "currentTotal": 0,
+            "walletChecks": [],
+            "violations": [],
+            "pendingPayments": 0,
+            "unfinishedAttempts": 0,
+            "checkedAt": "2026-12-02T15:10:17.928785Z",
+            "source": "DATABASE"
+          },
+          "observedAt": "2026-12-02T15:10:17.928785Z",
+          "testOperationsEnabled": true
+        }
+      },
+      "/validation": {
+        "status": 200,
+        "headers": {
+          "X-Request-Id": "e514f4e2-482d-4e86-9b38-370a4986dafc",
+          "X-App-Instance": "app-02",
+          "Cache-Control": "no-store"
+        },
+        "body": {
+          "valid": true,
+          "initialTotal": 0,
+          "currentTotal": 0,
+          "walletChecks": [],
+          "violations": [],
+          "pendingPayments": 0,
+          "unfinishedAttempts": 0,
+          "checkedAt": "2026-12-02T15:10:18.581461Z",
+          "source": "DATABASE"
+        }
+      }
+    }
+  },
+  "db_connections": [
+    {
+      "instance": "app-02",
+      "db_user": "payment_lab_app",
+      "connections": 10
+    },
+    {
+      "instance": "app-01",
+      "db_user": "payment_lab_app",
+      "connections": 10
+    }
+  ],
+  "db_row_counts": {
+    "wallets": 0,
+    "payments": 0,
+    "transfers": 0,
+    "payment_attempts": 0,
+    "migrations": 1
+  },
+  "checks": [
+    {
+      "name": "app-01 running / same artifact",
+      "passed": true
+    },
+    {
+      "name": "app-01 host network / runtime limits",
+      "passed": true
+    },
+    {
+      "name": "app-01 runtime DB role / migration disabled",
+      "passed": true
+    },
+    {
+      "name": "app-01 private test environment / logical ID",
+      "passed": true
+    },
+    {
+      "name": "app-01 runtime env root / 600",
+      "passed": true
+    },
+    {
+      "name": "app-01 web source /health/live",
+      "passed": true
+    },
+    {
+      "name": "app-01 web source /health/ready",
+      "passed": true
+    },
+    {
+      "name": "app-01 web source /dashboard",
+      "passed": true
+    },
+    {
+      "name": "app-01 web source /validation",
+      "passed": true
+    },
+    {
+      "name": "app-01 actual DB dashboard / empty data",
+      "passed": true
+    },
+    {
+      "name": "app-01 live / readiness UP",
+      "passed": true
+    },
+    {
+      "name": "app-01 loopback test reset denied",
+      "passed": true
+    },
+    {
+      "name": "app-01 management direct 8080 blocked",
+      "passed": true
+    },
+    {
+      "name": "app-02 running / same artifact",
+      "passed": true
+    },
+    {
+      "name": "app-02 host network / runtime limits",
+      "passed": true
+    },
+    {
+      "name": "app-02 runtime DB role / migration disabled",
+      "passed": true
+    },
+    {
+      "name": "app-02 private test environment / logical ID",
+      "passed": true
+    },
+    {
+      "name": "app-02 runtime env root / 600",
+      "passed": true
+    },
+    {
+      "name": "app-02 web source /health/live",
+      "passed": true
+    },
+    {
+      "name": "app-02 web source /health/ready",
+      "passed": true
+    },
+    {
+      "name": "app-02 web source /dashboard",
+      "passed": true
+    },
+    {
+      "name": "app-02 web source /validation",
+      "passed": true
+    },
+    {
+      "name": "app-02 actual DB dashboard / empty data",
+      "passed": true
+    },
+    {
+      "name": "app-02 live / readiness UP",
+      "passed": true
+    },
+    {
+      "name": "app-02 loopback test reset denied",
+      "passed": true
+    },
+    {
+      "name": "app-02 management direct 8080 blocked",
+      "passed": true
+    },
+    {
+      "name": "both runtime configurations match except instance ID",
+      "passed": true
+    },
+    {
+      "name": "eight HTTP requests have independent request IDs",
+      "passed": true
+    },
+    {
+      "name": "DB sees both app sources using runtime role",
+      "passed": true
+    },
+    {
+      "name": "no business writes / one existing migration",
+      "passed": true
+    }
+  ],
+  "all_passed": true,
+  "web_deployed": false,
+  "payment_write_scenarios_tested": false
+}

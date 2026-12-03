@@ -1,6 +1,8 @@
 # Credentials and private infrastructure data
 .env
 .env.*
+*.env
+*.env.*
 !.env.example
 !*.env.example
 *.tfvars
@@ -12,16 +14,23 @@
 *.key
 *.p12
 *.ovpn
+payment-lab_ed25519
 crash.log
 crash.*.log
 # Local artifacts and dependency caches
 .tools/
 .preview/
 .gradle/
+__pycache__/
+*.py[cod]
 node_modules/
 dist/
 build/
 *.tar
 *.tar.gz
+*.dump
+*.dump.*
+*.backup
 .DS_Store
+/submission/
 

@@ -1,0 +1,31 @@
+{
+  "checked_at_utc": "2026-12-02T17:50:13.784409+00:00",
+  "all_passed": true,
+  "server": {
+    "python_version": "3.12.3",
+    "source_running": true,
+    "source_health": "healthy",
+    "recovery_containers": [
+      {
+        "name": "payment-lab-recovery-app-20261202t173435zr4341",
+        "state": "exited"
+      },
+      {
+        "name": "payment-lab-recovery-db-20261202t173435zr4341",
+        "state": "exited"
+      },
+      {
+        "name": "payment-lab-recovery-db-20261202t173435z",
+        "state": "exited"
+      }
+    ],
+    "private_file_modes_valid": true,
+    "recovery_ports_closed": true
+  },
+  "backup_mac_mode": "0600",
+  "backup_directory_mode": "0700",
+  "sha256_matches": true,
+  "secret_key_or_private_identifier_matches": 0,
+  "backup_ignored_by_git": true,
+  "markdown_links_checked": 55
+}

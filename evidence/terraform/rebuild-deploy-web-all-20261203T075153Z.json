@@ -1,0 +1,10 @@
+{
+  "image_id": "sha256:55e94cc9da6fa42bd461062551631d7828f9b0d84a6eae9274754996bbc8036c",
+  "archive_sha256": "05b5d95cdd5a5642949463bab8aac174901ced64a0aa9495f46cbe3fe1fb2ca2",
+  "write_gate_enabled": true,
+  "snapshot_unchanged": true,
+  "phase": "web",
+  "role": null,
+  "completed_at_utc": "2026-12-03T07:52:09.289592+00:00",
+  "phase_complete": true
+}

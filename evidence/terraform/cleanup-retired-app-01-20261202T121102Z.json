@@ -1,0 +1,19 @@
+{
+  "checked_at_utc": "2026-12-02T12:11:02.308041+00:00",
+  "role": "app-01",
+  "execute_requested": false,
+  "old_id_not_managed": true,
+  "replacement_id_different": true,
+  "old_vm_states_before": [
+    "Destroyed"
+  ],
+  "old_root_volumes_before": 1,
+  "result": "inspection_only; replacement health must be checked again before execution",
+  "remaining_quota": {
+    "vmavailable": "7",
+    "cpuavailable": "3",
+    "memoryavailable": "8192",
+    "primarystorageavailable": "20",
+    "volumeavailable": "5"
+  }
+}

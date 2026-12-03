@@ -1,0 +1,11 @@
+{
+  "role": "db-01",
+  "docker_version": "29.1.3",
+  "packages": "containerd\t2.2.1-0ubuntu1~24.04.4\ncurl\t8.5.0-2ubuntu10.16\ndocker.io\t29.1.3-0ubuntu3~24.04.2\nrunc\t1.3.4-0ubuntu1~24.04.1\nufw\t0.36.2-6",
+  "fresh_ssh_verified": true,
+  "firewall_active": true,
+  "rollback_timer_cancelled": true,
+  "phase": "prepare",
+  "completed_at_utc": "2026-12-03T07:42:43.131538+00:00",
+  "phase_complete": true
+}

@@ -28,10 +28,12 @@ data "cloudstack_service_offering" "medium" {
   }
 }
 locals {
+  # S2: keep measured Small by default; model a reviewed vertical-scale alternative.
+  app_service_offering_id = var.app_service_offering_name == "Small" ? data.cloudstack_service_offering.small.id : data.cloudstack_service_offering.medium.id
   instances = {
     web-01 = data.cloudstack_service_offering.small.id
-    app-01 = data.cloudstack_service_offering.small.id
-    app-02 = data.cloudstack_service_offering.small.id
+    app-01 = local.app_service_offering_id
+    app-02 = local.app_service_offering_id
     db-01  = data.cloudstack_service_offering.medium.id
   }
 }

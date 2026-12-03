@@ -1,0 +1,90 @@
+{
+  "started_at_utc": "2026-12-03T07:29:05.906224+00:00",
+  "approved_scope": "four task VMs and their four 20GiB ROOT disks; preserve other five VMs and shared network",
+  "timeline": [
+    {
+      "event": "freeze_started",
+      "at_utc": "2026-12-03T07:29:06.206075+00:00"
+    },
+    {
+      "event": "writes_frozen_verified",
+      "at_utc": "2026-12-03T07:29:10.063977+00:00"
+    },
+    {
+      "event": "final_backup_restored_and_cutoff_verified",
+      "at_utc": "2026-12-03T07:29:51.064409+00:00",
+      "backup_sha256": "e16f36b7d8425d14b3c200d2e5519c76efc54b7e89e4767e8db408b7578eb8b6"
+    },
+    {
+      "event": "destroy_plan_verified",
+      "at_utc": "2026-12-03T07:30:03.901832+00:00",
+      "actions": {
+        "cloudstack_instance.lab[\"app-01\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"app-02\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"db-01\"]": [
+          "delete"
+        ],
+        "cloudstack_instance.lab[\"web-01\"]": [
+          "delete"
+        ]
+      }
+    },
+    {
+      "event": "destroy_apply_submitted",
+      "at_utc": "2026-12-03T07:30:37.919598+00:00",
+      "plan_sha256": "87994ada89d2cadd9e53983a7fad0cfb0af84e209ee938b4192075e934cc7a38"
+    },
+    {
+      "event": "destroy_apply_completed",
+      "at_utc": "2026-12-03T07:30:48.844926+00:00"
+    },
+    {
+      "event": "create_plan_verified",
+      "at_utc": "2026-12-03T07:34:58.218892+00:00",
+      "actions": {
+        "cloudstack_instance.lab[\"app-01\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"app-02\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"db-01\"]": [
+          "create"
+        ],
+        "cloudstack_instance.lab[\"web-01\"]": [
+          "create"
+        ]
+      }
+    },
+    {
+      "event": "create_apply_submitted",
+      "at_utc": "2026-12-03T07:35:57.706238+00:00",
+      "plan_sha256": "f3ec3f8b1de3afe05359b398ef5ae44e4bb401c4bfcb2a785d96443e526a98bd"
+    },
+    {
+      "event": "create_apply_completed",
+      "at_utc": "2026-12-03T07:37:05.127576+00:00"
+    },
+    {
+      "event": "new_inventory_saved_all_four_ids_changed",
+      "at_utc": "2026-12-03T07:37:05.129416+00:00"
+    }
+  ],
+  "phase": "apply-create",
+  "phase_finished_at_utc": "2026-12-03T07:37:05.130652+00:00",
+  "backup_sha256": "e16f36b7d8425d14b3c200d2e5519c76efc54b7e89e4767e8db408b7578eb8b6",
+  "destroy_complete": true,
+  "create_complete": true,
+  "ssh": null,
+  "recreate_quota": {
+    "vmavailable": "11",
+    "cpuavailable": "8",
+    "memoryavailable": "16384",
+    "primarystorageavailable": "120",
+    "volumeavailable": "10"
+  }
+}

@@ -1,0 +1,22 @@
+UTC: 20261203T074151Z
+Action: plan
+Exit code: 0
+Resource IDs/IPs and credentials redacted; apply was not executed.
+
+data.cloudstack_template.ubuntu: Reading...
+data.cloudstack_service_offering.medium: Reading...
+data.cloudstack_zone.dku: Reading...
+data.cloudstack_service_offering.small: Reading...
+data.cloudstack_zone.dku: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.medium: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_service_offering.small: Read complete after 0s [id=[RESOURCE_ID]]
+data.cloudstack_template.ubuntu: Read complete after 0s [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-01"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["db-01"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["web-01"]: Refreshing state... [id=[RESOURCE_ID]]
+cloudstack_instance.lab["app-02"]: Refreshing state... [id=[RESOURCE_ID]]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

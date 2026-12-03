@@ -1,0 +1,26 @@
+{
+  "started_at_utc": "2026-12-03T07:29:05.906224+00:00",
+  "approved_scope": "four task VMs and their four 20GiB ROOT disks; preserve other five VMs and shared network",
+  "timeline": [
+    {
+      "event": "freeze_started",
+      "at_utc": "2026-12-03T07:29:06.206075+00:00"
+    },
+    {
+      "event": "writes_frozen_verified",
+      "at_utc": "2026-12-03T07:29:10.063977+00:00"
+    },
+    {
+      "event": "final_backup_restored_and_cutoff_verified",
+      "at_utc": "2026-12-03T07:29:51.064409+00:00",
+      "backup_sha256": "e16f36b7d8425d14b3c200d2e5519c76efc54b7e89e4767e8db408b7578eb8b6"
+    }
+  ],
+  "phase": "freeze-backup",
+  "phase_finished_at_utc": "2026-12-03T07:29:51.066133+00:00",
+  "backup_sha256": "e16f36b7d8425d14b3c200d2e5519c76efc54b7e89e4767e8db408b7578eb8b6",
+  "destroy_complete": false,
+  "create_complete": false,
+  "ssh": null,
+  "recreate_quota": null
+}

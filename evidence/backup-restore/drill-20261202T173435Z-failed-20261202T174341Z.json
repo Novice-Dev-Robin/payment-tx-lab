@@ -1,0 +1,60 @@
+{
+  "completed_at_utc": "2026-12-02T17:35:14.183941+00:00",
+  "all_passed": false,
+  "timeline": [
+    {
+      "event": "preflight_started",
+      "observed_at_utc": "2026-12-02T17:34:35.640587+00:00",
+      "rpo_goal_seconds": 300,
+      "rto_goal_seconds": 900
+    },
+    {
+      "event": "recovery_assets_prepositioned",
+      "observed_at_utc": "2026-12-02T17:35:01.429941+00:00"
+    },
+    {
+      "event": "before_marker_confirmed",
+      "observed_at_utc": "2026-12-02T17:35:02.030428+00:00",
+      "request_key": "backup_before_189f2368e66a49e39c867d26dfc292ee",
+      "payment_id": "69f87a6a-797f-488e-913c-9546712ea460",
+      "amount": 1,
+      "payment_completed_at": "2026-12-02T17:35:01.663689Z",
+      "acknowledgement_observed_at": "2026-12-02 17:35:02.131328+00"
+    },
+    {
+      "event": "backup_started",
+      "observed_at_utc": "2026-12-02T17:35:02.030523+00:00"
+    },
+    {
+      "event": "backup_completed",
+      "observed_at_utc": "2026-12-02T17:35:03.041062+00:00",
+      "sha256": "f892cf8a5b6750f15709bb4a5b1fc03672d7b5a6fca2ba38279055e5e1089aeb",
+      "bytes": 32522
+    },
+    {
+      "event": "off_host_backup_verified",
+      "observed_at_utc": "2026-12-02T17:35:05.030388+00:00",
+      "sha256": "f892cf8a5b6750f15709bb4a5b1fc03672d7b5a6fca2ba38279055e5e1089aeb"
+    },
+    {
+      "event": "after_marker_confirmed",
+      "observed_at_utc": "2026-12-02T17:35:05.619521+00:00",
+      "request_key": "backup_after_8b7798a4dbb549678bbefd3844be85b6",
+      "payment_id": "11d74a0e-515c-484a-a60f-4f31c57b05b5",
+      "amount": 1,
+      "payment_completed_at": "2026-12-02T17:35:05.256019Z",
+      "acknowledgement_observed_at": "2026-12-02 17:35:05.723947+00"
+    },
+    {
+      "event": "simulated_recovery_start",
+      "observed_at_utc": "2026-12-02T17:35:06.509991+00:00",
+      "database_clock": "2026-12-02 17:35:06.612412+00",
+      "source_service_stopped": false
+    },
+    {
+      "event": "mac_backup_return_transfer_verified",
+      "observed_at_utc": "2026-12-02T17:35:08.159741+00:00"
+    }
+  ],
+  "error": "Inspect ignored backup execution log; source not automatically reset; do not blindly rerun writes"
+}

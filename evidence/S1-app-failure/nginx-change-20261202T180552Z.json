@@ -1,0 +1,12 @@
+{
+  "completed_at_utc": "2026-12-02T18:06:04.170966+00:00",
+  "image_id": "sha256:55e94cc9da6fa42bd461062551631d7828f9b0d84a6eae9274754996bbc8036c",
+  "archive_sha256": "05b5d95cdd5a5642949463bab8aac174901ced64a0aa9495f46cbe3fe1fb2ca2",
+  "previous_container_preserved": "payment-lab-web-before-s1-20261202t180552z",
+  "nginx_syntax_valid": true,
+  "connect_timeout_before_seconds": 2,
+  "connect_timeout_after_seconds": 1,
+  "backend_image_unchanged": true,
+  "no_non_idempotent_retries_added": true,
+  "web_replacement_between_trials": true
+}

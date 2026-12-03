@@ -2,6 +2,9 @@ zone_name     = "DKU"
 template_name = "Ubuntu_24.04"
 name_prefix   = "payment-lab"
 root_disk_gib = 20
+app_service_offering_name = "Small"
 # Replace from a real read-only API query; this is not a usable resource ID.
 network_id = "00000000-0000-0000-0000-000000000000"
+# The wrapper reads only ~/.ssh/payment-lab_ed25519.pub into TF_VAR_ssh_public_key.
+# Never pass the corresponding private key to Terraform or commit it.
 
