@@ -12,7 +12,7 @@ import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 TOP={'app','config','docs','evidence','scenarios','scripts','terraform','tests'}
-ROOT_FILES={'README.md','AGENTS.md','THIRD_PARTY.md','ai-log.md','.gitignore','.env.example'}
+ROOT_FILES={'README.md','AGENTS.md','THIRD_PARTY.md','ai-log.md','.gitignore','.gitattributes','.env.example'}
 FORBIDDEN_DIRS={'.git','.terraform','.tools','.preview','.gradle','node_modules','build','dist','__pycache__'}
 ARCHIVE_ROOT='32222615_양준호_최종과제'
 
@@ -55,7 +55,7 @@ def stage():
     print(str(folder.relative_to(ROOT)))
 
 
-def archive(relative_stage):
+def archive(relative_stage, output_name):
     folder=(ROOT/relative_stage).resolve()
     if not folder.is_relative_to((ROOT/'.tools/report/staging').resolve()):raise ValueError('Only owned staging paths allowed')
     audit=json.loads((ROOT/'evidence/report/submission-audit.json').read_text())
@@ -81,8 +81,13 @@ def archive(relative_stage):
     for required in ['docs/REPORT.md','docs/REPORT.pdf','AGENTS.md','THIRD_PARTY.md','terraform/.terraform.lock.hcl','app/back/gradle/wrapper/gradle-wrapper.jar']:
         if required not in manifest:raise ValueError('Required deliverable missing')
     output=ROOT/'submission';output.mkdir(exist_ok=True)
-    path=output/(ARCHIVE_ROOT+'.zip')
+    if Path(output_name).name!=output_name or not output_name.endswith('.zip'):
+        raise ValueError('Output must be a ZIP filename without directory components')
+    path=output/output_name
     if path.exists():raise ValueError('Archive already exists; preserve it and choose a new output explicitly')
+    receipt_path=path.with_suffix('.receipt.json')
+    if receipt_path.exists() or (output/(path.name+'.sha256')).exists():
+        raise ValueError('Output receipts already exist; preserve them and select a new filename')
     try:
         with zipfile.ZipFile(path,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
             for name in sorted(manifest):z.write(folder/name,ARCHIVE_ROOT+'/'+name)
@@ -99,7 +104,7 @@ def archive(relative_stage):
     receipt=dict(created_at_utc=datetime.now(timezone.utc).isoformat(),archive_name=path.name,bytes=path.stat().st_size,
                  sha256=sha,files=len(manifest),zip_crc_and_payload_hashes_verified=True,executable_modes_verified=True,payload_sha256=manifest,
                  note='Receipt is outside ZIP to avoid a self-referential archive hash; no LMS upload or Git push')
-    (output/'receipt.json').write_text(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n')
+    receipt_path.write_text(json.dumps(receipt,indent=2,ensure_ascii=False)+'\n')
     (output/(path.name+'.sha256')).write_text(sha+'  '+path.name+'\n')
     print(json.dumps({k:v for k,v in receipt.items() if k!='payload_sha256'},ensure_ascii=False))
 
@@ -107,6 +112,7 @@ def archive(relative_stage):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive-stage',help='Owned staging path after independent audit')
+    parser.add_argument('--output-name',default=ARCHIVE_ROOT+'.zip',help='New ZIP filename; existing archives are never overwritten')
     args=parser.parse_args()
-    if args.archive_stage:archive(args.archive_stage)
+    if args.archive_stage:archive(args.archive_stage,args.output_name)
     else:stage()

@@ -3,8 +3,10 @@
 import hashlib
 import html
 import json
+from datetime import datetime
 from pathlib import Path
 import re
+from zoneinfo import ZoneInfo
 
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
@@ -46,8 +48,11 @@ def tokens(text):
         if image: yield ('image', image.groups()); i += 1; continue
         heading = re.fullmatch(r'(#{1,3}) (.+)', line)
         if heading: yield ('heading', (len(heading[1]), heading[2])); i += 1; continue
+        item = re.fullmatch(r'(-|\d+\.) (.+)', line)
+        if item: yield ('list-item', item.groups()); i += 1; continue
         paragraph = [line]; i += 1
         while i < len(lines) and lines[i].strip():
+            if re.match(r'(?:-|\d+\.) ', lines[i].strip()): break
             if lines[i].strip().startswith(('#', '|', '```', '<!--', '![')):
                 raise ValueError('Separate blocks with blank lines')
             paragraph.append(lines[i].strip()); i += 1
@@ -121,6 +126,9 @@ def render():
                          spaceAfter=8,wordWrap='CJK',alignment=TA_LEFT)
     h1=ParagraphStyle('title',parent=style,fontName=FONT+'-Bold',fontSize=27,leading=39,spaceAfter=25)
     h2=ParagraphStyle('section',parent=style,fontName=FONT+'-Bold',fontSize=17,leading=26,spaceAfter=16,keepWithNext=True)
+    h3=ParagraphStyle('subsection',parent=h2,fontSize=12,leading=19,spaceAfter=9)
+    list_style=ParagraphStyle('list',parent=style,leftIndent=15,firstLineIndent=0,
+                              bulletIndent=0,bulletFontName=FONT,bulletFontSize=9.4,spaceAfter=5)
     cell=ParagraphStyle('cell',parent=style,fontSize=8.2,leading=12.5,spaceAfter=0)
     code_style=ParagraphStyle('code',parent=style,fontSize=8,leading=12,spaceAfter=2)
     doc=SimpleDocTemplate(str(ROOT/'docs/REPORT.pdf'),pagesize=(595.276,841.89),
@@ -133,8 +141,9 @@ def render():
         if kind=='pagebreak': story.append(PageBreak())
         elif kind=='heading':
             if value[0]==1: story.append(Spacer(1,46))
-            story.append(Paragraph(inline(value[1]),h1 if value[0]==1 else h2))
+            story.append(Paragraph(inline(value[1]),{1:h1,2:h2,3:h3}[value[0]]))
         elif kind=='paragraph': story.append(Paragraph(inline(value),style))
+        elif kind=='list-item': story.append(Paragraph(inline(value[1]),list_style,bulletText=value[0]))
         elif kind=='code':
             for line in value: story.append(Paragraph(html.escape(line).replace(' ','&#160;'),code_style))
             story.append(Spacer(1,9))
@@ -158,9 +167,10 @@ def render():
                 scale=min(width/iw,550/ih)
                 story.append(Image(str(path),width=iw*scale,height=ih*scale))
             story.extend([Spacer(1,6),Paragraph(inline(alt),cell),Spacer(1,9)])
+    report_date=datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat()
     def footer(canvas, document):
         canvas.saveState();canvas.setFont(FONT,7);canvas.setFillColor(colors.HexColor('#60788b'))
-        canvas.drawString(44,817,'PAYMENT LAB  |  인프라 설계 및 구축  |  2026-12-03')
+        canvas.drawString(44,817,'PAYMENT LAB  |  인프라 설계 및 구축  |  '+report_date)
         canvas.setStrokeColor(colors.HexColor('#d4dfe8'));canvas.line(44,808,551,808)
         canvas.drawString(44,28,'32222615 양준호 · 실제 증빙과 가정을 구분한 최종 보고서')
         canvas.drawRightString(551,28,str(document.page));canvas.restoreState()

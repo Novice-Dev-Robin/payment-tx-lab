@@ -1,17 +1,17 @@
 {
-  "checked_at_utc": "2026-12-03T09:59:27.930916+00:00",
+  "checked_at_utc": "2026-12-03T16:45:54.018295+00:00",
   "all_passed": true,
-  "staging_relative_path": ".tools/report/staging/20261203T095831759004Z",
+  "staging_relative_path": ".tools/report/staging/20261203T164515472630Z",
   "gitleaks_version": "8.30.1",
-  "local_git_commits": 174,
-  "reachable_git_blobs_checked": 600,
+  "local_git_commits": 206,
+  "reachable_git_blobs_checked": 659,
   "history": {
     "exit_code": 1,
-    "raw_findings": 1170,
-    "reviewed_synthetic_payment_key_findings": 1170,
+    "raw_findings": 2340,
+    "reviewed_synthetic_payment_key_findings": 2340,
     "reviewed_fields": {
-      "request_key": 1107,
-      "key": 63
+      "request_key": 2214,
+      "key": 126
     },
     "unclassified_findings": 0,
     "actual_credentials_detected": 0,
@@ -44,8 +44,13 @@
   "known_secret_or_current_infrastructure_identifier_matches": 0,
   "public_gzip_files_decoded": 9,
   "capture_images_ocr_checked": 9,
-  "public_files_excluding_this_receipt": 412,
+  "public_files_excluding_this_receipt": 413,
   "payload": [
+    {
+      "path": ".gitattributes",
+      "sha256": "c9970063235e3dd09d55af42a59b8927166cd2b5c1c070c93ed3676d63bf6ed2",
+      "mode": 420
+    },
     {
       "path": ".gitignore",
       "sha256": "6947d8138cb17574a878b43f45ac4e0070703f409f0dd09177ebc9bbef00565c",
@@ -58,7 +63,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "9cf8ab00482044704accf5c304d30428759066c257e636d5ed70cd33afeb24c8",
+      "sha256": "714a242b273cd4eac9c55d531b4c77f03d8b316c44e230be6bcc368b21e3d76d",
       "mode": 420
     },
     {
@@ -568,17 +573,17 @@
     },
     {
       "path": "docs/PLAN.md",
-      "sha256": "aa3d34864cbc5bc973b759f5b2efcd828b692fe0138e7d2c81969b00adec9c0c",
+      "sha256": "49dade40430257796bb0949387322899c39ea2014463f63cf97ee6a2131ad46c",
       "mode": 420
     },
     {
       "path": "docs/REPORT.md",
-      "sha256": "4be2dbb2dc2913ed814a23720f9fd6672c6e84564bd230fd5e99bf11ffe031a8",
+      "sha256": "209561b9eb41d6cb1ad556a22502ac96270b7641cc3228355b463d5e99cc6c11",
       "mode": 420
     },
     {
       "path": "docs/REPORT.pdf",
-      "sha256": "117f1979ae6a60f4ea24598f59c77e014d943befb77f54a19fe2e42b51f8013f",
+      "sha256": "6a416c9d06a8af8916a96d4192b4f68c457db20ebe767d410bff13ac5622bcb6",
       "mode": 420
     },
     {
@@ -598,7 +603,7 @@
     },
     {
       "path": "docs/SUBMISSION.md",
-      "sha256": "61bd8c43ff49d03df442564c63df8de97638bcba50f7cf76b7fd672113814e34",
+      "sha256": "e6f81626c3fa0301c108bfa9cf72ab0a41e86fb2e5f0304d3973325b64909908",
       "mode": 420
     },
     {
@@ -1303,12 +1308,12 @@
     },
     {
       "path": "evidence/report/report-verification.json",
-      "sha256": "f236b25139f9b6eb5a9f82fd20aa9df9e343546178da4fa95f0f622b4f6555ae",
+      "sha256": "a52cbbb86ad4bd95df92bee82fb4a0d81634001675bee38e4f13c39e527bee36",
       "mode": 420
     },
     {
       "path": "evidence/report/visual-review.json",
-      "sha256": "9b0f4438d737a9249946a970f435f3ad559230e594087f397c4c9a27d8555057",
+      "sha256": "5c8195de88222793d6d22c61b29f882a8390fc7b8ee3f499d5cc8d9e6ecd2f05",
       "mode": 420
     },
     {
@@ -1858,7 +1863,7 @@
     },
     {
       "path": "scripts/package-submission.py",
-      "sha256": "01f1b3421164b547bc09d64058104d3e32d3d54c4137aa3794d9523c13b8f520",
+      "sha256": "cd946acc6343ae52aa723e2afe99a56fe9b17bc72fb5b5f4f71641abc1907195",
       "mode": 420
     },
     {
@@ -1898,7 +1903,7 @@
     },
     {
       "path": "scripts/render-report.py",
-      "sha256": "039d6d138c2e9c3f68d74d0b935460ead72a9404b3c57e89f0fe0e352ff083ac",
+      "sha256": "6f47d7c0ab135be709619a77f843c70d268e2087a755eaa37a51a269b681edbe",
       "mode": 420
     },
     {
@@ -1943,7 +1948,7 @@
     },
     {
       "path": "scripts/verify-report.py",
-      "sha256": "89b1114e8cca52b369f8074641232ecfa36d6808ad8287b0a40d42eee63fe1e7",
+      "sha256": "92ce1ae200ee056a18bc378722eb99ff6f51727d757fa4a4beb2311afafed598",
       "mode": 420
     },
     {
